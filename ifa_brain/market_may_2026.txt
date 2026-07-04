@@ -1,0 +1,19 @@
+# May 2026 Market Context Scenario
+
+This file is dated offline context for IFA training. Treat it as a May 2026 scenario snapshot, not live market data. Before real trading, verify prices, support, resistance, yields, and moving averages with current local market data.
+
+Bitcoin (BTC):
+- Scenario context: BTC reclaimed the $80,000 area in early May 2026.
+- Scenario support: $75,000.
+- Strategy note: Momentum remains constructive only while BTC holds above the 200-day EMA zone near $72,000.
+- Risk rule: Never risk more than 1-2% of account capital on a single BTC trade.
+
+Ethereum (ETH):
+- Scenario context: ETH trades around $2,100 to $2,300.
+- Strategy note: ETH is lagging BTC but may still offer staking yield in the 4-5% range depending on validator, platform, fees, and network conditions.
+- Risk rule: Avoid new long entries when RSI is above 70 unless there is a clear pullback and confirmed risk setup.
+
+AAPL and equities:
+- Scenario context: Investors are cautious because of seasonal "Sell in May" behavior.
+- Strategy note: Prefer risk-on setups only after structural resistance breaks and trend confirmation appears.
+- Risk rule: Avoid chasing breakouts with flat RSI or weak volume confirmation.

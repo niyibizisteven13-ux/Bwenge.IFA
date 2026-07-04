@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+  --color-slate-950: #020617;
+  --color-slate-900: #0f172a;
+  --color-slate-800: #1e293b;
+  --color-slate-700: #334155;
+  --color-slate-500: #64748b;
+  --color-slate-400: #94a3b8;
+  --color-slate-300: #cbd5e1;
+  --color-slate-200: #e2e8f0;
+  
+  --color-emerald-950: #022c22;
+  --color-emerald-900: #064e3b;
+  --color-emerald-600: #059669;
+  --color-emerald-500: #10b981;
+  --color-emerald-400: #34d399;
+  
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-950 text-slate-200 antialiased selection:bg-emerald-500/30;
+  }
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  @apply bg-slate-950;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-slate-800 rounded-full;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-700;
+}
+
+.rich-markdown {
+  @apply max-w-none text-sm leading-7;
+}
+
+.rich-markdown h1 {
+  @apply mt-1 mb-3 text-2xl font-semibold tracking-tight text-white;
+}
+
+.rich-markdown h2 {
+  @apply mt-4 mb-2 text-lg font-semibold tracking-tight text-white;
+}
+
+.rich-markdown h3 {
+  @apply mt-3 mb-2 text-base font-semibold text-slate-100;
+}
+
+.rich-markdown p {
+  @apply my-2;
+}
+
+.rich-markdown ul,
+.rich-markdown ol {
+  @apply my-2 pl-5;
+}
+
+.rich-markdown ul {
+  @apply list-disc;
+}
+
+.rich-markdown ol {
+  @apply list-decimal;
+}
+
+.rich-markdown li {
+  @apply my-1;
+}
+
+.rich-markdown blockquote {
+  @apply my-3 border-l-4 border-emerald-400/60 bg-emerald-400/10 px-4 py-2 text-slate-200;
+}
+
+.rich-markdown table {
+  @apply my-3 w-full border-collapse overflow-hidden rounded border border-slate-700 text-left text-xs;
+}
+
+.rich-markdown th {
+  @apply border border-slate-700 bg-slate-800 px-3 py-2 font-semibold text-slate-100;
+}
+
+.rich-markdown td {
+  @apply border border-slate-800 px-3 py-2 text-slate-300;
+}
+
+.rich-markdown code:not(pre code) {
+  @apply rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[0.9em] text-emerald-300;
+}
+
+.rich-markdown pre {
+  @apply my-3 overflow-x-auto rounded-lg border border-slate-800 bg-slate-950 p-4 text-xs;
+}
+
+.rich-markdown a {
+  @apply text-emerald-300 underline decoration-emerald-300/40 underline-offset-4;
+}
+
+.rich-markdown .katex-display {
+  @apply overflow-x-auto overflow-y-hidden py-2;
+}

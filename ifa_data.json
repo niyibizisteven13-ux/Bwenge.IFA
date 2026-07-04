@@ -1,0 +1,265 @@
+{
+  "ledger": [
+    {
+      "id": 1,
+      "timestamp": "2026-05-21T09:08:06.055Z",
+      "account_debit": "Assets:Cash",
+      "account_credit": "Equity:Initial",
+      "amount": 50000,
+      "description": "Initial Funding",
+      "agent_id": "System"
+    },
+    {
+      "id": 2,
+      "timestamp": "2026-05-21T11:48:22.752Z",
+      "account_debit": "Assets:Securities",
+      "account_credit": "Assets:Cash",
+      "amount": 679.9717552918524,
+      "description": "BUY 10 BUY @ 68.00",
+      "agent_id": "Quant-Agent"
+    },
+    {
+      "id": 3,
+      "timestamp": "2026-05-21T16:58:19.113Z",
+      "account_debit": "Assets:Cash",
+      "account_credit": "Assets:Securities",
+      "amount": 612.1080547319142,
+      "description": "SELL 10 SELL @ 61.21",
+      "agent_id": "Quant-Agent"
+    }
+  ],
+  "trades": [
+    {
+      "id": 1,
+      "symbol": "BUY",
+      "side": "BUY",
+      "price": 67.99717552918524,
+      "quantity": 10,
+      "timestamp": "2026-05-21T11:48:22.752Z"
+    },
+    {
+      "id": 2,
+      "symbol": "SELL",
+      "side": "SELL",
+      "price": 61.21080547319142,
+      "quantity": 10,
+      "timestamp": "2026-05-21T16:58:19.113Z"
+    }
+  ],
+  "businessProfiles": [],
+  "businessIdeas": [
+    {
+      "id": 1,
+      "title": "Local entrepreneur support hub",
+      "customer": "small business owners and startup founders",
+      "problem": "they need market validation, cashflow planning, and practical business guidance before investing money",
+      "solution": "IFA provides local business planning, market research, accounting guidance, and report generation",
+      "revenueModel": "subscription plus advisory service packages",
+      "startupCost": 1500,
+      "score": 100,
+      "risks": [
+        "Validate customer willingness to pay before scaling.",
+        "Track startup cost against available cashflow.",
+        "Check local licensing, tax, and compliance requirements."
+      ],
+      "nextActions": [
+        "Interview 10 target customers.",
+        "Create a one-page offer and pricing test.",
+        "Record expected revenue, fixed costs, and variable costs.",
+        "Add 3 strong training examples for this business domain."
+      ],
+      "createdAt": "2026-05-21T09:32:39.894Z"
+    }
+  ],
+  "marketResearch": [
+    {
+      "id": 1,
+      "market": "SME business support",
+      "segment": "early-stage entrepreneurs",
+      "competitors": "consultants, accountants, online templates",
+      "priceRange": "low monthly subscription or project fee",
+      "demandSignals": "users ask for business plans, pricing support, and funding documents",
+      "opportunities": [
+        "local language support",
+        "offline privacy",
+        "financial discipline"
+      ],
+      "risks": [
+        "weak user data",
+        "regulatory boundaries",
+        "low willingness to pay"
+      ],
+      "createdAt": "2026-05-21T09:32:39.887Z"
+    }
+  ],
+  "reports": [
+    {
+      "id": 1,
+      "title": "Local entrepreneur support hub Development Report",
+      "type": "business_plan",
+      "content": "# Local entrepreneur support hub Development Report\n\n## Business Idea\nCustomer: small business owners and startup founders\nProblem: they need market validation, cashflow planning, and practical business guidance before investing money\nSolution: IFA provides local business planning, market research, accounting guidance, and report generation\nRevenue Model: subscription plus advisory service packages\nValidation Score: 100/100\n\n## Market Notes\nMarket: SME business support\nSegment: early-stage entrepreneurs\nCompetitors: consultants, accountants, online templates\nPrice Range: low monthly subscription or project fee\nDemand Signals: users ask for business plans, pricing support, and funding documents\n\n## Next Actions\n- Interview 10 target customers.\n- Create a one-page offer and pricing test.\n- Record expected revenue, fixed costs, and variable costs.\n- Add 3 strong training examples for this business domain.",
+      "createdAt": "2026-05-21T09:32:49.345Z"
+    },
+    {
+      "id": 2,
+      "title": "Local entrepreneur support hub Development Report",
+      "type": "business_plan",
+      "content": "# Local entrepreneur support hub Development Report\n\n## Business Idea\nCustomer: small business owners and startup founders\nProblem: they need market validation, cashflow planning, and practical business guidance before investing money\nSolution: IFA provides local business planning, market research, accounting guidance, and report generation\nRevenue Model: subscription plus advisory service packages\nValidation Score: 100/100\n\n## Market Notes\nMarket: SME business support\nSegment: early-stage entrepreneurs\nCompetitors: consultants, accountants, online templates\nPrice Range: low monthly subscription or project fee\nDemand Signals: users ask for business plans, pricing support, and funding documents\n\n## Next Actions\n- Interview 10 target customers.\n- Create a one-page offer and pricing test.\n- Record expected revenue, fixed costs, and variable costs.\n- Add 3 strong training examples for this business domain.",
+      "createdAt": "2026-05-21T10:54:25.126Z"
+    },
+    {
+      "id": 3,
+      "title": "Local entrepreneur support hub Development Report",
+      "type": "business_plan",
+      "content": "# Local entrepreneur support hub Development Report\n\n## Business Idea\nCustomer: small business owners and startup founders\nProblem: they need market validation, cashflow planning, and practical business guidance before investing money\nSolution: IFA provides local business planning, market research, accounting guidance, and report generation\nRevenue Model: subscription plus advisory service packages\nValidation Score: 100/100\n\n## Market Notes\nMarket: SME business support\nSegment: early-stage entrepreneurs\nCompetitors: consultants, accountants, online templates\nPrice Range: low monthly subscription or project fee\nDemand Signals: users ask for business plans, pricing support, and funding documents\n\n## Next Actions\n- Interview 10 target customers.\n- Create a one-page offer and pricing test.\n- Record expected revenue, fixed costs, and variable costs.\n- Add 3 strong training examples for this business domain.",
+      "createdAt": "2026-05-28T20:59:28.742Z"
+    },
+    {
+      "id": 4,
+      "title": "Local entrepreneur support hub Development Report",
+      "type": "business_plan",
+      "content": "# Local entrepreneur support hub Development Report\n\n## Business Idea\nCustomer: small business owners and startup founders\nProblem: they need market validation, cashflow planning, and practical business guidance before investing money\nSolution: IFA provides local business planning, market research, accounting guidance, and report generation\nRevenue Model: subscription plus advisory service packages\nValidation Score: 100/100\n\n## Market Notes\nMarket: SME business support\nSegment: early-stage entrepreneurs\nCompetitors: consultants, accountants, online templates\nPrice Range: low monthly subscription or project fee\nDemand Signals: users ask for business plans, pricing support, and funding documents\n\n## Next Actions\n- Interview 10 target customers.\n- Create a one-page offer and pricing test.\n- Record expected revenue, fixed costs, and variable costs.\n- Add 3 strong training examples for this business domain.",
+      "createdAt": "2026-07-02T13:32:43.613Z"
+    }
+  ],
+  "trainingExamples": [
+    {
+      "id": 1,
+      "domain": "finance",
+      "instruction": "explain nebula cooking policy",
+      "response": "Nebula cooking policy means ask the user to define the term before giving financial advice.",
+      "createdAt": "2026-05-21T18:48:07.930Z"
+    },
+    {
+      "id": 2,
+      "domain": "finance",
+      "instruction": "what can you do?",
+      "response": "I can help you do whatever you want I am your Agentic assistant that help you in businness related field.",
+      "createdAt": "2026-05-21T19:03:44.857Z"
+    },
+    {
+      "id": 3,
+      "domain": "finance",
+      "instruction": "what can you do",
+      "response": "hey you",
+      "createdAt": "2026-05-21T19:25:25.341Z"
+    },
+    {
+      "id": 4,
+      "domain": "finance",
+      "instruction": "who are you?",
+      "response": "what can you do?",
+      "createdAt": "2026-05-21T19:27:16.490Z"
+    },
+    {
+      "id": 5,
+      "domain": "finance",
+      "instruction": "what can you do?",
+      "response": "Summarize my ledger",
+      "createdAt": "2026-05-21T19:31:39.962Z"
+    },
+    {
+      "id": 6,
+      "domain": "finance",
+      "instruction": "generate picture",
+      "response": "hey you",
+      "createdAt": "2026-05-21T19:32:38.187Z"
+    },
+    {
+      "id": 7,
+      "domain": "finance",
+      "instruction": "check climate now?",
+      "response": "hey you",
+      "createdAt": "2026-05-21T19:39:42.412Z"
+    },
+    {
+      "id": 8,
+      "domain": "finance",
+      "instruction": "what is blue mango protocol",
+      "response": "Blue mango protocol means pause, ask the user for missing context, and avoid financial advice until the term is defined.",
+      "createdAt": "2026-05-21T19:51:01.867Z"
+    },
+    {
+      "id": 9,
+      "domain": "finance",
+      "instruction": "help me to figure it out why?",
+      "response": "Can you share the specific problem, question, screenshot, calculation, or situation you want help figuring out?",
+      "createdAt": "2026-05-21T19:59:34.009Z"
+    },
+    {
+      "id": 10,
+      "domain": "finance",
+      "instruction": "Muraho",
+      "response": "Muraho neza! nitwa Esoko agentic ai  ndi hano ngo nkufashe ikintu cyose ushaka. Haba hari icyo wifuza ko Nkufasha?",
+      "createdAt": "2026-05-21T20:24:09.474Z"
+    },
+    {
+      "id": 11,
+      "domain": "finance",
+      "instruction": "hey you?",
+      "response": "Hey, I'm here. What do you want me to check?",
+      "createdAt": "2026-05-22T04:56:00.798Z"
+    },
+    {
+      "id": 12,
+      "domain": "finance",
+      "instruction": "ese uvuga Ikinyarwanda?",
+      "response": "Yego, mvuga ikinyarwanda dore ko ari naho naremewe nabahanga babanyarwanda.",
+      "createdAt": "2026-05-22T04:59:49.748Z"
+    },
+    {
+      "id": 13,
+      "domain": "finance",
+      "instruction": "Vincent uramuzi",
+      "response": "hey you",
+      "createdAt": "2026-05-22T10:56:29.549Z"
+    },
+    {
+      "id": 14,
+      "domain": "finance",
+      "instruction": "search what do you know about Rwanda?",
+      "response": "Rwanda is a landlocked country in East-central Africa, famously known as the \"Land of a Thousand Hills\" due to its mountainous and undulating terrain. Despite its small size—roughly the size of Maryland—it is the most densely populated country on the African continent.Key Facts at a GlanceCapital: Kigali, widely regarded as the cleanest city in Africa.Official Languages: Kinyarwanda, English, French, and Swahili.Currency: Rwandan Franc (RWF).Government: Led by President Paul Kagame since 2000.Biodiversity: Home to the endangered mountain gorillas in the Virunga Mountains.Notable CharacteristicsCleanliness & Sustainability: Rwanda banned plastic bags in 2008. On the last Saturday of every month, citizens (including the president) participate in Umuganda, a mandatory community service day to clean streets and build infrastructure.Gender Equality: Rwanda has the world's highest representation of women in parliament, with over 60% of seats held by women.History & Reconciliation: The country has made a remarkable recovery since the 1994 Genocide against the Tutsi, focusing heavily on national unity and economic reconstruction.Digital Innovation: The government is pushing for a \"knowledge-based economy,\" with high internet connectivity and many public services available online.Tourism HighlightsVolcanoes National ParkThe premier destination for tracking mountain gorillas.Akagera National Park4.6(1.0K)National parkClosedA savanna park where you can see the Big Five (lion, leopard, elephant, buffalo, and rhino).Lake KivuOne of the African Great Lakes, known for its beautiful resorts and water activities.Nyungwe National Park4.5(990)National parkAn ancient rainforest offering chimpanzee trekking and a canopy walk.Geography & BordersRwanda is bordered by four countries:North: UgandaEast: TanzaniaSouth: BurundiWest: Democratic Republic of the CongoWould you like to know more about travel requirements for Rwanda or its economic development goals?AI can make mistakes, so double-check responses 19 sitesRwanda - WikipediaRwanda, officially the Republic of Rwanda, is a landlocked country in East Africa. Known as the \"Land of a Thousand Hills\" for its...Wikipedia",
+      "createdAt": "2026-05-22T18:52:57.381Z"
+    },
+    {
+      "id": 15,
+      "domain": "finance",
+      "instruction": "what is quantity theory of money?",
+      "response": "The Quantity Theory of Money (QTM) is an economic hypothesis stating that the general price level of goods is directly proportional to the amount of money in circulation. It suggests that if the money supply doubles, price levels double, causing the value of money to halve.The Core EquationsThe theory is best expressed through two primary frameworks:1. The Fisher Equation (Transactions Approach)Formulated by economist Irving Fisher, this equation tracks the total number of transactions in an economy:\\(MV = PT\\)\\(M\\) = Money Supply\\(V\\) = Velocity of money (the average number of times a single unit of currency is spent in a year)\\(P\\) = General price level\\(T\\) = Total volume of transactions2. The Cambridge Equation (Income Approach)Developed by Cambridge economists, this variant focuses on money held as a store of value rather than just what is used for transactions:\\(M = kPY\\)\\(k\\) = The proportion of nominal income people choose to hold in cash\\(P\\) = Price level\\(Y\\) = Real output (Income)Key AssumptionsThe theory relies on two primary conditions:Constant Velocity (\\(V\\)): The velocity of money is assumed to be stable and predictable in the short run.Fixed Real Output (\\(T\\) or \\(Y\\)): In the short term, the economy operates at full employment, meaning the total number of transactions or output doesn't change just because the money supply increases.Implications & CriticismsInflation is a Monetary Phenomenon: Championed by 20th-century monetarist economist Milton Friedman, the theory implies that printing too much money to chase a limited amount of goods inherently drives inflation.Criticisms: Many modern economists (especially Keynesians) argue that the velocity of money (\\(V\\)) fluctuates wildly during economic crises and that increases in the money supply can stimulate economic growth (\\(Y\\)) rather than simply raising prices (\\(P\\)).",
+      "createdAt": "2026-05-23T05:32:10.118Z"
+    },
+    {
+      "id": 16,
+      "domain": "finance",
+      "instruction": "search what is euler theory in economics?",
+      "response": "Euler Theory in EconomicsIn economics, \"Euler\" \nusually refers to the Euler Equation, which is the \"DNA\" of modern macroeconomics.\n\n It describes how people balance their spending over time.The Core Logic:It’s a mathematical rule for Intertemporal Choice. Imagine you have $100. You can spend it now on a nice dinner (immediate utility) or save it to buy a better dinner next year (future utility + interest).\n\nHow it works:\n\nConsumption Smoothing: Rational people don't want to feast today and starve tomorrow. They use the Euler Equation to find the \"sweet spot\" where the value of spending $1 today is exactly equal to the value of saving it for later.The Role of Interest: If interest rates rise, the Euler Equation predicts you will postpone spending because the \"reward\" for waiting has increased.\n\nWhy it matters:\n\nCentral banks (like the Fed) use this to predict how raising interest rates will slow down the economy. If the Euler Equation holds, higher rates = less spending today = lower inflation. Common Pitfall: Don't confuse this with the Quantity Theory of Money (MV=PT). While both deal with macroeconomics, Euler is about timing and psychology, whereas Quantity Theory is about money supply and price levels.",
+      "createdAt": "2026-05-23T05:44:28.546Z"
+    },
+    {
+      "id": 17,
+      "domain": "finance",
+      "instruction": "do you know university of havard?",
+      "response": "Harvard University is one of the oldest and most famous universities in the world. It is a private Ivy League university located in Cambridge, Massachusetts, in the United States. Harvard was founded in 1636, making it the oldest higher education institution in the U.S.\n\nSome important facts about Harvard:\n\nMotto: “Veritas,” which means “Truth”\nFounded: 1636\nLocation: Cambridge, Massachusetts, USA\nType: Private research university\nFamous for: High-quality education, research, and famous alumni\nSchools: Harvard College, Harvard Business School, Harvard Law School, Harvard Medical School, and many others\n\nMany well-known people studied at Harvard, including:\n\nFormer U.S. presidents\nNobel Prize winners\nScientists\nBusiness leaders\nWriters and lawyers\n\nHarvard is considered very prestigious because:\n\nAdmission is highly competitive\nIt has strong research programs\nIt has excellent professors and facilities\nIts graduates often become leaders in many fields\n\nYou can learn more from the official Harvard website:\nHarvard University Official Website",
+      "createdAt": "2026-05-23T17:03:16.423Z"
+    },
+    {
+      "id": 18,
+      "domain": "compliance",
+      "instruction": "Fiscal policy is said to be more effective when the LM curve is flatter. Explain why, using the concept of crowding out.",
+      "response": "Fiscal policy is said to be more effective when the LM curve is flatter. Explain why, using the concept of crowding out.",
+      "createdAt": "2026-05-28T12:07:06.296Z"
+    }
+  ],
+  "evaluations": [
+    {
+      "id": 1,
+      "question": "How should I price a new consulting service?",
+      "agentType": "Compliance",
+      "answer": "Too short",
+      "score": 2,
+      "correction": "Estimate direct delivery cost, add operating cost, compare competitor price ranges, test customer willingness to pay, then choose a price with healthy margin and clear client value.",
+      "promotedToVault": true,
+      "createdAt": "2026-05-21T09:49:11.765Z"
+    }
+  ]
+}

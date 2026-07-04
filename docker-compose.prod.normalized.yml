@@ -1,0 +1,83 @@
+version: '3.8'
+services:
+  ifa-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ifa-production
+    ports:
+    - ${PORT:-3000}:3000
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+    env_file:
+    - .env.production
+    volumes:
+    - ./data:/app/data
+    - ./logs:/app/logs
+    - ./ifa_data.json:/app/ifa_data.json
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD
+      - node
+      - -e
+      - 'require(''http'').get(''http://localhost:3000/health'', (r) => process.exit(r.statusCode
+        === 200 ? 0 : 1))'
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+    - ifa-network
+    logging:
+      driver: json-file
+      options:
+        max-size: 100m
+        max-file: '10'
+  redis:
+    image: redis:7-alpine
+    container_name: ifa-redis
+    ports:
+    - 6379:6379
+    volumes:
+    - redis-data:/data
+    restart: unless-stopped
+    networks:
+    - ifa-network
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:-ifa-prod-secure-password}
+    healthcheck:
+      test:
+      - CMD
+      - redis-cli
+      - ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  postgres:
+    image: postgres:15-alpine
+    container_name: ifa-postgres
+    environment:
+      POSTGRES_DB: ${DATABASE_NAME:-ifa_production}
+      POSTGRES_USER: ${DATABASE_USER:-ifa_user}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-change-me}
+    volumes:
+    - postgres-data:/var/lib/postgresql/data
+    restart: unless-stopped
+    networks:
+    - ifa-network
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U ${DATABASE_USER:-ifa_user}
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    profiles:
+    - database
+volumes:
+  redis-data: null
+  postgres-data: null
+networks:
+  ifa-network:
+    driver: bridge

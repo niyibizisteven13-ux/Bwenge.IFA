@@ -1,0 +1,5094 @@
+{
+  "type": "ifa_tiny_bigram_brain",
+  "description": "Educational from-zero local language model trained only on IFA JSONL examples.",
+  "starts": {
+    "#": 20,
+    "how": 7,
+    "what": 7,
+    "can": 1,
+    "is": 1,
+    "the": 1,
+    "i": 3,
+    "explain": 23,
+    "help": 1,
+    "muraho": 1,
+    "hey": 1,
+    "ese": 1,
+    "search": 2,
+    "do": 1,
+    "answer": 20,
+    "use": 20,
+    "include": 20,
+    "mention": 20,
+    "hello": 2,
+    "thanks": 2,
+    "reply": 200,
+    "[": 11,
+    "create": 1,
+    "summarize": 1
+  },
+  "transitions": {
+    "1": {
+      ")": 1,
+      "atr": 10
+    },
+    "2": {
+      ")": 1
+    },
+    "3": {
+      "months,": 1,
+      "entries,": 1,
+      "strong": 1
+    },
+    "6": {
+      "months": 1
+    },
+    "9": {
+      "ema": 2
+    },
+    "10": {
+      "target": 1
+    },
+    "19": {
+      "sitesrwanda": 3
+    },
+    "21": {
+      "ema,": 2
+    },
+    "50": {
+      "confirms": 2
+    },
+    "70": {
+      "means": 2
+    },
+    "75": {
+      "indicate": 10,
+      "for": 10
+    },
+    "100": {
+      "/": 1,
+      "next": 1
+    },
+    "990": {
+      ")": 3
+    },
+    "1636": {
+      "location:": 3
+    },
+    "1994": {
+      "genocide": 3
+    },
+    "2026": {
+      "volatility.": 10,
+      "?": 20,
+      "btc": 10,
+      "scenario,": 20,
+      "outlook": 10,
+      "market": 2,
+      "scenario": 40
+    },
+    "#": {
+      "#": 80,
+      "instruction:": 20,
+      "response:": 20
+    },
+    "instruction:": {
+      "analyze": 1,
+      "log": 1,
+      "hello": 1,
+      "[": 17
+    },
+    "analyze": {
+      "the": 1
+    },
+    "the": {
+      "9": 2,
+      "21": 2,
+      "1994": 3,
+      "impact": 1,
+      "discount": 1,
+      "40%": 1,
+      "user": 206,
+      "term": 6,
+      "specific": 3,
+      "\"": 15,
+      "size": 3,
+      "most": 3,
+      "african": 6,
+      "cleanest": 3,
+      "endangered": 3,
+      "virunga": 3,
+      "last": 5,
+      "president": 3,
+      "world": 3,
+      "country": 3,
+      "tutsi,": 3,
+      "government": 3,
+      "big": 3,
+      "congowould": 3,
+      "republic": 3,
+      "quantity": 6,
+      "general": 3,
+      "amount": 3,
+      "money": 9,
+      "value": 9,
+      "fisher": 3,
+      "total": 6,
+      "average": 3,
+      "cambridge": 3,
+      "proportion": 3,
+      "velocity": 6,
+      "short": 6,
+      "economy": 3,
+      "theory": 3,
+      "euler": 12,
+      "fed": 3,
+      "economy.": 3,
+      "oldest": 6,
+      "world.": 3,
+      "united": 3,
+      "u.s.": 3,
+      "official": 3,
+      "runway": 1,
+      "1-2%": 24,
+      "200-day": 27,
+      "legal": 1,
+      "internet": 1,
+      "market": 21,
+      "dip": 1,
+      "emergency": 1,
+      "9-day": 2,
+      "21-day": 2,
+      "long-term": 2,
+      "asset": 2,
+      "20-sma": 22,
+      "40-50": 12,
+      "setup": 2,
+      "distance": 2,
+      "account.": 2,
+      "primary": 10,
+      "golden": 10,
+      "9-ema": 50,
+      "21-ema,": 20,
+      "death": 10,
+      "200-period": 10,
+      "macro": 10,
+      "sand": 10,
+      "may": 82,
+      "structural": 10,
+      "interaction": 10,
+      "9-ema.": 10,
+      "support": 10,
+      "50-day": 10,
+      "short-term": 10,
+      "loss": 10,
+      "defined": 10,
+      "stop": 10,
+      "trade": 10,
+      "market.": 2,
+      "data": 22,
+      "decision": 2,
+      "help.": 2,
+      "key": 2,
+      "future": 40,
+      "local": 20,
+      "trader": 20,
+      "next": 20,
+      "ifa": 40,
+      "position": 20,
+      "fast": 40,
+      "21-ema": 20,
+      "slower": 20,
+      "slow": 20,
+      "beach": 20,
+      "training": 20
+    },
+    "impact": {
+      "of": 1
+    },
+    "of": {
+      "75": 20,
+      "a": 7,
+      "60%": 1,
+      "aapl": 1,
+      "equity": 1,
+      "maryland": 3,
+      "every": 3,
+      "women": 3,
+      "seats": 3,
+      "the": 29,
+      "rwanda,": 3,
+      "money": 24,
+      "goods": 6,
+      "transactions": 6,
+      "times": 3,
+      "currency": 3,
+      "transactions2.": 3,
+      "value": 3,
+      "nominal": 3,
+      "modern": 3,
+      "spending": 3,
+      "saving": 3,
+      "interest:": 3,
+      "havard": 3,
+      "months.": 1,
+      "expenses.": 1,
+      "total": 12,
+      "adding": 10,
+      "seasonal": 10
+    },
+    "a": {
+      "5%": 2,
+      "portfolio": 1,
+      "major": 13,
+      "journal": 1,
+      "$5,000": 1,
+      "landlocked": 6,
+      "thousand": 6,
+      "glancecapital:": 3,
+      "mandatory": 3,
+      "remarkable": 3,
+      "\"": 3,
+      "canopy": 3,
+      "single": 13,
+      "year": 3,
+      "store": 3,
+      "monetary": 3,
+      "limited": 3,
+      "mathematical": 3,
+      "nice": 3,
+      "better": 3,
+      "private": 3,
+      "10%": 1,
+      "formal": 1,
+      "self-contained": 21,
+      "healthy": 1,
+      "broken": 1,
+      "new": 1,
+      "price": 11,
+      "bullish": 4,
+      "shorter-term": 2,
+      "longer-term": 2,
+      "filter.": 2,
+      "pullback": 2,
+      "low-risk": 24,
+      "defined": 2,
+      "failed": 2,
+      "cautious": 20,
+      "stop-loss": 10,
+      "retracement": 10,
+      "flat": 20,
+      "breakout": 10,
+      "higher-risk": 10,
+      "break": 10,
+      "risk-adjusted": 10,
+      "stop": 10,
+      "cpu-trained": 20,
+      "bit": 2,
+      "bad": 20,
+      "breath.": 20,
+      "plan.": 20,
+      "joke": 20,
+      "local": 20,
+      "friendly": 40,
+      "business": 1,
+      "one-page": 1
+    },
+    "5%": {
+      "increase": 1,
+      "interest": 1
+    },
+    "increase": {
+      "in": 1,
+      "is": 1,
+      "cash": 1
+    },
+    "in": {
+      "interest": 1,
+      "businness": 3,
+      "east-central": 3,
+      "africa.official": 3,
+      "the": 71,
+      "2008.": 3,
+      "umuganda,": 3,
+      "parliament,": 3,
+      "east": 3,
+      "circulation.": 3,
+      "an": 3,
+      "a": 3,
+      "cash": 3,
+      "economics": 3,
+      "economicsin": 3,
+      "cambridge,": 3,
+      "1636,": 3,
+      "many": 3,
+      "may": 20,
+      "late": 10,
+      "ifa": 20,
+      "this": 20
+    },
+    "interest": {
+      "rates": 7,
+      "rate": 2,
+      ")": 3
+    },
+    "rates": {
+      "on": 1,
+      "rise,": 3,
+      "will": 3,
+      "=": 3
+    },
+    "on": {
+      "a": 14,
+      "the": 10,
+      "national": 3,
+      "money": 3,
+      "two": 3,
+      "btc": 1,
+      "one": 4,
+      "emas": 10,
+      "your": 20,
+      "hosted": 20,
+      "eth.": 20
+    },
+    "portfolio": {
+      "composed": 1
+    },
+    "composed": {
+      "of": 1
+    },
+    "60%": {
+      "tech": 1,
+      "of": 3
+    },
+    "tech": {
+      "stocks": 2,
+      "exposure:": 1
+    },
+    "stocks": {
+      "and": 1,
+      "more": 1
+    },
+    "and": {
+      "40%": 1,
+      "increase": 1,
+      "avoid": 3,
+      "undulating": 3,
+      "swahili.currency:": 3,
+      "build": 23,
+      "economic": 3,
+      "many": 6,
+      "rhino": 3,
+      "water": 3,
+      "a": 3,
+      "predictable": 3,
+      "that": 3,
+      "starve": 3,
+      "psychology,": 3,
+      "price": 3,
+      "most": 3,
+      "famous": 3,
+      "lawyers": 3,
+      "facilities": 3,
+      "customer": 1,
+      "keeping": 1,
+      "always": 1,
+      "compliance": 1,
+      "local": 1,
+      "clear": 1,
+      "position": 2,
+      "stop": 2,
+      "the": 62,
+      "wait": 10,
+      "$2,250.": 10,
+      "ema": 10,
+      "1-2%": 10,
+      "ready": 22,
+      "slow": 2,
+      "professionally.": 40,
+      "return": 200,
+      "take": 20,
+      "training": 20,
+      "i": 20,
+      "needed": 20,
+      "protect": 20,
+      "risk": 60,
+      "your": 20,
+      "examples": 20,
+      "business": 40,
+      "startup": 1,
+      "practical": 1,
+      "report": 1,
+      "pricing": 1,
+      "variable": 1,
+      "funding": 1
+    },
+    "40%": {
+      "government": 1,
+      "allocation": 1
+    },
+    "government": {
+      "bonds.": 1,
+      "bonds": 1,
+      "is": 3
+    },
+    "bonds.": {
+      "#": 1
+    },
+    "response:": {
+      "<": 2,
+      "hi,": 1,
+      "nebula": 1,
+      "i": 1,
+      "hey": 4,
+      "what": 1,
+      "summarize": 1,
+      "blue": 1,
+      "can": 1,
+      "muraho": 1,
+      "hey,": 1,
+      "yego,": 1,
+      "rwanda": 1,
+      "the": 1,
+      "euler": 1,
+      "harvard": 1
+    },
+    "<": {
+      "thought": 2,
+      "/": 2
+    },
+    "thought": {
+      ">": 4
+    },
+    ">": {
+      "an": 1,
+      "a": 1,
+      "this": 1,
+      "journal": 1
+    },
+    "an": {
+      "interest": 1,
+      "immediate": 1,
+      "asset": 1,
+      "economic": 3,
+      "economy:": 3,
+      "ema": 2,
+      "rsi": 20
+    },
+    "rate": {
+      "hike": 1,
+      "for": 1,
+      "increase": 1,
+      "?": 1,
+      "=": 1
+    },
+    "hike": {
+      "typically": 1
+    },
+    "typically": {
+      "increases": 1
+    },
+    "increases": {
+      "the": 1,
+      "in": 3
+    },
+    "discount": {
+      "rate": 1
+    },
+    "for": {
+      "future": 1,
+      "a": 56,
+      "$5,000.00": 1,
+      "$5,000.00.": 1,
+      "missing": 3,
+      "tracking": 3,
+      "its": 3,
+      "rwanda": 3,
+      "its...wikipedia": 3,
+      "transactions:": 3,
+      "intertemporal": 3,
+      "later.the": 3,
+      "waiting": 3,
+      "ifa": 1,
+      "new": 1,
+      "this": 2,
+      "risk": 2,
+      "ema": 10,
+      "the": 22,
+      "bullish": 10,
+      "bearish": 10,
+      "btc": 10,
+      "ethereum": 10,
+      "eth": 20,
+      "confirmation": 10,
+      "aapl": 10,
+      "local": 1,
+      "sme": 1,
+      "business": 1
+    },
+    "future": {
+      "cash": 1,
+      "utility": 3,
+      "?": 20,
+      "looks": 20
+    },
+    "cash": {
+      "flows,": 1,
+      "reserves.": 1,
+      "\\": 3,
+      "runway.": 1,
+      "runway,": 2
+    },
+    "flows,": {
+      "impacting": 1
+    },
+    "impacting": {
+      "growth-heavy": 1
+    },
+    "growth-heavy": {
+      "tech": 1
+    },
+    "more": {
+      "severely": 1,
+      "about": 3,
+      "from": 3,
+      "than": 10
+    },
+    "severely": {
+      "than": 1
+    },
+    "than": {
+      "value": 1,
+      "just": 3,
+      "simply": 3,
+      "a": 1,
+      "1-2%": 10
+    },
+    "value": {
+      "stocks.": 1,
+      "of": 9,
+      "rather": 3
+    },
+    "stocks.": {
+      "government": 1
+    },
+    "bonds": {
+      "will": 1
+    },
+    "will": {
+      "see": 1,
+      "suffer": 1,
+      "postpone": 3,
+      "slow": 3
+    },
+    "see": {
+      "an": 1,
+      "the": 3
+    },
+    "immediate": {
+      "price": 1,
+      "utility": 3
+    },
+    "price": {
+      "decline": 1,
+      "level": 9,
+      "levels": 3,
+      "levels.": 3,
+      "is": 11,
+      "a": 1,
+      "ranges,": 1,
+      "with": 1,
+      "pulls": 12,
+      "breakout": 10,
+      "minus": 10,
+      "range:": 1
+    },
+    "decline": {
+      "(": 1
+    },
+    "(": {
+      "1": 1,
+      "2": 1,
+      "990": 3,
+      "inverse": 1,
+      "+": 1,
+      "-": 1,
+      "rwf": 3,
+      "including": 3,
+      "1.0k": 3,
+      "lion,": 3,
+      "qtm": 3,
+      "transactions": 3,
+      "mv": 6,
+      "m": 6,
+      "v": 9,
+      "the": 3,
+      "p": 9,
+      "t": 6,
+      "income": 6,
+      "k": 3,
+      "y": 9,
+      "\\": 15,
+      "especially": 3,
+      "immediate": 3,
+      "future": 3,
+      "like": 3,
+      "starting": 1
+    },
+    "inverse": {
+      "relationship": 1
+    },
+    "relationship": {
+      "to": 1
+    },
+    "to": {
+      "yields": 1,
+      "short-duration": 1,
+      "day": 1,
+      "define": 3,
+      "figure": 3,
+      "check": 23,
+      "its": 3,
+      "the": 13,
+      "clean": 3,
+      "know": 3,
+      "halve.the": 3,
+      "hold": 3,
+      "be": 3,
+      "chase": 3,
+      "buy": 3,
+      "feast": 3,
+      "find": 3,
+      "predict": 3,
+      "protect": 11,
+      "pay,": 1,
+      "ensure": 2,
+      "reduce": 2,
+      "a": 12,
+      "1-2%": 2,
+      "preserve": 10,
+      "fall,": 10,
+      "ifa": 212,
+      "help": 2,
+      "help.": 20,
+      "hear": 20,
+      "business:": 20,
+      "go": 20,
+      "retire": 20,
+      "risk": 40,
+      "pay": 1
+    },
+    "yields": {
+      ")": 1
+    },
+    ")": {
+      ".": 11,
+      "tech": 1,
+      "bond": 1,
+      ",": 1,
+      ".government:": 3,
+      "participate": 3,
+      "national": 6,
+      ".lake": 3,
+      "is": 3,
+      "formulated": 3,
+      "\\": 9,
+      "=": 21,
+      "developed": 3,
+      "key": 3,
+      ")": 15,
+      ":": 6,
+      "or": 6,
+      "argue": 3,
+      "fluctuates": 3,
+      "rather": 3,
+      "use": 3,
+      "/": 1
+    },
+    ".": {
+      "<": 2,
+      "how": 3,
+      "while": 3
+    },
+    "/": {
+      "100": 1,
+      "thought": 2,
+      "number": 1
+    },
+    "is": {
+      "a": 16,
+      "an": 4,
+      "here": 1,
+      "blue": 3,
+      "defined.": 3,
+      "the": 59,
+      "pushing": 3,
+      "bordered": 3,
+      "quantity": 3,
+      "directly": 3,
+      "best": 3,
+      "spent": 3,
+      "used": 3,
+      "assumed": 3,
+      "euler": 3,
+      "exactly": 3,
+      "about": 6,
+      "one": 3,
+      "considered": 3,
+      "highly": 3,
+      "offline": 1,
+      "this": 1,
+      "still": 1,
+      "under": 1,
+      "consistently": 1,
+      "healthier": 1,
+      "also": 2,
+      "riding": 10,
+      "hit.": 10,
+      "your": 22,
+      "why": 2,
+      "our": 2,
+      "red.": 20,
+      "it": 20,
+      "all": 20
+    },
+    "major": {
+      "hawkish": 1,
+      "moving": 12
+    },
+    "hawkish": {
+      "shift.": 1
+    },
+    "shift.": {
+      "(": 1
+    },
+    "exposure:": {
+      "expect": 1,
+      "the": 1
+    },
+    "expect": {
+      "significant": 1
+    },
+    "significant": {
+      "valuation": 1
+    },
+    "valuation": {
+      "compression": 1
+    },
+    "compression": {
+      "as": 1
+    },
+    "as": {
+      "dcf": 1,
+      "the": 85,
+      "a": 35,
+      "long": 10,
+      "btc": 10,
+      "useful": 20,
+      "ifa": 40
+    },
+    "dcf": {
+      "models": 1
+    },
+    "models": {
+      "adjust.": 1
+    },
+    "adjust.": {
+      "(": 1
+    },
+    "bond": {
+      "exposure:": 1
+    },
+    "allocation": {
+      "will": 1
+    },
+    "suffer": {
+      "duration-based": 1
+    },
+    "duration-based": {
+      "losses.": 1
+    },
+    "losses.": {
+      "action:": 1
+    },
+    "action:": {
+      "rebalance": 1
+    },
+    "rebalance": {
+      "to": 1
+    },
+    "short-duration": {
+      "inflation-protected": 1
+    },
+    "inflation-protected": {
+      "securities": 1
+    },
+    "securities": {
+      "and": 1
+    },
+    "log": {
+      "a": 1
+    },
+    "journal": {
+      "entry": 2
+    },
+    "entry": {
+      "for": 1,
+      "recorded:": 1,
+      "?": 2,
+      "often": 2,
+      "and": 2,
+      "to": 10,
+      "price": 10,
+      "according": 10,
+      "occurs": 10
+    },
+    "$5,000": {
+      "purchase": 1
+    },
+    "purchase": {
+      "of": 2
+    },
+    "aapl": {
+      "stock": 1,
+      "based": 10,
+      "requires": 10
+    },
+    "stock": {
+      "using": 1
+    },
+    "using": {
+      "cash.": 1,
+      "private": 1,
+      "the": 1
+    },
+    "cash.": {
+      "#": 1
+    },
+    "this": {
+      "is": 3,
+      "equation": 3,
+      "variant": 3,
+      "to": 3,
+      "with": 3,
+      "advice": 1,
+      "ai": 1,
+      "may": 1,
+      "month.": 1,
+      "indicates": 2,
+      "as": 10,
+      "caps": 10,
+      "project,": 20,
+      "business": 1
+    },
+    "asset": {
+      "swap.": 1,
+      "may": 2
+    },
+    "swap.": {
+      "debit:": 1
+    },
+    "debit:": {
+      "assets:securities": 1
+    },
+    "assets:securities": {
+      "(": 1,
+      "'": 1
+    },
+    "+": {
+      ")": 1,
+      "interest": 3
+    },
+    ",": {
+      "credit:": 1
+    },
+    "credit:": {
+      "assets:cash": 1
+    },
+    "assets:cash": {
+      "(": 1,
+      "'": 1
+    },
+    "-": {
+      ")": 1,
+      "wikipediarwanda,": 3,
+      "ending": 1,
+      "interview": 1,
+      "create": 1,
+      "record": 1,
+      "add": 1,
+      "local": 1,
+      "offline": 1,
+      "financial": 1,
+      "weak": 1,
+      "regulatory": 1,
+      "low": 1
+    },
+    "recorded:": {
+      "debit": 1
+    },
+    "debit": {
+      "'": 1
+    },
+    "'": {
+      "assets:securities": 1,
+      "for": 2,
+      "assets:cash": 1,
+      "m": 107,
+      "s": 65,
+      "t": 9,
+      "re": 22
+    },
+    "$5,000.00": {
+      ";": 1
+    },
+    ";": {
+      "credit": 1,
+      "capital": 1,
+      "if": 1,
+      "we": 20
+    },
+    "credit": {
+      "'": 1
+    },
+    "$5,000.00.": {
+      "description:": 1
+    },
+    "description:": {
+      "open": 1
+    },
+    "open": {
+      "market": 1
+    },
+    "market": {
+      "purchase": 1,
+      "just": 1,
+      "_": 1,
+      "scenario.": 2,
+      "volatility": 2,
+      "scan,": 2,
+      "is": 20,
+      "awareness.": 40,
+      "validation,": 1,
+      "research,": 1,
+      "research": 1
+    },
+    "equity": {
+      "units.": 1
+    },
+    "hello": {
+      "#": 1,
+      "!": 4
+    },
+    "hi,": {
+      "how": 1
+    },
+    "how": {
+      "are": 3,
+      "people": 3,
+      "it": 3,
+      "raising": 3,
+      "do": 21,
+      "has": 1,
+      "should": 13,
+      "much": 2,
+      "is": 22
+    },
+    "are": {
+      "doing": 1,
+      "you": 3,
+      "common": 1
+    },
+    "doing": {
+      "ifa": 1
+    },
+    "ifa": {
+      "is": 1,
+      "startups,": 1,
+      "safety": 1,
+      "quant": 62,
+      "brain": 10,
+      "success.": 2,
+      "risk": 200,
+      "mode,": 20,
+      "1-2%": 20,
+      "rules": 20,
+      "advisor.": 40,
+      "provides": 1
+    },
+    "here": {
+      "what": 1
+    },
+    "what": {
+      "can": 7,
+      "is": 47,
+      "do": 27,
+      "are": 1,
+      "does": 10,
+      "'": 20
+    },
+    "can": {
+      "i": 21,
+      "you": 10,
+      "help": 3,
+      "see": 3,
+      "make": 3,
+      "stimulate": 3,
+      "spend": 3,
+      "learn": 3,
+      "be": 2,
+      "destroy": 20,
+      "talk": 20
+    },
+    "i": {
+      "help": 1,
+      "can": 3,
+      "am": 23,
+      "'": 107,
+      "calculate": 11,
+      "have": 21,
+      "price": 1,
+      "use": 22,
+      "risk": 2,
+      "set": 10,
+      "interpret": 10,
+      "hear": 2,
+      "trust": 20,
+      "do": 20,
+      "want": 20
+    },
+    "help": {
+      "you": 9,
+      "me": 3,
+      "figuring": 3
+    },
+    "you": {
+      "to": 1,
+      "do": 9,
+      "want": 9,
+      "in": 3,
+      "?": 26,
+      "share": 3,
+      "know": 6,
+      "can": 9,
+      "like": 3,
+      "have": 3,
+      "will": 3,
+      "guarantee": 1,
+      "consider": 1,
+      "navigate": 2,
+      "'": 22,
+      "there": 20,
+      "think": 20,
+      "gave": 20
+    },
+    "[": {
+      "finance": 28
+    },
+    "finance": {
+      "]": 28
+    },
+    "]": {
+      "explain": 2,
+      "what": 8,
+      "who": 1,
+      "generate": 1,
+      "check": 1,
+      "help": 2,
+      "muraho": 2,
+      "hey": 2,
+      "ese": 2,
+      "vincent": 1,
+      "search": 4,
+      "do": 2
+    },
+    "explain": {
+      "nebula": 3,
+      "a": 2,
+      "the": 10,
+      "for": 20
+    },
+    "nebula": {
+      "cooking": 6
+    },
+    "cooking": {
+      "policy": 6
+    },
+    "policy": {
+      "#": 1,
+      "means": 3,
+      "nebula": 2
+    },
+    "means": {
+      "ask": 3,
+      "pause,": 3,
+      "“": 3,
+      "the": 2
+    },
+    "ask": {
+      "the": 6,
+      "for": 1
+    },
+    "user": {
+      "to": 3,
+      "for": 3,
+      "calm,": 200,
+      "data": 1
+    },
+    "define": {
+      "the": 3,
+      "a": 10
+    },
+    "term": {
+      "before": 3,
+      "is": 3
+    },
+    "before": {
+      "giving": 3,
+      "entering": 10,
+      "entry.": 30,
+      "the": 20,
+      "investing": 1
+    },
+    "giving": {
+      "financial": 3
+    },
+    "financial": {
+      "advice.": 3,
+      "advice": 4,
+      "conduct": 1,
+      "discipline.": 40,
+      "discipline": 1
+    },
+    "do": {
+      "?": 6,
+      "whatever": 3,
+      "#": 1,
+      "you": 29,
+      "i": 21,
+      "we": 1,
+      "not": 41
+    },
+    "?": {
+      "#": 11,
+      "ai": 3,
+      "burn": 1,
+      "common": 1,
+      "no.": 2,
+      "this": 1,
+      "check": 2,
+      "put": 1,
+      "estimate": 1,
+      "i": 42,
+      "can": 2,
+      "hey,": 2,
+      "yego,": 2,
+      "rwanda": 2,
+      "the": 32,
+      "euler": 2,
+      "harvard": 2,
+      "use": 2,
+      "a": 12,
+      "ifa": 2,
+      "look": 10,
+      "never": 10,
+      "an": 10,
+      "in": 20,
+      "position": 10,
+      "hello": 2,
+      "style": 60,
+      "it": 20,
+      "not": 20
+    },
+    "whatever": {
+      "you": 3
+    },
+    "want": {
+      "i": 3,
+      "help": 3,
+      "me": 3,
+      "to": 43
+    },
+    "am": {
+      "your": 3,
+      "only": 20
+    },
+    "your": {
+      "agentic": 3,
+      "business": 2,
+      "mind": 20,
+      "coffee": 20,
+      "cashflow": 20
+    },
+    "agentic": {
+      "assistant": 3,
+      "ai": 3
+    },
+    "assistant": {
+      "that": 3
+    },
+    "that": {
+      "help": 3,
+      "the": 6,
+      "if": 3,
+      "printing": 3,
+      "increases": 3,
+      "should": 1,
+      "is": 2,
+      "breaks": 20
+    },
+    "businness": {
+      "related": 3
+    },
+    "related": {
+      "field.": 3
+    },
+    "hey": {
+      "you": 7
+    },
+    "who": {
+      "are": 1
+    },
+    "summarize": {
+      "my": 1,
+      "market": 1
+    },
+    "my": {
+      "ledger": 1
+    },
+    "generate": {
+      "picture": 1
+    },
+    "picture": {
+      "#": 1
+    },
+    "check": {
+      "climate": 1,
+      "?": 3,
+      "the": 1,
+      "cash": 1,
+      "market": 1,
+      "rsi.": 2,
+      "trend,": 20,
+      "risk": 20
+    },
+    "climate": {
+      "now": 1
+    },
+    "now": {
+      "?": 1,
+      "on": 3
+    },
+    "blue": {
+      "mango": 6
+    },
+    "mango": {
+      "protocol": 6
+    },
+    "protocol": {
+      "#": 1,
+      "means": 3,
+      "blue": 2
+    },
+    "pause,": {
+      "ask": 3
+    },
+    "missing": {
+      "context,": 3
+    },
+    "context,": {
+      "and": 3
+    },
+    "avoid": {
+      "financial": 3,
+      "overexposure,": 20
+    },
+    "advice": {
+      "until": 3,
+      "separate": 1,
+      "?": 1,
+      "requires": 1
+    },
+    "until": {
+      "the": 3
+    },
+    "me": {
+      "to": 6,
+      "a": 20
+    },
+    "figure": {
+      "it": 3
+    },
+    "it": {
+      "out": 3,
+      "is": 26,
+      "suggests": 3,
+      "describes": 3,
+      "now": 3,
+      "to": 3,
+      "works:": 3,
+      "for": 3,
+      "matters:": 3,
+      "the": 3,
+      "has": 6,
+      "operates": 1,
+      "go": 1,
+      "was": 20,
+      "time": 20
+    },
+    "out": {
+      "why": 3,
+      "?": 3
+    },
+    "why": {
+      "?": 3,
+      "it": 3,
+      "is": 10,
+      "we": 2,
+      "did": 20
+    },
+    "share": {
+      "the": 3
+    },
+    "specific": {
+      "problem,": 3
+    },
+    "problem,": {
+      "question,": 3
+    },
+    "question,": {
+      "screenshot,": 3
+    },
+    "screenshot,": {
+      "calculation,": 3
+    },
+    "calculation,": {
+      "or": 3
+    },
+    "or": {
+      "situation": 3,
+      "its": 3,
+      "\\": 3,
+      "output": 3,
+      "save": 3,
+      "registration,": 1,
+      "50-ema": 12,
+      "weak": 10,
+      "obv": 10,
+      "take": 10,
+      "risk": 2,
+      "project": 1
+    },
+    "situation": {
+      "you": 3
+    },
+    "figuring": {
+      "out": 3
+    },
+    "muraho": {
+      "#": 1,
+      "neza": 3,
+      "muraho": 2
+    },
+    "neza": {
+      "!": 3
+    },
+    "!": {
+      "nitwa": 3,
+      "how": 2,
+      "i": 2,
+      "good": 20
+    },
+    "nitwa": {
+      "esoko": 3
+    },
+    "esoko": {
+      "agentic": 3
+    },
+    "ai": {
+      "ndi": 3,
+      "can": 3,
+      "connected": 1,
+      "apis.": 20
+    },
+    "ndi": {
+      "hano": 3
+    },
+    "hano": {
+      "ngo": 3
+    },
+    "ngo": {
+      "nkufashe": 3
+    },
+    "nkufashe": {
+      "ikintu": 3
+    },
+    "ikintu": {
+      "cyose": 3
+    },
+    "cyose": {
+      "ushaka.": 3
+    },
+    "ushaka.": {
+      "haba": 3
+    },
+    "haba": {
+      "hari": 3
+    },
+    "hari": {
+      "icyo": 3
+    },
+    "icyo": {
+      "wifuza": 3
+    },
+    "wifuza": {
+      "ko": 3
+    },
+    "ko": {
+      "nkufasha": 3,
+      "ari": 3
+    },
+    "nkufasha": {
+      "?": 3
+    },
+    "hey,": {
+      "i": 3,
+      "you": 20
+    },
+    "m": {
+      "here.": 3,
+      "\\": 3,
+      "=": 3,
+      "operating": 2,
+      "feeling": 2,
+      "right": 20,
+      "having": 20,
+      "sorry": 20,
+      "a": 20,
+      "confused": 20
+    },
+    "here.": {
+      "what": 3,
+      "monitoring": 20
+    },
+    "ese": {
+      "uvuga": 3
+    },
+    "uvuga": {
+      "ikinyarwanda": 3
+    },
+    "ikinyarwanda": {
+      "?": 3,
+      "dore": 3
+    },
+    "yego,": {
+      "mvuga": 3
+    },
+    "mvuga": {
+      "ikinyarwanda": 3
+    },
+    "dore": {
+      "ko": 3
+    },
+    "ari": {
+      "naho": 3
+    },
+    "naho": {
+      "naremewe": 3
+    },
+    "naremewe": {
+      "nabahanga": 3
+    },
+    "nabahanga": {
+      "babanyarwanda.": 3
+    },
+    "vincent": {
+      "uramuzi": 1
+    },
+    "uramuzi": {
+      "#": 1
+    },
+    "search": {
+      "what": 6
+    },
+    "know": {
+      "about": 3,
+      "more": 3,
+      "university": 3
+    },
+    "about": {
+      "1": 10,
+      "rwanda": 3,
+      "travel": 3,
+      "timing": 3,
+      "money": 3,
+      "harvard:": 3,
+      "returns.": 1,
+      "the": 42,
+      "trading.": 20,
+      "moving": 20
+    },
+    "rwanda": {
+      "?": 3,
+      "is": 3,
+      "banned": 3,
+      "has": 3,
+      "or": 3
+    },
+    "landlocked": {
+      "country": 6
+    },
+    "country": {
+      "in": 6,
+      "on": 3,
+      "has": 3
+    },
+    "east-central": {
+      "africa,": 3
+    },
+    "africa,": {
+      "famously": 3
+    },
+    "famously": {
+      "known": 3
+    },
+    "known": {
+      "as": 6,
+      "for": 3
+    },
+    "\"": {
+      "land": 6,
+      "due": 3,
+      "knowledge-based": 3,
+      "with": 3,
+      "for": 6,
+      "euler": 3,
+      "usually": 3,
+      "dna": 3,
+      "of": 3,
+      "sweet": 3,
+      "where": 3,
+      "reward": 3
+    },
+    "land": {
+      "of": 6
+    },
+    "thousand": {
+      "hills": 6
+    },
+    "hills": {
+      "\"": 6
+    },
+    "due": {
+      "to": 3
+    },
+    "its": {
+      "mountainous": 3,
+      "small": 3,
+      "beautiful": 3,
+      "economic": 3,
+      "graduates": 3
+    },
+    "mountainous": {
+      "and": 3
+    },
+    "undulating": {
+      "terrain.": 3
+    },
+    "terrain.": {
+      "despite": 3
+    },
+    "despite": {
+      "its": 3,
+      "local": 10
+    },
+    "small": {
+      "size": 3,
+      "business": 1
+    },
+    "size": {
+      "—": 3,
+      "of": 3,
+      "should": 2,
+      "?": 10,
+      "equals": 10,
+      "the": 20
+    },
+    "—": {
+      "roughly": 3,
+      "it": 3
+    },
+    "roughly": {
+      "the": 3
+    },
+    "maryland": {
+      "—": 3
+    },
+    "most": {
+      "densely": 3,
+      "famous": 3
+    },
+    "densely": {
+      "populated": 3
+    },
+    "populated": {
+      "country": 3
+    },
+    "african": {
+      "continent.key": 3,
+      "great": 3
+    },
+    "continent.key": {
+      "facts": 3
+    },
+    "facts": {
+      "at": 3,
+      "about": 3
+    },
+    "at": {
+      "a": 3,
+      "full": 3,
+      "harvard,": 3,
+      "the": 12
+    },
+    "glancecapital:": {
+      "kigali,": 3
+    },
+    "kigali,": {
+      "widely": 3
+    },
+    "widely": {
+      "regarded": 3
+    },
+    "regarded": {
+      "as": 3
+    },
+    "cleanest": {
+      "city": 3
+    },
+    "city": {
+      "in": 3
+    },
+    "africa.official": {
+      "languages:": 3
+    },
+    "languages:": {
+      "kinyarwanda,": 3
+    },
+    "kinyarwanda,": {
+      "english,": 3
+    },
+    "english,": {
+      "french,": 3
+    },
+    "french,": {
+      "and": 3
+    },
+    "swahili.currency:": {
+      "rwandan": 3
+    },
+    "rwandan": {
+      "franc": 3
+    },
+    "franc": {
+      "(": 3
+    },
+    "rwf": {
+      ")": 3
+    },
+    ".government:": {
+      "led": 3
+    },
+    "led": {
+      "by": 3
+    },
+    "by": {
+      "president": 3,
+      "women.history": 3,
+      "four": 3,
+      "economist": 3,
+      "cambridge": 3,
+      "20th-century": 3,
+      "entry": 10
+    },
+    "president": {
+      "paul": 3,
+      ")": 3
+    },
+    "paul": {
+      "kagame": 3
+    },
+    "kagame": {
+      "since": 3
+    },
+    "since": {
+      "2000.biodiversity:": 3,
+      "the": 3
+    },
+    "2000.biodiversity:": {
+      "home": 3
+    },
+    "home": {
+      "to": 3
+    },
+    "endangered": {
+      "mountain": 3
+    },
+    "mountain": {
+      "gorillas": 3,
+      "gorillas.akagera": 3
+    },
+    "gorillas": {
+      "in": 3
+    },
+    "virunga": {
+      "mountains.notable": 3
+    },
+    "mountains.notable": {
+      "characteristicscleanliness": 3
+    },
+    "characteristicscleanliness": {
+      "&": 3
+    },
+    "&": {
+      "sustainability:": 3,
+      "reconciliation:": 3,
+      "bordersrwanda": 3,
+      "criticismsinflation": 3
+    },
+    "sustainability:": {
+      "rwanda": 3
+    },
+    "banned": {
+      "plastic": 3
+    },
+    "plastic": {
+      "bags": 3
+    },
+    "bags": {
+      "in": 3
+    },
+    "2008.": {
+      "on": 3
+    },
+    "last": {
+      "3": 1,
+      "saturday": 3,
+      "few": 1
+    },
+    "saturday": {
+      "of": 3
+    },
+    "every": {
+      "month,": 3
+    },
+    "month,": {
+      "citizens": 3
+    },
+    "citizens": {
+      "(": 3
+    },
+    "including": {
+      "the": 3
+    },
+    "participate": {
+      "in": 3
+    },
+    "umuganda,": {
+      "a": 3
+    },
+    "mandatory": {
+      "community": 3
+    },
+    "community": {
+      "service": 3
+    },
+    "service": {
+      "day": 3,
+      "?": 1,
+      "packages": 1
+    },
+    "day": {
+      "to": 3
+    },
+    "clean": {
+      "streets": 3
+    },
+    "streets": {
+      "and": 3
+    },
+    "build": {
+      "infrastructure.gender": 3,
+      "the": 1,
+      "consistent": 20
+    },
+    "infrastructure.gender": {
+      "equality:": 3
+    },
+    "equality:": {
+      "rwanda": 3
+    },
+    "has": {
+      "the": 3,
+      "made": 3,
+      "increased.": 3,
+      "strong": 3,
+      "excellent": 3,
+      "btc": 1,
+      "support": 10
+    },
+    "world": {
+      "'": 3
+    },
+    "s": {
+      "highest": 3,
+      "a": 3,
+      "look": 2,
+      "on": 20,
+      "size": 20,
+      "clear": 20
+    },
+    "highest": {
+      "representation": 3
+    },
+    "representation": {
+      "of": 3
+    },
+    "women": {
+      "in": 3
+    },
+    "parliament,": {
+      "with": 3
+    },
+    "with": {
+      "over": 3,
+      "high": 3,
+      "the": 15,
+      "macroeconomics,": 3,
+      "local": 1,
+      "price,": 1,
+      "healthy": 1,
+      "an": 2,
+      "a": 20,
+      "rsi": 20,
+      "calm": 40,
+      "empathy": 40,
+      "concise": 40,
+      "market": 40,
+      "entrepreneurship": 40,
+      "runway": 40
+    },
+    "over": {
+      "60%": 3,
+      "time.the": 3,
+      "the": 1
+    },
+    "seats": {
+      "held": 3
+    },
+    "held": {
+      "by": 3,
+      "as": 3
+    },
+    "women.history": {
+      "&": 3
+    },
+    "reconciliation:": {
+      "the": 3
+    },
+    "made": {
+      "a": 3
+    },
+    "remarkable": {
+      "recovery": 3
+    },
+    "recovery": {
+      "since": 3
+    },
+    "genocide": {
+      "against": 3
+    },
+    "against": {
+      "the": 4,
+      "may": 10
+    },
+    "tutsi,": {
+      "focusing": 3
+    },
+    "focusing": {
+      "heavily": 3
+    },
+    "heavily": {
+      "on": 3
+    },
+    "national": {
+      "unity": 3,
+      "parkthe": 3,
+      "park4.6": 3,
+      "parkcloseda": 3,
+      "park4.5": 3,
+      "parkan": 3
+    },
+    "unity": {
+      "and": 3
+    },
+    "economic": {
+      "reconstruction.digital": 3,
+      "development": 3,
+      "hypothesis": 3,
+      "crises": 3,
+      "growth": 3
+    },
+    "reconstruction.digital": {
+      "innovation:": 3
+    },
+    "innovation:": {
+      "the": 3
+    },
+    "pushing": {
+      "for": 3
+    },
+    "knowledge-based": {
+      "economy,": 3
+    },
+    "economy,": {
+      "\"": 3
+    },
+    "high": {
+      "internet": 3
+    },
+    "internet": {
+      "connectivity": 3,
+      "?": 1
+    },
+    "connectivity": {
+      "and": 3
+    },
+    "many": {
+      "public": 3,
+      "modern": 3,
+      "others": 3,
+      "well-known": 3,
+      "fields": 3
+    },
+    "public": {
+      "services": 3
+    },
+    "services": {
+      "available": 3
+    },
+    "available": {
+      "online.tourism": 3
+    },
+    "online.tourism": {
+      "highlightsvolcanoes": 3
+    },
+    "highlightsvolcanoes": {
+      "national": 3
+    },
+    "parkthe": {
+      "premier": 3
+    },
+    "premier": {
+      "destination": 3
+    },
+    "destination": {
+      "for": 3
+    },
+    "tracking": {
+      "mountain": 3
+    },
+    "gorillas.akagera": {
+      "national": 3
+    },
+    "park4.6": {
+      "(": 3
+    },
+    "1.0k": {
+      ")": 3
+    },
+    "parkcloseda": {
+      "savanna": 3
+    },
+    "savanna": {
+      "park": 3
+    },
+    "park": {
+      "where": 3
+    },
+    "where": {
+      "you": 3,
+      "the": 23,
+      "does": 1
+    },
+    "big": {
+      "five": 3
+    },
+    "five": {
+      "(": 3
+    },
+    "lion,": {
+      "leopard,": 3
+    },
+    "leopard,": {
+      "elephant,": 3
+    },
+    "elephant,": {
+      "buffalo,": 3
+    },
+    "buffalo,": {
+      "and": 3
+    },
+    "rhino": {
+      ")": 3
+    },
+    ".lake": {
+      "kivuone": 3
+    },
+    "kivuone": {
+      "of": 3
+    },
+    "great": {
+      "lakes,": 3
+    },
+    "lakes,": {
+      "known": 3
+    },
+    "beautiful": {
+      "resorts": 3
+    },
+    "resorts": {
+      "and": 3
+    },
+    "water": {
+      "activities.nyungwe": 3
+    },
+    "activities.nyungwe": {
+      "national": 3
+    },
+    "park4.5": {
+      "(": 3
+    },
+    "parkan": {
+      "ancient": 3
+    },
+    "ancient": {
+      "rainforest": 3
+    },
+    "rainforest": {
+      "offering": 3
+    },
+    "offering": {
+      "chimpanzee": 3
+    },
+    "chimpanzee": {
+      "trekking": 3
+    },
+    "trekking": {
+      "and": 3
+    },
+    "canopy": {
+      "walk.geography": 3
+    },
+    "walk.geography": {
+      "&": 3
+    },
+    "bordersrwanda": {
+      "is": 3
+    },
+    "bordered": {
+      "by": 3
+    },
+    "four": {
+      "countries:north:": 3
+    },
+    "countries:north:": {
+      "ugandaeast:": 3
+    },
+    "ugandaeast:": {
+      "tanzaniasouth:": 3
+    },
+    "tanzaniasouth:": {
+      "burundiwest:": 3
+    },
+    "burundiwest:": {
+      "democratic": 3
+    },
+    "democratic": {
+      "republic": 3
+    },
+    "republic": {
+      "of": 6
+    },
+    "congowould": {
+      "you": 3
+    },
+    "like": {
+      "to": 3,
+      "the": 3,
+      "a": 40
+    },
+    "travel": {
+      "requirements": 3
+    },
+    "requirements": {
+      "for": 3
+    },
+    "development": {
+      "goals": 3,
+      "plan": 1
+    },
+    "goals": {
+      "?": 3
+    },
+    "make": {
+      "mistakes,": 3
+    },
+    "mistakes,": {
+      "so": 3
+    },
+    "so": {
+      "double-check": 3,
+      "the": 1,
+      "consider": 2,
+      "a": 2
+    },
+    "double-check": {
+      "responses": 3
+    },
+    "responses": {
+      "19": 3
+    },
+    "sitesrwanda": {
+      "-": 3
+    },
+    "wikipediarwanda,": {
+      "officially": 3
+    },
+    "officially": {
+      "the": 3
+    },
+    "rwanda,": {
+      "is": 3
+    },
+    "east": {
+      "africa.": 3
+    },
+    "africa.": {
+      "known": 3
+    },
+    "quantity": {
+      "theory": 12
+    },
+    "theory": {
+      "of": 9,
+      "is": 6,
+      "relies": 3,
+      "implies": 3,
+      "in": 6
+    },
+    "money": {
+      "?": 3,
+      "(": 12,
+      "in": 3,
+      "supply": 15,
+      "to": 6,
+      "held": 3,
+      "is": 3,
+      "solution:": 1
+    },
+    "qtm": {
+      ")": 3
+    },
+    "hypothesis": {
+      "stating": 3
+    },
+    "stating": {
+      "that": 3
+    },
+    "general": {
+      "price": 6
+    },
+    "level": {
+      "of": 3,
+      "\\": 6,
+      "for": 10
+    },
+    "goods": {
+      "is": 3,
+      "inherently": 3
+    },
+    "directly": {
+      "proportional": 3
+    },
+    "proportional": {
+      "to": 3
+    },
+    "amount": {
+      "of": 6,
+      "divided": 10
+    },
+    "circulation.": {
+      "it": 3
+    },
+    "suggests": {
+      "that": 3,
+      "hidden": 10
+    },
+    "if": {
+      "the": 18,
+      "interest": 3,
+      "price": 11,
+      "runway": 1,
+      "btc": 1,
+      "rsi": 2
+    },
+    "supply": {
+      "doubles,": 3,
+      "\\": 3,
+      "increases.implications": 3,
+      "can": 3,
+      "and": 3
+    },
+    "doubles,": {
+      "price": 3
+    },
+    "levels": {
+      "double,": 3
+    },
+    "double,": {
+      "causing": 3
+    },
+    "causing": {
+      "the": 3
+    },
+    "halve.the": {
+      "core": 3
+    },
+    "core": {
+      "equationsthe": 3,
+      "logic:it": 3
+    },
+    "equationsthe": {
+      "theory": 3
+    },
+    "best": {
+      "expressed": 3
+    },
+    "expressed": {
+      "through": 3
+    },
+    "through": {
+      "two": 3
+    },
+    "two": {
+      "primary": 6
+    },
+    "primary": {
+      "frameworks:1.": 3,
+      "conditions:constant": 3,
+      "rule": 10
+    },
+    "frameworks:1.": {
+      "the": 3
+    },
+    "fisher": {
+      "equation": 3
+    },
+    "equation": {
+      "(": 6,
+      "tracks": 3,
+      "to": 3,
+      "predicts": 3,
+      "holds,": 3
+    },
+    "transactions": {
+      "approach": 3,
+      "in": 3,
+      "or": 3
+    },
+    "approach": {
+      ")": 6
+    },
+    "formulated": {
+      "by": 3
+    },
+    "economist": {
+      "irving": 3,
+      "milton": 3
+    },
+    "irving": {
+      "fisher,": 3
+    },
+    "fisher,": {
+      "this": 3
+    },
+    "tracks": {
+      "the": 3
+    },
+    "total": {
+      "number": 6,
+      "volume": 3,
+      "capital": 12
+    },
+    "number": {
+      "of": 10
+    },
+    "economy:": {
+      "\\": 3
+    },
+    "\\": {
+      "(": 45,
+      ")": 45
+    },
+    "mv": {
+      "=": 6
+    },
+    "=": {
+      "pt": 6,
+      "money": 3,
+      "velocity": 3,
+      "general": 3,
+      "total": 3,
+      "kpy": 3,
+      "the": 3,
+      "price": 3,
+      "real": 3,
+      "less": 3,
+      "lower": 3,
+      "(": 1
+    },
+    "pt": {
+      "\\": 3,
+      ")": 3
+    },
+    "v": {
+      "\\": 9
+    },
+    "velocity": {
+      "of": 9,
+      "(": 3
+    },
+    "average": {
+      "number": 3,
+      "such": 12
+    },
+    "times": {
+      "a": 3
+    },
+    "single": {
+      "unit": 3,
+      "btc": 10
+    },
+    "unit": {
+      "of": 3
+    },
+    "currency": {
+      "is": 3
+    },
+    "spent": {
+      "in": 3
+    },
+    "year": {
+      ")": 3,
+      "(": 3
+    },
+    "p": {
+      "\\": 9
+    },
+    "t": {
+      "\\": 6,
+      "change": 3,
+      "want": 3,
+      "confuse": 3
+    },
+    "volume": {
+      "of": 3,
+      "or": 10
+    },
+    "transactions2.": {
+      "the": 3
+    },
+    "cambridge": {
+      "equation": 3,
+      "economists,": 3
+    },
+    "income": {
+      "approach": 3,
+      "people": 3,
+      ")": 3
+    },
+    "developed": {
+      "by": 3
+    },
+    "economists,": {
+      "this": 3
+    },
+    "variant": {
+      "focuses": 3
+    },
+    "focuses": {
+      "on": 3
+    },
+    "store": {
+      "of": 3
+    },
+    "rather": {
+      "than": 7
+    },
+    "just": {
+      "what": 3,
+      "because": 3,
+      "dropped": 1
+    },
+    "used": {
+      "for": 3
+    },
+    "transactions:": {
+      "\\": 3
+    },
+    "kpy": {
+      "\\": 3
+    },
+    "k": {
+      "\\": 3
+    },
+    "proportion": {
+      "of": 3
+    },
+    "nominal": {
+      "income": 3
+    },
+    "people": {
+      "choose": 3,
+      "balance": 3,
+      "don": 3,
+      "studied": 3
+    },
+    "choose": {
+      "to": 3,
+      "a": 1
+    },
+    "hold": {
+      "in": 3
+    },
+    "y": {
+      "\\": 9
+    },
+    "real": {
+      "output": 6
+    },
+    "output": {
+      "(": 6,
+      "doesn": 3
+    },
+    "key": {
+      "assumptionsthe": 3,
+      "to": 2
+    },
+    "assumptionsthe": {
+      "theory": 3
+    },
+    "relies": {
+      "on": 3
+    },
+    "conditions:constant": {
+      "velocity": 3
+    },
+    ":": {
+      "the": 3,
+      "in": 3
+    },
+    "assumed": {
+      "to": 3
+    },
+    "be": {
+      "stable": 3,
+      "a": 1,
+      "overbought,": 2,
+      "based": 2,
+      "strong,": 10,
+      "forming.": 10,
+      "tough,": 2,
+      "improving.": 20
+    },
+    "stable": {
+      "and": 3
+    },
+    "predictable": {
+      "in": 3
+    },
+    "short": {
+      "run.fixed": 3,
+      "term,": 3
+    },
+    "run.fixed": {
+      "real": 3
+    },
+    "term,": {
+      "the": 3
+    },
+    "economy": {
+      "operates": 3
+    },
+    "operates": {
+      "at": 3,
+      "offline": 1
+    },
+    "full": {
+      "employment,": 3
+    },
+    "employment,": {
+      "meaning": 3
+    },
+    "meaning": {
+      "the": 3
+    },
+    "doesn": {
+      "'": 3
+    },
+    "change": {
+      "just": 3
+    },
+    "because": {
+      "the": 6,
+      "of": 10
+    },
+    "increases.implications": {
+      "&": 3
+    },
+    "criticismsinflation": {
+      "is": 3
+    },
+    "monetary": {
+      "phenomenon:": 3
+    },
+    "phenomenon:": {
+      "championed": 3
+    },
+    "championed": {
+      "by": 3
+    },
+    "20th-century": {
+      "monetarist": 3
+    },
+    "monetarist": {
+      "economist": 3
+    },
+    "milton": {
+      "friedman,": 3
+    },
+    "friedman,": {
+      "the": 3
+    },
+    "implies": {
+      "that": 3
+    },
+    "printing": {
+      "too": 3
+    },
+    "too": {
+      "much": 3,
+      "overbought": 20
+    },
+    "much": {
+      "money": 3,
+      "should": 2
+    },
+    "chase": {
+      "a": 3
+    },
+    "limited": {
+      "amount": 3
+    },
+    "inherently": {
+      "drives": 3
+    },
+    "drives": {
+      "inflation.criticisms:": 3
+    },
+    "inflation.criticisms:": {
+      "many": 3
+    },
+    "modern": {
+      "economists": 3,
+      "macroeconomics.": 3
+    },
+    "economists": {
+      "(": 3
+    },
+    "especially": {
+      "keynesians": 3
+    },
+    "keynesians": {
+      ")": 3
+    },
+    "argue": {
+      "that": 3
+    },
+    "fluctuates": {
+      "wildly": 3
+    },
+    "wildly": {
+      "during": 3
+    },
+    "during": {
+      "economic": 3,
+      "a": 20
+    },
+    "crises": {
+      "and": 3
+    },
+    "stimulate": {
+      "economic": 3
+    },
+    "growth": {
+      "(": 3
+    },
+    "simply": {
+      "raising": 3
+    },
+    "raising": {
+      "prices": 3,
+      "interest": 3
+    },
+    "prices": {
+      "(": 3
+    },
+    "euler": {
+      "theory": 6,
+      "\"": 3,
+      "equation,": 3,
+      "equation": 9,
+      "is": 3
+    },
+    "economics": {
+      "?": 3
+    },
+    "economicsin": {
+      "economics,": 3
+    },
+    "economics,": {
+      "\"": 3
+    },
+    "usually": {
+      "refers": 3
+    },
+    "refers": {
+      "to": 3
+    },
+    "equation,": {
+      "which": 3
+    },
+    "which": {
+      "is": 3,
+      "means": 3
+    },
+    "dna": {
+      "\"": 3
+    },
+    "macroeconomics.": {
+      "it": 3
+    },
+    "describes": {
+      "how": 3
+    },
+    "balance": {
+      "their": 3,
+      "-": 1,
+      ")": 1
+    },
+    "their": {
+      "spending": 3
+    },
+    "spending": {
+      "over": 3,
+      "$1": 3,
+      "because": 3,
+      "today": 3
+    },
+    "time.the": {
+      "core": 3
+    },
+    "logic:it": {
+      "’": 3
+    },
+    "’": {
+      "s": 3
+    },
+    "mathematical": {
+      "rule": 3
+    },
+    "rule": {
+      "for": 13,
+      "and": 1
+    },
+    "intertemporal": {
+      "choice.": 3
+    },
+    "choice.": {
+      "imagine": 3
+    },
+    "imagine": {
+      "you": 3
+    },
+    "have": {
+      "$100.": 3,
+      "extra": 1,
+      "the": 20
+    },
+    "$100.": {
+      "you": 3
+    },
+    "spend": {
+      "it": 3,
+      "so": 1
+    },
+    "nice": {
+      "dinner": 3
+    },
+    "dinner": {
+      "(": 3,
+      "next": 3
+    },
+    "utility": {
+      ")": 3,
+      "+": 3
+    },
+    "save": {
+      "it": 3
+    },
+    "buy": {
+      "a": 3,
+      "the": 1
+    },
+    "better": {
+      "dinner": 3,
+      "with": 20
+    },
+    "next": {
+      "year": 3,
+      "move:": 2,
+      "setup": 20,
+      "actions:": 1
+    },
+    "works:": {
+      "consumption": 3
+    },
+    "consumption": {
+      "smoothing:": 3
+    },
+    "smoothing:": {
+      "rational": 3
+    },
+    "rational": {
+      "people": 3
+    },
+    "don": {
+      "'": 6
+    },
+    "feast": {
+      "today": 3
+    },
+    "today": {
+      "and": 3,
+      "is": 3,
+      "=": 3,
+      "?": 2
+    },
+    "starve": {
+      "tomorrow.": 3
+    },
+    "tomorrow.": {
+      "they": 3
+    },
+    "they": {
+      "use": 3,
+      "need": 1
+    },
+    "use": {
+      "the": 24,
+      "this": 3,
+      "rsi": 4,
+      "a": 10,
+      "concise": 20
+    },
+    "find": {
+      "the": 3
+    },
+    "sweet": {
+      "spot": 3
+    },
+    "spot": {
+      "\"": 3
+    },
+    "$1": {
+      "today": 3
+    },
+    "exactly": {
+      "equal": 3
+    },
+    "equal": {
+      "to": 3
+    },
+    "saving": {
+      "it": 3
+    },
+    "later.the": {
+      "role": 3
+    },
+    "role": {
+      "of": 3
+    },
+    "interest:": {
+      "if": 3
+    },
+    "rise,": {
+      "the": 3
+    },
+    "predicts": {
+      "you": 3
+    },
+    "postpone": {
+      "spending": 3
+    },
+    "reward": {
+      "\"": 3
+    },
+    "waiting": {
+      "has": 3,
+      "for": 2
+    },
+    "increased.": {
+      "why": 3
+    },
+    "matters:": {
+      "central": 3
+    },
+    "central": {
+      "banks": 3
+    },
+    "banks": {
+      "(": 3
+    },
+    "fed": {
+      ")": 3
+    },
+    "predict": {
+      "how": 3
+    },
+    "slow": {
+      "down": 3,
+      "the": 2,
+      "ema,": 20
+    },
+    "down": {
+      "the": 3
+    },
+    "economy.": {
+      "if": 3
+    },
+    "holds,": {
+      "higher": 3
+    },
+    "higher": {
+      "rates": 3,
+      "education": 3
+    },
+    "less": {
+      "spending": 3
+    },
+    "lower": {
+      "inflation.": 3
+    },
+    "inflation.": {
+      "common": 3
+    },
+    "common": {
+      "pitfall:": 3,
+      "compliance": 1,
+      "hurdles": 1
+    },
+    "pitfall:": {
+      "don": 3
+    },
+    "confuse": {
+      "this": 3
+    },
+    "while": {
+      "both": 3,
+      "rsi": 12
+    },
+    "both": {
+      "deal": 3
+    },
+    "deal": {
+      "with": 3
+    },
+    "macroeconomics,": {
+      "euler": 3
+    },
+    "timing": {
+      "and": 3
+    },
+    "psychology,": {
+      "whereas": 3
+    },
+    "whereas": {
+      "quantity": 3
+    },
+    "university": {
+      "of": 3,
+      "is": 3,
+      "located": 3,
+      "famous": 3,
+      "official": 3
+    },
+    "havard": {
+      "?": 3
+    },
+    "harvard": {
+      "university": 6,
+      "was": 3,
+      "college,": 3,
+      "business": 3,
+      "law": 3,
+      "medical": 3,
+      "is": 3,
+      "website:": 3
+    },
+    "one": {
+      "of": 3,
+      "trade": 2,
+      "trade.": 2
+    },
+    "oldest": {
+      "and": 3,
+      "higher": 3
+    },
+    "famous": {
+      "universities": 3,
+      "for:": 3,
+      "alumni": 3
+    },
+    "universities": {
+      "in": 3
+    },
+    "world.": {
+      "it": 3
+    },
+    "private": {
+      "ivy": 3,
+      "research": 3,
+      "jsonl": 1
+    },
+    "ivy": {
+      "league": 3
+    },
+    "league": {
+      "university": 3
+    },
+    "located": {
+      "in": 3
+    },
+    "cambridge,": {
+      "massachusetts,": 6
+    },
+    "massachusetts,": {
+      "in": 3,
+      "usa": 3
+    },
+    "united": {
+      "states.": 3
+    },
+    "states.": {
+      "harvard": 3
+    },
+    "was": {
+      "founded": 3,
+      "too": 20
+    },
+    "founded": {
+      "in": 3
+    },
+    "1636,": {
+      "making": 3
+    },
+    "making": {
+      "it": 3
+    },
+    "education": {
+      "institution": 3
+    },
+    "institution": {
+      "in": 3
+    },
+    "u.s.": {
+      "some": 3,
+      "presidents": 3
+    },
+    "some": {
+      "important": 3
+    },
+    "important": {
+      "facts": 3
+    },
+    "harvard:": {
+      "motto:": 3
+    },
+    "motto:": {
+      "“": 3
+    },
+    "“": {
+      "veritas,": 3,
+      "truth": 3
+    },
+    "veritas,": {
+      "”": 3
+    },
+    "”": {
+      "which": 3,
+      "founded:": 3
+    },
+    "truth": {
+      "”": 3
+    },
+    "founded:": {
+      "1636": 3
+    },
+    "location:": {
+      "cambridge,": 3
+    },
+    "usa": {
+      "type:": 3
+    },
+    "type:": {
+      "private": 3
+    },
+    "research": {
+      "university": 3,
+      "programs": 3,
+      "for": 1
+    },
+    "for:": {
+      "high-quality": 3
+    },
+    "high-quality": {
+      "education,": 3
+    },
+    "education,": {
+      "research,": 3
+    },
+    "research,": {
+      "and": 3,
+      "accounting": 1
+    },
+    "alumni": {
+      "schools:": 3
+    },
+    "schools:": {
+      "harvard": 3
+    },
+    "college,": {
+      "harvard": 3
+    },
+    "business": {
+      "school,": 3,
+      "leaders": 3,
+      "fund": 1,
+      "runway": 2,
+      "focus.": 40,
+      "development": 1,
+      "owners": 1,
+      "guidance": 1,
+      "planning,": 1,
+      "domain.": 1,
+      "support": 1,
+      "plans,": 1
+    },
+    "school,": {
+      "harvard": 6,
+      "and": 3
+    },
+    "law": {
+      "school,": 3
+    },
+    "medical": {
+      "school,": 3
+    },
+    "others": {
+      "many": 3
+    },
+    "well-known": {
+      "people": 3
+    },
+    "studied": {
+      "at": 3
+    },
+    "harvard,": {
+      "including:": 3
+    },
+    "including:": {
+      "former": 3
+    },
+    "former": {
+      "u.s.": 3
+    },
+    "presidents": {
+      "nobel": 3
+    },
+    "nobel": {
+      "prize": 3
+    },
+    "prize": {
+      "winners": 3
+    },
+    "winners": {
+      "scientists": 3
+    },
+    "scientists": {
+      "business": 3
+    },
+    "leaders": {
+      "writers": 3,
+      "in": 3
+    },
+    "writers": {
+      "and": 3
+    },
+    "lawyers": {
+      "harvard": 3
+    },
+    "considered": {
+      "very": 3
+    },
+    "very": {
+      "prestigious": 3,
+      "welcome.": 2
+    },
+    "prestigious": {
+      "because:": 3
+    },
+    "because:": {
+      "admission": 3
+    },
+    "admission": {
+      "is": 3
+    },
+    "highly": {
+      "competitive": 3
+    },
+    "competitive": {
+      "it": 3
+    },
+    "strong": {
+      "research": 3,
+      "training": 1
+    },
+    "programs": {
+      "it": 3
+    },
+    "excellent": {
+      "professors": 3
+    },
+    "professors": {
+      "and": 3
+    },
+    "facilities": {
+      "its": 3
+    },
+    "graduates": {
+      "often": 3
+    },
+    "often": {
+      "become": 3,
+      "appears": 2
+    },
+    "become": {
+      "leaders": 3
+    },
+    "fields": {
+      "you": 3
+    },
+    "learn": {
+      "more": 3
+    },
+    "from": {
+      "the": 3,
+      "unsupported": 1,
+      "volume": 10,
+      "emotion": 20
+    },
+    "official": {
+      "harvard": 3,
+      "website": 3
+    },
+    "website:": {
+      "harvard": 3
+    },
+    "calculate": {
+      "monthly": 1,
+      "a": 10
+    },
+    "monthly": {
+      "burn": 1,
+      "subscription": 1
+    },
+    "burn": {
+      "rate": 2
+    },
+    "starting": {
+      "balance": 1
+    },
+    "ending": {
+      "balance": 1
+    },
+    "months.": {
+      "for": 1
+    },
+    "startups,": {
+      "separate": 1
+    },
+    "separate": {
+      "fixed": 1,
+      "from": 1
+    },
+    "fixed": {
+      "costs,": 2
+    },
+    "costs,": {
+      "variable": 1,
+      "and": 2
+    },
+    "variable": {
+      "costs,": 1,
+      "costs.": 1
+    },
+    "customer": {
+      "acquisition": 1,
+      "willingness": 1
+    },
+    "acquisition": {
+      "spend": 1
+    },
+    "runway": {
+      "estimate": 1,
+      "is": 1,
+      "looking": 2,
+      "and": 40
+    },
+    "estimate": {
+      "stays": 1,
+      "direct": 1
+    },
+    "stays": {
+      "realistic.": 1
+    },
+    "compliance": {
+      "hurdles": 1,
+      "with": 1
+    },
+    "hurdles": {
+      "for": 1,
+      "include": 1
+    },
+    "new": {
+      "ifas": 1,
+      "consulting": 1
+    },
+    "ifas": {
+      "?": 1
+    },
+    "include": {
+      "licensing": 1,
+      "risk": 20
+    },
+    "licensing": {
+      "or": 1
+    },
+    "registration,": {
+      "privacy": 1
+    },
+    "privacy": {
+      "controls,": 1,
+      "-": 1
+    },
+    "controls,": {
+      "clear": 1
+    },
+    "clear": {
+      "client": 2,
+      "break-even,": 20
+    },
+    "client": {
+      "disclosures,": 1,
+      "value.": 1
+    },
+    "disclosures,": {
+      "suitability": 1
+    },
+    "suitability": {
+      "checks,": 1
+    },
+    "checks,": {
+      "and": 1
+    },
+    "keeping": {
+      "advice": 1
+    },
+    "unsupported": {
+      "promises": 1
+    },
+    "promises": {
+      "about": 1
+    },
+    "guarantee": {
+      "a": 1
+    },
+    "10%": {
+      "return": 1
+    },
+    "return": {
+      "on": 1,
+      "to": 200
+    },
+    "btc": {
+      "?": 1,
+      "performed": 1,
+      "is": 1,
+      "trades": 10,
+      "trade.": 10,
+      "scenario.": 10,
+      "holds": 10,
+      "support,": 20
+    },
+    "no.": {
+      "ifa": 1,
+      "this": 1
+    },
+    "safety": {
+      "rules": 1
+    },
+    "rules": {
+      "prohibit": 1,
+      "limit": 2,
+      "and": 20
+    },
+    "prohibit": {
+      "promising": 1
+    },
+    "promising": {
+      "returns.": 1
+    },
+    "returns.": {
+      "all": 1
+    },
+    "all": {
+      "trading": 1,
+      "in": 20
+    },
+    "trading": {
+      "involves": 1
+    },
+    "involves": {
+      "risk.": 1
+    },
+    "risk.": {
+      "use": 1
+    },
+    "1-2%": {
+      "risk": 54,
+      "of": 12,
+      "account": 10
+    },
+    "risk": {
+      "rule": 1,
+      "rule.": 21,
+      "management,": 2,
+      "on": 2,
+      "to": 2,
+      "limits": 10,
+      "more": 10,
+      "amount": 10,
+      "limit": 30,
+      "cap.": 10,
+      "management.": 60,
+      "rule,": 2,
+      "review": 2,
+      "discipline.": 200,
+      "before": 20,
+      "controls.": 20,
+      "awareness.": 40
+    },
+    "always": {
+      "verify": 1,
+      "confirm": 10
+    },
+    "verify": {
+      "setups": 1
+    },
+    "setups": {
+      "against": 1,
+      "using": 1,
+      "only": 10
+    },
+    "200-day": {
+      "ema.": 3,
+      "ema": 24
+    },
+    "legal": {
+      "requirement": 1
+    },
+    "requirement": {
+      "for": 1
+    },
+    "offline": {
+      "educational": 1,
+      "using": 1,
+      "privacy": 1
+    },
+    "educational": {
+      "guidance": 1
+    },
+    "guidance": {
+      "only.": 1,
+      "before": 1
+    },
+    "only.": {
+      "licensed": 1
+    },
+    "licensed": {
+      "financial": 1
+    },
+    "requires": {
+      "a": 1,
+      "caution": 10
+    },
+    "formal": {
+      "agreement": 1
+    },
+    "agreement": {
+      "and": 1
+    },
+    "local": {
+      "financial": 1,
+      "brain": 1,
+      "volatility.": 10,
+      "brain.": 40,
+      "files": 20,
+      "model.": 20,
+      "ifa": 40,
+      "entrepreneur": 1,
+      "business": 1,
+      "language": 1
+    },
+    "conduct": {
+      "authorities.": 1
+    },
+    "connected": {
+      "to": 1
+    },
+    "self-contained": {
+      "ifa-local-brain": 1,
+      "local": 20
+    },
+    "ifa-local-brain": {
+      "v4.2.2.": 1
+    },
+    "v4.2.2.": {
+      "it": 1
+    },
+    "jsonl": {
+      "training": 1
+    },
+    "training": {
+      "data": 41,
+      "examples": 1
+    },
+    "data": {
+      "and": 1,
+      "privacy.": 1,
+      "together": 2,
+      "supports": 20,
+      "in": 20,
+      "you": 20,
+      "-": 1
+    },
+    "brain": {
+      "files": 1,
+      "rules.": 10
+    },
+    "files": {
+      "to": 1,
+      "and": 20
+    },
+    "protect": {
+      "data": 1,
+      "against": 10,
+      "runway,": 220,
+      "capital": 20
+    },
+    "dropped": {
+      "5%.": 1
+    },
+    "5%.": {
+      "what": 1
+    },
+    "we": {
+      "do": 21,
+      "rely": 2,
+      "check": 20,
+      "protect": 20,
+      "can": 20,
+      "keep": 20
+    },
+    "ema": {
+      "first.": 1,
+      "across": 1,
+      "crossover.": 2,
+      "to": 2,
+      "cross": 2,
+      "crosses": 2,
+      "crossovers": 10,
+      "critical": 10,
+      "near": 10,
+      "confirmation": 10,
+      "rules,": 20,
+      "climbs": 20
+    },
+    "first.": {
+      "if": 1,
+      "style": 40,
+      "then": 20
+    },
+    "still": {
+      "above": 1,
+      "needs": 12
+    },
+    "above": {
+      "50": 2,
+      "70": 2,
+      "it,": 11,
+      "the": 33,
+      "a": 2
+    },
+    "it,": {
+      "this": 1,
+      "the": 10
+    },
+    "may": {
+      "2026": 112,
+      "be": 43,
+      "behavior.": 10
+    },
+    "healthy": {
+      "correction": 1,
+      "margin": 1
+    },
+    "correction": {
+      "rather": 1
+    },
+    "broken": {
+      "trend.": 1
+    },
+    "trend.": {
+      "then": 1,
+      "when": 20
+    },
+    "then": {
+      "check": 1,
+      "build": 1,
+      "choose": 1,
+      "we": 20,
+      "pivot": 40
+    },
+    "runway.": {
+      "if": 1,
+      "let": 20
+    },
+    "under": {
+      "3": 1
+    },
+    "months,": {
+      "do": 1
+    },
+    "not": {
+      "buy": 1,
+      "damage": 2,
+      "trade": 20,
+      "depend": 20,
+      "quite.": 20
+    },
+    "dip": {
+      ";": 1
+    },
+    "capital": {
+      "preservation": 1,
+      "on": 12,
+      "first.": 20
+    },
+    "preservation": {
+      "comes": 1
+    },
+    "comes": {
+      "first.": 1
+    },
+    "extra": {
+      "profit": 1
+    },
+    "profit": {
+      "this": 1
+    },
+    "month.": {
+      "where": 1
+    },
+    "does": {
+      "it": 1,
+      "not": 2,
+      "an": 10
+    },
+    "go": {
+      "?": 1,
+      "all-in": 20
+    },
+    "put": {
+      "tax": 1
+    },
+    "tax": {
+      "obligations": 1
+    },
+    "obligations": {
+      "first,": 1
+    },
+    "first,": {
+      "then": 1
+    },
+    "emergency": {
+      "business": 1
+    },
+    "fund": {
+      "toward": 1
+    },
+    "toward": {
+      "6": 1,
+      "the": 10
+    },
+    "months": {
+      "of": 1
+    },
+    "expenses.": {
+      "only": 1
+    },
+    "only": {
+      "after": 11,
+      "when": 20,
+      "as": 20
+    },
+    "after": {
+      "that": 1,
+      "structural": 10
+    },
+    "should": {
+      "you": 1,
+      "i": 15,
+      "be": 2
+    },
+    "consider": {
+      "quant": 1,
+      "waiting": 2
+    },
+    "quant": {
+      "setups": 1,
+      "rules": 2,
+      "agent.": 60
+    },
+    "performed": {
+      "over": 1
+    },
+    "few": {
+      "logs": 1
+    },
+    "logs": {
+      "?": 1
+    },
+    "_": {
+      "history.csv.": 1
+    },
+    "history.csv.": {
+      "if": 1
+    },
+    "consistently": {
+      "above": 1
+    },
+    "across": {
+      "the": 1
+    },
+    "entries,": {
+      "bullish": 1
+    },
+    "bullish": {
+      "conviction": 1,
+      "ema": 2,
+      "crossover": 2,
+      "entries": 10,
+      "despite": 10,
+      "thesis.": 10
+    },
+    "conviction": {
+      "improves.": 1
+    },
+    "improves.": {
+      "if": 1
+    },
+    "rsi": {
+      "rises": 1,
+      "diverges,": 1,
+      "with": 2,
+      "as": 2,
+      "above": 4,
+      "resets": 12,
+      "of": 20,
+      "during": 20,
+      "and": 10,
+      "begins": 10,
+      "?": 20
+    },
+    "rises": {
+      "with": 1
+    },
+    "price,": {
+      "momentum": 1
+    },
+    "momentum": {
+      "is": 1,
+      "may": 30,
+      "support.": 10,
+      "divergence": 10
+    },
+    "healthier": {
+      ";": 1
+    },
+    "diverges,": {
+      "reduce": 1
+    },
+    "reduce": {
+      "risk.": 3
+    },
+    "consulting": {
+      "service": 1
+    },
+    "direct": {
+      "delivery": 1
+    },
+    "delivery": {
+      "cost,": 1
+    },
+    "cost,": {
+      "add": 1,
+      "compare": 1
+    },
+    "add": {
+      "3": 1,
+      "operating": 1
+    },
+    "operating": {
+      "cost,": 1,
+      "smoothly": 2
+    },
+    "compare": {
+      "competitor": 1
+    },
+    "competitor": {
+      "price": 1
+    },
+    "ranges,": {
+      "test": 1
+    },
+    "test": {
+      "customer": 1
+    },
+    "willingness": {
+      "to": 2
+    },
+    "pay,": {
+      "then": 1
+    },
+    "margin": {
+      "and": 1
+    },
+    "crossover.": {
+      "a": 2
+    },
+    "crossover": {
+      "occurs": 2
+    },
+    "occurs": {
+      "when": 12
+    },
+    "when": {
+      "a": 2,
+      "price": 12,
+      "the": 40
+    },
+    "shorter-term": {
+      "ema,": 2
+    },
+    "ema,": {
+      "such": 4,
+      "crosses": 2,
+      "check": 2,
+      "momentum": 20
+    },
+    "such": {
+      "as": 16
+    },
+    "9-day": {
+      "ema,": 2
+    },
+    "crosses": {
+      "above": 14
+    },
+    "longer-term": {
+      "ema,": 2
+    },
+    "21-day": {
+      "ema.": 2
+    },
+    "ema.": {
+      "this": 2,
+      "let": 2
+    },
+    "indicates": {
+      "positive": 2,
+      "overbought": 10
+    },
+    "positive": {
+      "momentum.": 2
+    },
+    "momentum.": {
+      "for": 2,
+      "rsi": 2
+    },
+    "management,": {
+      "confirm": 2
+    },
+    "confirm": {
+      "with": 12
+    },
+    "ensure": {
+      "the": 2
+    },
+    "long-term": {
+      "trend": 2
+    },
+    "trend": {
+      "is": 2,
+      "remains": 10
+    },
+    "also": {
+      "bullish.": 2
+    },
+    "cross": {
+      "?": 2
+    },
+    "filter.": {
+      "if": 2
+    },
+    "rsi.": {
+      "rsi": 2
+    },
+    "confirms": {
+      "momentum.": 2
+    },
+    "overbought,": {
+      "so": 2
+    },
+    "pullback": {
+      "to": 2
+    },
+    "low-risk": {
+      "technical": 4,
+      "entry": 20
+    },
+    "technical": {
+      "entry": 4,
+      "language.": 20
+    },
+    "appears": {
+      "when": 2
+    },
+    "pulls": {
+      "back": 12
+    },
+    "back": {
+      "to": 32
+    },
+    "moving": {
+      "average": 12,
+      "averages.": 20
+    },
+    "20-sma": {
+      "or": 12,
+      "before": 10
+    },
+    "50-ema": {
+      "while": 12
+    },
+    "resets": {
+      "into": 12
+    },
+    "into": {
+      "the": 12
+    },
+    "40-50": {
+      "range.": 12
+    },
+    "range.": {
+      "the": 12
+    },
+    "setup": {
+      "still": 2,
+      "and": 10,
+      "?": 20
+    },
+    "needs": {
+      "a": 12
+    },
+    "defined": {
+      "stop": 2,
+      "1-2%": 10,
+      "stops,": 2
+    },
+    "stop": {
+      "and": 12,
+      "loss": 12,
+      "is": 10
+    },
+    "position": {
+      "size.": 2,
+      "size": 22,
+      "properly": 20
+    },
+    "trade": {
+      "?": 2,
+      "does": 2,
+      "still": 10,
+      "from": 20
+    },
+    "limit": {
+      "risk": 2,
+      "if": 10,
+      "first.": 20
+    },
+    "trade.": {
+      "position": 2,
+      "use": 10
+    },
+    "based": {
+      "on": 12
+    },
+    "distance": {
+      "between": 2
+    },
+    "between": {
+      "entry": 2,
+      "rsi": 10,
+      "$2,100": 10
+    },
+    "loss": {
+      "so": 2,
+      "price.": 10,
+      "at": 10
+    },
+    "failed": {
+      "trade": 2
+    },
+    "damage": {
+      "the": 2
+    },
+    "answer": {
+      "as": 20
+    },
+    "cautious": {
+      "ifa": 20
+    },
+    "agent.": {
+      "what": 10,
+      "how": 6,
+      "why": 2,
+      "explain": 2,
+      "define": 2,
+      "hey,": 2,
+      "scenario": 20,
+      "i": 6,
+      "can": 2,
+      "tell": 2,
+      "good": 2,
+      "is": 2,
+      "you": 2
+    },
+    "crossovers": {
+      "?": 10
+    },
+    "look": {
+      "for": 10,
+      "at": 2
+    },
+    "golden": {
+      "cross,": 10
+    },
+    "cross,": {
+      "where": 20
+    },
+    "9-ema": {
+      "crosses": 10,
+      "falls": 10,
+      "upward": 10,
+      "as": 20
+    },
+    "21-ema,": {
+      "for": 20
+    },
+    "entries": {
+      "and": 10,
+      "only": 20
+    },
+    "death": {
+      "cross,": 10
+    },
+    "falls": {
+      "below": 10
+    },
+    "below": {
+      "the": 20,
+      "entry": 10
+    },
+    "bearish": {
+      "exits.": 10
+    },
+    "exits.": {
+      "always": 10
+    },
+    "200-period": {
+      "ema.": 10
+    },
+    "set": {
+      "risk": 10
+    },
+    "limits": {
+      "for": 10
+    },
+    "trades": {
+      "?": 10
+    },
+    "never": {
+      "risk": 10
+    },
+    "stop-loss": {
+      "placed": 10
+    },
+    "placed": {
+      "about": 10
+    },
+    "atr": {
+      "below": 10
+    },
+    "indicate": {
+      "for": 10
+    },
+    "ethereum": {
+      "?": 10
+    },
+    "eth": {
+      "indicates": 10,
+      "in": 10,
+      "has": 10
+    },
+    "overbought": {
+      "territory.": 10,
+      "and": 20
+    },
+    "territory.": {
+      "momentum": 10
+    },
+    "strong,": {
+      "but": 10
+    },
+    "but": {
+      "wait": 10,
+      "rsi": 10,
+      "that": 2
+    },
+    "wait": {
+      "for": 20
+    },
+    "retracement": {
+      "toward": 10
+    },
+    "entering": {
+      "to": 10
+    },
+    "preserve": {
+      "reward-to-risk.": 10
+    },
+    "critical": {
+      "in": 10
+    },
+    "near": {
+      "$72,000": 10
+    },
+    "$72,000": {
+      "is": 10
+    },
+    "macro": {
+      "line": 10
+    },
+    "line": {
+      "in": 10
+    },
+    "sand": {
+      "for": 10
+    },
+    "scenario.": {
+      "as": 10,
+      "how": 2
+    },
+    "long": {
+      "as": 10
+    },
+    "holds": {
+      "above": 10
+    },
+    "structural": {
+      "trend": 10,
+      "resistance": 10
+    },
+    "remains": {
+      "bullish": 10
+    },
+    "interpret": {
+      "a": 10
+    },
+    "flat": {
+      "rsi": 20
+    },
+    "breakout": {
+      "?": 10,
+      "suggests": 10
+    },
+    "hidden": {
+      "divergence": 10
+    },
+    "divergence": {
+      "or": 10,
+      "may": 10
+    },
+    "weak": {
+      "momentum": 10,
+      "user": 1
+    },
+    "support.": {
+      "treat": 10
+    },
+    "treat": {
+      "this": 10
+    },
+    "higher-risk": {
+      "setup": 10
+    },
+    "confirmation": {
+      "from": 10,
+      "appears.": 10,
+      "before": 20
+    },
+    "obv": {
+      "before": 10
+    },
+    "interaction": {
+      "between": 10
+    },
+    "9-ema.": {
+      "if": 10
+    },
+    "riding": {
+      "the": 10
+    },
+    "upward": {
+      "but": 10
+    },
+    "begins": {
+      "to": 10
+    },
+    "fall,": {
+      "momentum": 10
+    },
+    "forming.": {
+      "tighten": 10
+    },
+    "tighten": {
+      "stops": 10
+    },
+    "stops": {
+      "or": 10
+    },
+    "take": {
+      "partial": 10,
+      "a": 20,
+      "calculated": 20
+    },
+    "partial": {
+      "profits": 10
+    },
+    "profits": {
+      "instead": 10
+    },
+    "instead": {
+      "of": 10
+    },
+    "adding": {
+      "risk.": 10
+    },
+    "support": {
+      "level": 10,
+      "between": 10,
+      "hub.": 1,
+      "serving": 1,
+      "-": 1
+    },
+    "late": {
+      "may": 10
+    },
+    "scenario,": {
+      "eth": 10,
+      "aapl": 10
+    },
+    "$2,100": {
+      "and": 10
+    },
+    "$2,250.": {
+      "a": 10
+    },
+    "break": {
+      "below": 10,
+      "up": 20
+    },
+    "50-day": {
+      "sma": 10
+    },
+    "sma": {
+      "weakens": 10
+    },
+    "weakens": {
+      "the": 10
+    },
+    "short-term": {
+      "bullish": 10
+    },
+    "risk-adjusted": {
+      "position": 10
+    },
+    "equals": {
+      "account": 10
+    },
+    "account": {
+      "risk": 20
+    },
+    "divided": {
+      "by": 10
+    },
+    "minus": {
+      "stop": 10
+    },
+    "price.": {
+      "this": 10
+    },
+    "caps": {
+      "the": 10
+    },
+    "outlook": {
+      "for": 10
+    },
+    "emas": {
+      "?": 10
+    },
+    "caution": {
+      "because": 10
+    },
+    "seasonal": {
+      "sell": 10
+    },
+    "sell": {
+      "in": 10
+    },
+    "behavior.": {
+      "prefer": 10
+    },
+    "prefer": {
+      "risk-on": 10
+    },
+    "risk-on": {
+      "setups": 10
+    },
+    "resistance": {
+      "breaks": 10
+    },
+    "breaks": {
+      "and": 10,
+      "the": 20
+    },
+    "according": {
+      "to": 10
+    },
+    "rules.": {
+      "a": 10
+    },
+    "concise": {
+      "technical": 20,
+      "financial": 40
+    },
+    "language.": {
+      "what": 8,
+      "how": 6,
+      "why": 2,
+      "explain": 2,
+      "define": 2
+    },
+    "management.": {
+      "what": 10,
+      "how": 6,
+      "why": 2,
+      "explain": 2,
+      "define": 2,
+      "hey,": 2,
+      "scenario": 20,
+      "i": 6,
+      "can": 2,
+      "tell": 2,
+      "good": 2,
+      "is": 2,
+      "you": 2
+    },
+    "mention": {
+      "confirmation": 20
+    },
+    "entry.": {
+      "what": 8,
+      "how": 6,
+      "why": 2,
+      "explain": 2,
+      "define": 2
+    },
+    "cpu-trained": {
+      "local": 20
+    },
+    "brain.": {
+      "what": 8,
+      "how": 6,
+      "why": 2,
+      "explain": 2,
+      "define": 2,
+      "i": 20
+    },
+    "smoothly": {
+      "and": 2
+    },
+    "ready": {
+      "to": 22
+    },
+    "navigate": {
+      "the": 2
+    },
+    "looking": {
+      "today": 2,
+      "?": 20
+    },
+    "feeling": {
+      "a": 2
+    },
+    "bit": {
+      "stressed": 2
+    },
+    "stressed": {
+      "about": 2
+    },
+    "market.": {
+      "i": 2
+    },
+    "hear": {
+      "you.": 2,
+      "that.": 20
+    },
+    "you.": {
+      "market": 2
+    },
+    "volatility": {
+      "can": 2
+    },
+    "tough,": {
+      "but": 2
+    },
+    "rely": {
+      "on": 2
+    },
+    "rule,": {
+      "defined": 2
+    },
+    "stops,": {
+      "and": 2
+    },
+    "let": {
+      "'": 42
+    },
+    "together": {
+      "and": 2
+    },
+    "decision": {
+      "down.": 2
+    },
+    "thanks": {
+      "for": 2
+    },
+    "help.": {
+      "you": 2,
+      "what": 20
+    },
+    "re": {
+      "very": 2,
+      "pretty": 20
+    },
+    "welcome.": {
+      "consistency": 2
+    },
+    "consistency": {
+      "is": 2
+    },
+    "success.": {
+      "what": 2
+    },
+    "our": {
+      "next": 2
+    },
+    "move:": {
+      "market": 2
+    },
+    "scan,": {
+      "cash": 2
+    },
+    "runway,": {
+      "or": 2,
+      "and": 220,
+      "avoid": 20
+    },
+    "review": {
+      "?": 2
+    },
+    "reply": {
+      "warmly": 40,
+      "like": 40,
+      "casually,": 40,
+      "with": 240,
+      "as": 40
+    },
+    "warmly": {
+      "and": 40
+    },
+    "professionally.": {
+      "hey,": 2,
+      "scenario": 20,
+      "i": 6,
+      "what": 2,
+      "can": 2,
+      "tell": 2,
+      "good": 2,
+      "is": 2,
+      "you": 2
+    },
+    "there": {
+      "?": 20
+    },
+    "right": {
+      "here.": 20
+    },
+    "monitoring": {
+      "the": 20
+    },
+    "scenario": {
+      "and": 20,
+      "anchor": 200,
+      "ready:": 20
+    },
+    "mind": {
+      "?": 20
+    },
+    "style": {
+      "focus:": 200
+    },
+    "focus:": {
+      "reply": 200
+    },
+    "anchor": {
+      "1:": 20,
+      "2:": 20,
+      "3:": 20,
+      "4:": 20,
+      "5:": 20,
+      "6:": 20,
+      "7:": 20,
+      "8:": 20,
+      "9:": 20,
+      "10:": 20
+    },
+    "1:": {
+      "keep": 20
+    },
+    "keep": {
+      "the": 200,
+      "improving": 20
+    },
+    "calm,": {
+      "protect": 200
+    },
+    "having": {
+      "a": 20
+    },
+    "bad": {
+      "day,": 20
+    },
+    "day,": {
+      "the": 20
+    },
+    "red.": {
+      "i": 20
+    },
+    "sorry": {
+      "to": 20
+    },
+    "that.": {
+      "take": 20
+    },
+    "breath.": {
+      "we": 20
+    },
+    "emotion": {
+      ";": 20
+    },
+    "trend,": {
+      "rsi,": 20
+    },
+    "rsi,": {
+      "support,": 20
+    },
+    "support,": {
+      "and": 21,
+      "ema": 20
+    },
+    "2:": {
+      "keep": 20
+    },
+    "think": {
+      "about": 20,
+      "of": 20
+    },
+    "looks": {
+      "better": 20
+    },
+    "plan.": {
+      "in": 20,
+      "style": 20
+    },
+    "mode,": {
+      "we": 20
+    },
+    "overexposure,": {
+      "and": 20
+    },
+    "calculated": {
+      "entries": 20
+    },
+    "supports": {
+      "them.": 20
+    },
+    "them.": {
+      "style": 20
+    },
+    "3:": {
+      "keep": 20
+    },
+    "trust": {
+      "you": 20
+    },
+    "project,": {
+      "and": 20
+    },
+    "depend": {
+      "on": 20
+    },
+    "hosted": {
+      "ai": 20
+    },
+    "apis.": {
+      "style": 20
+    },
+    "4:": {
+      "keep": 20
+    },
+    "tell": {
+      "me": 20
+    },
+    "joke": {
+      "about": 20
+    },
+    "trading.": {
+      "why": 20
+    },
+    "did": {
+      "the": 20
+    },
+    "trader": {
+      "break": 20
+    },
+    "up": {
+      "with": 20
+    },
+    "needed": {
+      "space.": 20
+    },
+    "space.": {
+      "now,": 20
+    },
+    "now,": {
+      "back": 20
+    },
+    "business:": {
+      "want": 20
+    },
+    "5:": {
+      "keep": 20
+    },
+    "all-in": {
+      "on": 20,
+      "can": 20
+    },
+    "eth.": {
+      "whoa,": 20
+    },
+    "whoa,": {
+      "that": 20
+    },
+    "rule.": {
+      "going": 20
+    },
+    "going": {
+      "all-in": 20
+    },
+    "destroy": {
+      "runway.": 20
+    },
+    "properly": {
+      "and": 20
+    },
+    "6:": {
+      "keep": 20
+    },
+    "good": {
+      "morning": 20,
+      "morning.": 20
+    },
+    "morning": {
+      "!": 20
+    },
+    "morning.": {
+      "i": 20
+    },
+    "ready:": {
+      "btc": 20
+    },
+    "rules,": {
+      "and": 20
+    },
+    "controls.": {
+      "how": 20
+    },
+    "coffee": {
+      "and": 20
+    },
+    "cashflow": {
+      "looking": 20,
+      "first.": 20,
+      "planning,": 1
+    },
+    "7:": {
+      "keep": 20
+    },
+    "confused": {
+      "about": 20
+    },
+    "averages.": {
+      "no": 20
+    },
+    "no": {
+      "worries.": 20
+    },
+    "worries.": {
+      "think": 20
+    },
+    "fast": {
+      "mood": 20,
+      "ema": 20
+    },
+    "mood": {
+      "and": 20
+    },
+    "21-ema": {
+      "as": 20
+    },
+    "slower": {
+      "trend.": 20
+    },
+    "climbs": {
+      "above": 20
+    },
+    "improving.": {
+      "style": 20
+    },
+    "8:": {
+      "keep": 20
+    },
+    "time": {
+      "to": 20
+    },
+    "retire": {
+      "yet": 20
+    },
+    "yet": {
+      "?": 20
+    },
+    "quite.": {
+      "let": 20
+    },
+    "break-even,": {
+      "extend": 20
+    },
+    "extend": {
+      "runway,": 20
+    },
+    "consistent": {
+      "cashflow": 20
+    },
+    "talk": {
+      "about": 20
+    },
+    "beach": {
+      "plan.": 20
+    },
+    "9:": {
+      "keep": 20
+    },
+    "pretty": {
+      "smart": 20
+    },
+    "smart": {
+      "for": 20
+    },
+    "model.": {
+      "thanks.": 20
+    },
+    "thanks.": {
+      "it": 20
+    },
+    "gave": {
+      "me.": 20
+    },
+    "me.": {
+      "i": 20
+    },
+    "useful": {
+      "as": 20
+    },
+    "examples": {
+      "we": 20,
+      "for": 1
+    },
+    "improving": {
+      "together.": 20
+    },
+    "together.": {
+      "style": 20
+    },
+    "10:": {
+      "keep": 20
+    },
+    "friendly": {
+      "local": 40
+    },
+    "advisor.": {
+      "hey,": 2,
+      "scenario": 20,
+      "i": 6,
+      "what": 2,
+      "can": 2,
+      "tell": 2,
+      "good": 2,
+      "is": 2,
+      "you": 2
+    },
+    "casually,": {
+      "then": 40
+    },
+    "pivot": {
+      "to": 40
+    },
+    "calm": {
+      "confidence.": 40
+    },
+    "confidence.": {
+      "hey,": 2,
+      "scenario": 20,
+      "i": 6,
+      "what": 2,
+      "can": 2,
+      "tell": 2,
+      "good": 2,
+      "is": 2,
+      "you": 2
+    },
+    "empathy": {
+      "and": 40
+    },
+    "focus.": {
+      "hey,": 4,
+      "scenario": 40,
+      "i": 12,
+      "what": 4,
+      "can": 4,
+      "tell": 4,
+      "good": 4,
+      "is": 4,
+      "you": 4
+    },
+    "discipline.": {
+      "hey,": 2,
+      "scenario": 20,
+      "i": 6,
+      "what": 2,
+      "can": 2,
+      "tell": 2,
+      "good": 2,
+      "is": 2,
+      "you": 2
+    },
+    "awareness.": {
+      "hey,": 4,
+      "scenario": 40,
+      "i": 12,
+      "what": 4,
+      "can": 4,
+      "tell": 4,
+      "good": 4,
+      "is": 4,
+      "you": 4
+    },
+    "entrepreneurship": {
+      "focus.": 40
+    },
+    "create": {
+      "a": 2
+    },
+    "plan": {
+      "for": 1
+    },
+    "entrepreneur": {
+      "support": 1
+    },
+    "hub.": {
+      "customer:": 1
+    },
+    "customer:": {
+      "small": 1
+    },
+    "owners": {
+      "and": 1
+    },
+    "startup": {
+      "founders": 1
+    },
+    "founders": {
+      "problem:": 1
+    },
+    "problem:": {
+      "they": 1
+    },
+    "need": {
+      "market": 1
+    },
+    "validation,": {
+      "cashflow": 1
+    },
+    "planning,": {
+      "and": 1,
+      "market": 1
+    },
+    "practical": {
+      "business": 1
+    },
+    "investing": {
+      "money": 1
+    },
+    "solution:": {
+      "ifa": 1
+    },
+    "provides": {
+      "local": 1
+    },
+    "accounting": {
+      "guidance,": 1
+    },
+    "guidance,": {
+      "and": 1
+    },
+    "report": {
+      "generation": 1
+    },
+    "generation": {
+      "revenue": 1
+    },
+    "revenue": {
+      "model:": 1
+    },
+    "model:": {
+      "subscription": 1
+    },
+    "subscription": {
+      "plus": 1,
+      "or": 1
+    },
+    "plus": {
+      "advisory": 1
+    },
+    "advisory": {
+      "service": 1
+    },
+    "packages": {
+      "validation": 1
+    },
+    "validation": {
+      "score:": 1
+    },
+    "score:": {
+      "100": 1
+    },
+    "actions:": {
+      "-": 1
+    },
+    "interview": {
+      "10": 1
+    },
+    "target": {
+      "customers.": 1
+    },
+    "customers.": {
+      "-": 1
+    },
+    "one-page": {
+      "offer": 1
+    },
+    "offer": {
+      "and": 1
+    },
+    "pricing": {
+      "test.": 1,
+      "support,": 1
+    },
+    "test.": {
+      "-": 1
+    },
+    "record": {
+      "expected": 1
+    },
+    "expected": {
+      "revenue,": 1
+    },
+    "revenue,": {
+      "fixed": 1
+    },
+    "costs.": {
+      "-": 1
+    },
+    "sme": {
+      "business": 1
+    },
+    "serving": {
+      "early-stage": 1
+    },
+    "early-stage": {
+      "entrepreneurs.": 1
+    },
+    "entrepreneurs.": {
+      "competitors:": 1
+    },
+    "competitors:": {
+      "consultants,": 1
+    },
+    "consultants,": {
+      "accountants,": 1
+    },
+    "accountants,": {
+      "online": 1
+    },
+    "online": {
+      "templates": 1
+    },
+    "templates": {
+      "price": 1
+    },
+    "range:": {
+      "low": 1
+    },
+    "low": {
+      "monthly": 1,
+      "willingness": 1
+    },
+    "project": {
+      "fee": 1
+    },
+    "fee": {
+      "demand": 1
+    },
+    "demand": {
+      "signals:": 1
+    },
+    "signals:": {
+      "users": 1
+    },
+    "users": {
+      "ask": 1
+    },
+    "plans,": {
+      "pricing": 1
+    },
+    "funding": {
+      "documents": 1
+    },
+    "documents": {
+      "opportunities:": 1
+    },
+    "opportunities:": {
+      "-": 1
+    },
+    "language": {
+      "support": 1
+    },
+    "discipline": {
+      "risks:": 1
+    },
+    "risks:": {
+      "-": 1
+    },
+    "regulatory": {
+      "boundaries": 1
+    },
+    "boundaries": {
+      "-": 1
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Esoko Bridge",
+  "version": "1.0",
+  "description": "Send the active page text to the local Esoko research backend.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "http://localhost:4580/*",
+    "http://localhost:3000/*",
+    "http://localhost:3014/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

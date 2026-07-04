@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  # Local SLM Execution Engine (Ollama)
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ifa-ollama
+    volumes:
+      - ollama_storage:/root/.ollama
+    ports:
+      - "11434:11434"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  # Vector Database for Financial Knowledge (ChromaDB)
+  chromadb:
+    image: chromadb/chroma:latest
+    container_name: ifa-vectors
+    volumes:
+      - chroma_storage:/chroma/data
+    ports:
+      - "8000:8000"
+
+  # Relational Database for Transactions (SQLite is file-based, but we could use Postgres if scaling)
+  # For this blueprint, we stick to the user's SQLite request which is inside the agent volume.
+
+  # Main IFA Agent Runtime (Python/Node)
+  ifa-runtime:
+    build: .
+    container_name: ifa-runtime
+    environment:
+      - MODEL_BASE=mistral-7b-v0.1
+      - DB_PATH=/data/ifa_ledger.sqlite
+      - VECTOR_URL=http://chromadb:8000
+    volumes:
+      - ./data:/data
+      - ./agent_tools:/app/tools
+    depends_on:
+      - ollama
+      - chromadb
+
+volumes:
+  ollama_storage:
+  chroma_storage:

@@ -1,0 +1,72 @@
+# Dependencies
+node_modules
+npm-debug.log
+yarn-error.log
+__pycache__
+
+# Build outputs
+dist
+build
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+!.env.production.example
+
+# Version control
+.git
+.gitignore
+.gitattributes
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Test and development files
+*.test.js
+*.test.ts
+jest.config.js
+**/*.spec.ts
+**/*.spec.js
+
+# Logs (except archived ones)
+*.log
+dev-server-*.log
+server-*.log
+
+# Large data files (use volume mounts)
+models/
+data/raw/
+training_data/
+*.jsonl
+my_finances.csv
+
+# OS files
+Thumbs.db
+.Spotlight-V100
+.Trashes
+
+# CI/CD
+.github
+.gitlab-ci.yml
+
+# Documentation and examples
+README.md
+TROUBLESHOOTING.md
+DEPLOYMENT.md
+SCREENING_REPORT.md
+*.md
+
+# Scripts not needed in container
+scripts/*.py
+local_ai/
+
+# Misc
+.editorconfig
+.prettierrc
+eslint.config.mjs

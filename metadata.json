@@ -1,0 +1,6 @@
+{
+  "name": "IFA: Independent Financial Agent",
+  "description": "A self-contained local financial agent workspace for stepwise brain building, training examples, accounting, and compliance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

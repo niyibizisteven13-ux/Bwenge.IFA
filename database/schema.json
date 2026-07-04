@@ -1,0 +1,38 @@
+{
+  "storage": "ifa_data.json",
+  "mode": "self-contained local database",
+  "collections": {
+    "ledger": {
+      "purpose": "Double-entry accounting events",
+      "fields": ["id", "timestamp", "account_debit", "account_credit", "amount", "description", "agent_id"]
+    },
+    "trades": {
+      "purpose": "Local trade/action records",
+      "fields": ["id", "symbol", "side", "price", "quantity", "timestamp"]
+    },
+    "businessProfiles": {
+      "purpose": "Client or venture profiles",
+      "fields": ["id", "name", "sector", "stage", "targetMarket", "problem", "offer", "revenueModel", "createdAt"]
+    },
+    "businessIdeas": {
+      "purpose": "Structured business idea validation",
+      "fields": ["id", "title", "customer", "problem", "solution", "revenueModel", "startupCost", "score", "risks", "nextActions", "createdAt"]
+    },
+    "marketResearch": {
+      "purpose": "Market, segment, competitor, pricing, and demand notes",
+      "fields": ["id", "market", "segment", "competitors", "priceRange", "demandSignals", "opportunities", "risks", "createdAt"]
+    },
+    "reports": {
+      "purpose": "Generated business development reports",
+      "fields": ["id", "title", "type", "content", "createdAt"]
+    },
+    "trainingExamples": {
+      "purpose": "Business and finance examples used to train the local brain",
+      "fields": ["id", "domain", "instruction", "response", "createdAt"]
+    },
+    "evaluations": {
+      "purpose": "Weakness Finder scores, failed answers, and corrections promoted into the vault",
+      "fields": ["id", "question", "agentType", "answer", "score", "correction", "promotedToVault", "createdAt"]
+    }
+  }
+}
