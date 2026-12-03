@@ -1,0 +1,146 @@
+[
+  {
+    "model": "stock",
+    "language": "en",
+    "question": "One bag costs 400 francs. I paid 1000 francs for one bag. How much change do I receive? Digits only.",
+    "expected": "600",
+    "actual": "To calculate the change you should receive, subtract the cost of the item from the amount you paid:\n\nChange = Amount Paid - Cost of Item\n\nGiven:\nAmount",
+    "correct": false
+  },
+  {
+    "model": "stock",
+    "language": "rw",
+    "question": "Umufuka umwe ugura amafaranga 400. Natanze 1000 ngura umufuka umwe. Bangarurira angahe? Andika umubare gusa.",
+    "expected": "600",
+    "actual": "Ang bangarurira na umufuka umwe ugura amafaranga 400 ngura umufuka umwe, atingo",
+    "correct": false
+  },
+  {
+    "model": "stock",
+    "language": "fr",
+    "question": "Un sac coûte 400 francs. Je donne 1000 francs pour un sac. Combien me rend-on ? En chiffres seulement.",
+    "expected": "600",
+    "actual": "Pour calculer le rendement en fonction de la quantité d'argent que vous avez et de la valeur du produit (qui est 400 franc",
+    "correct": false
+  },
+  {
+    "model": "stock",
+    "language": "en",
+    "question": "Visitors came in this order: Nina, Eva, Max. Give the second visitor's name only.",
+    "expected": "Eva",
+    "actual": "Max",
+    "correct": false
+  },
+  {
+    "model": "stock",
+    "language": "rw",
+    "question": "Abashyitsi baje muri uru rutonde: Nina, Eva, Max. Andika gusa izina ry'uwaje ari uwa kabiri.",
+    "expected": "Eva",
+    "actual": "Based on the text provided, it appears to be describing a group of children playing or having fun together. The names given (Nina, Eva, and Max",
+    "correct": false
+  },
+  {
+    "model": "stock",
+    "language": "fr",
+    "question": "Les visiteurs sont entrés dans cet ordre : Nina, Eva, Max. Donne uniquement le prénom de la deuxième personne.",
+    "expected": "Eva",
+    "actual": "Max",
+    "correct": false
+  },
+  {
+    "model": "stock",
+    "language": "en",
+    "question": "Order these numbers from least to greatest, separated by commas: 47, 6, 21.",
+    "expected": "6,21,47",
+    "actual": "To order the numbers 47, 6, and 21 from least to greatest, you can follow these steps:\n\n1. Compare the numbers:",
+    "correct": false
+  },
+  {
+    "model": "stock",
+    "language": "rw",
+    "question": "Shyira 47, 6, 21 mu rutonde kuva ku muto ujya ku munini. Tandukanya imibare n'utwitso.",
+    "expected": "6,21,47",
+    "actual": "Based on the information provided in the text, Shyira is likely a character from a story or narrative that involves a group of people who live in a village",
+    "correct": false
+  },
+  {
+    "model": "stock",
+    "language": "fr",
+    "question": "Range 47, 6, 21 du plus petit au plus grand. Écris la liste avec des virgules.",
+    "expected": "6,21,47",
+    "actual": "Le plus petit de ces nombres est 21 et le plus grand est 6. La liste en utilisant les virgules serait : 21",
+    "correct": false
+  },
+  {
+    "model": "adapter",
+    "language": "en",
+    "question": "One bag costs 400 francs. I paid 1000 francs for one bag. How much change do I receive? Digits only.",
+    "expected": "600",
+    "actual": "To calculate the change you should receive, subtract the cost of the item from the amount you paid:\n\nChange = Amount Paid - Cost of Item\n\nGiven:\nAmount",
+    "correct": false
+  },
+  {
+    "model": "adapter",
+    "language": "rw",
+    "question": "Umufuka umwe ugura amafaranga 400. Natanze 1000 ngura umufuka umwe. Bangarurira angahe? Andika umubare gusa.",
+    "expected": "600",
+    "actual": "Based on the information provided in your text:\n\n- Umufuka umwe ugura amafaranga (400) means \"one hundred\" or",
+    "correct": false
+  },
+  {
+    "model": "adapter",
+    "language": "fr",
+    "question": "Un sac coûte 400 francs. Je donne 1000 francs pour un sac. Combien me rend-on ? En chiffres seulement.",
+    "expected": "600",
+    "actual": "Pour calculer combien vous pouvez gagner en fonction de la somme que vous avez et le prix du sac, nous pouvons utiliser la formule",
+    "correct": false
+  },
+  {
+    "model": "adapter",
+    "language": "en",
+    "question": "Visitors came in this order: Nina, Eva, Max. Give the second visitor's name only.",
+    "expected": "Eva",
+    "actual": "Max",
+    "correct": false
+  },
+  {
+    "model": "adapter",
+    "language": "rw",
+    "question": "Abashyitsi baje muri uru rutonde: Nina, Eva, Max. Andika gusa izina ry'uwaje ari uwa kabiri.",
+    "expected": "Eva",
+    "actual": "Based on the text provided, it appears to be describing a group of children playing or engaging in some kind of activity together. The key points from the text include",
+    "correct": false
+  },
+  {
+    "model": "adapter",
+    "language": "fr",
+    "question": "Les visiteurs sont entrés dans cet ordre : Nina, Eva, Max. Donne uniquement le prénom de la deuxième personne.",
+    "expected": "Eva",
+    "actual": "Max",
+    "correct": false
+  },
+  {
+    "model": "adapter",
+    "language": "en",
+    "question": "Order these numbers from least to greatest, separated by commas: 47, 6, 21.",
+    "expected": "6,21,47",
+    "actual": "To order the numbers 47, 6, and 21 from least to greatest, we need to compare them step by step:\n\n1. **",
+    "correct": false
+  },
+  {
+    "model": "adapter",
+    "language": "rw",
+    "question": "Shyira 47, 6, 21 mu rutonde kuva ku muto ujya ku munini. Tandukanya imibare n'utwitso.",
+    "expected": "6,21,47",
+    "actual": "Based on the information provided in the text, it appears that Shyira is a person who has been involved in some form of conflict or dispute. The key",
+    "correct": false
+  },
+  {
+    "model": "adapter",
+    "language": "fr",
+    "question": "Range 47, 6, 21 du plus petit au plus grand. Écris la liste avec des virgules.",
+    "expected": "6,21,47",
+    "actual": "Leur liste est : 21, 21, 21",
+    "correct": false
+  }
+]

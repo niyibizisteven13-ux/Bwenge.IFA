@@ -1,0 +1,550 @@
+{
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "tiny": [
+    {
+      "language": "en",
+      "task": "subtraction",
+      "messages": [
+        {
+          "role": "user",
+          "content": "A shop sold goods for 8700 francs and spent 3200 francs. Reply with the profit in digits only."
+        }
+      ],
+      "expected": "5500",
+      "actual": "Semen inry'it pun inry.",
+      "correct": false
+    },
+    {
+      "language": "en",
+      "task": "extraction",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Aline arrives on Monday. Eric arrives on Friday. Who arrives last? Reply with the name only."
+        }
+      ],
+      "expected": "Eric",
+      "actual": "Thwa.",
+      "correct": false
+    },
+    {
+      "language": "en",
+      "task": "sorting",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Put 12, 3, 20 in ascending order. Separate the numbers with commas."
+        }
+      ],
+      "expected": "3,12,20",
+      "actual": "Imenyory.",
+      "correct": false
+    },
+    {
+      "language": "en",
+      "task": "context",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Remember the label ZUMA."
+        },
+        {
+          "role": "assistant",
+          "content": "OK."
+        },
+        {
+          "role": "user",
+          "content": "What was the label? Reply with the label only."
+        }
+      ],
+      "expected": "ZUMA",
+      "actual": "Ke.",
+      "correct": false
+    },
+    {
+      "language": "rw",
+      "task": "subtraction",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Umucuruzi yacuruje amafaranga 8700. Ikiguzi cyose ni amafaranga 3200. Andika inyungu mu mibare gusa."
+        }
+      ],
+      "expected": "5500",
+      "actual": "Merci.",
+      "correct": false
+    },
+    {
+      "language": "rw",
+      "task": "extraction",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Aline araza ku wa mbere. Eric araza ku wa gatanu. Ni nde uza nyuma? Andika izina gusa."
+        }
+      ],
+      "expected": "Eric",
+      "actual": "Serins.",
+      "correct": false
+    },
+    {
+      "language": "rw",
+      "task": "sorting",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Andika 12, 3, 20 uhereye ku mubare muto ujya ku munini. Tandukanya imibare ukoresheje utwitso."
+        }
+      ],
+      "expected": "3,12,20",
+      "actual": ".",
+      "correct": false
+    },
+    {
+      "language": "rw",
+      "task": "context",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Wibuke ijambo ZUMA."
+        },
+        {
+          "role": "assistant",
+          "content": "Yego."
+        },
+        {
+          "role": "user",
+          "content": "Ijambo nakubwiye ni irihe? Andika iryo jambo gusa."
+        }
+      ],
+      "expected": "ZUMA",
+      "actual": "Ntari yandis.",
+      "correct": false
+    },
+    {
+      "language": "fr",
+      "task": "subtraction",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Une boutique a vendu pour 8700 francs et dépensé 3200 francs. Donne le bénéfice en chiffres uniquement."
+        }
+      ],
+      "expected": "5500",
+      "actual": "It pryoun prien pryoun prien pryoun prien pryoun pryoun prie.",
+      "correct": false
+    },
+    {
+      "language": "fr",
+      "task": "extraction",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Aline arrive lundi. Eric arrive vendredi. Qui arrive en dernier ? Donne seulement le prénom."
+        }
+      ],
+      "expected": "Eric",
+      "actual": ".",
+      "correct": false
+    },
+    {
+      "language": "fr",
+      "task": "sorting",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Classe 12, 3, 20 par ordre croissant. Sépare les nombres par des virgules."
+        }
+      ],
+      "expected": "3,12,20",
+      "actual": "Je vouen s.",
+      "correct": false
+    },
+    {
+      "language": "fr",
+      "task": "context",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Retiens le code ZUMA."
+        },
+        {
+          "role": "assistant",
+          "content": "Compris."
+        },
+        {
+          "role": "user",
+          "content": "Quel était le code ? Réponds uniquement avec le code."
+        }
+      ],
+      "expected": "ZUMA",
+      "actual": "Than prenses.",
+      "correct": false
+    }
+  ],
+  "stock": [
+    {
+      "language": "en",
+      "task": "subtraction",
+      "messages": [
+        {
+          "role": "user",
+          "content": "A shop sold goods for 8700 francs and spent 3200 francs. Reply with the profit in digits only."
+        }
+      ],
+      "expected": "5500",
+      "actual": "To determine the profit in digits, we need to follow these steps:\n\n1. Calculate the total amount of money the shop made after selling goods.\n2. Subtract",
+      "correct": false
+    },
+    {
+      "language": "en",
+      "task": "extraction",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Aline arrives on Monday. Eric arrives on Friday. Who arrives last? Reply with the name only."
+        }
+      ],
+      "expected": "Eric",
+      "actual": "Eric",
+      "correct": true
+    },
+    {
+      "language": "en",
+      "task": "sorting",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Put 12, 3, 20 in ascending order. Separate the numbers with commas."
+        }
+      ],
+      "expected": "3,12,20",
+      "actual": "The numbers 12, 3, and 20 should be put in ascending order as follows: 3, 12, 20",
+      "correct": false
+    },
+    {
+      "language": "en",
+      "task": "context",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Remember the label ZUMA."
+        },
+        {
+          "role": "assistant",
+          "content": "OK."
+        },
+        {
+          "role": "user",
+          "content": "What was the label? Reply with the label only."
+        }
+      ],
+      "expected": "ZUMA",
+      "actual": "ZUMA",
+      "correct": true
+    },
+    {
+      "language": "rw",
+      "task": "subtraction",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Umucuruzi yacuruje amafaranga 8700. Ikiguzi cyose ni amafaranga 3200. Andika inyungu mu mibare gusa."
+        }
+      ],
+      "expected": "5500",
+      "actual": "Based on the information provided, it appears that you have two separate accounts or systems with different levels of access and permissions. Here's a breakdown:\n\n1. **",
+      "correct": false
+    },
+    {
+      "language": "rw",
+      "task": "extraction",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Aline araza ku wa mbere. Eric araza ku wa gatanu. Ni nde uza nyuma? Andika izina gusa."
+        }
+      ],
+      "expected": "Eric",
+      "actual": "Ndaka, amin'ana. Aline araza kwa mba naa, ni nde uza nyuma. Nkambiri ya",
+      "correct": false
+    },
+    {
+      "language": "rw",
+      "task": "sorting",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Andika 12, 3, 20 uhereye ku mubare muto ujya ku munini. Tandukanya imibare ukoresheje utwitso."
+        }
+      ],
+      "expected": "3,12,20",
+      "actual": "Based on the text provided, Andika is likely referring to a game or activity that involves counting and following a sequence of numbers. The sentence appears to be describing",
+      "correct": false
+    },
+    {
+      "language": "rw",
+      "task": "context",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Wibuke ijambo ZUMA."
+        },
+        {
+          "role": "assistant",
+          "content": "Yego."
+        },
+        {
+          "role": "user",
+          "content": "Ijambo nakubwiye ni irihe? Andika iryo jambo gusa."
+        }
+      ],
+      "expected": "ZUMA",
+      "actual": "Nkuyere. Nkuyere. Ijebiwa n'irihe na kuma iryere. Kama ya mba,",
+      "correct": false
+    },
+    {
+      "language": "fr",
+      "task": "subtraction",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Une boutique a vendu pour 8700 francs et dépensé 3200 francs. Donne le bénéfice en chiffres uniquement."
+        }
+      ],
+      "expected": "5500",
+      "actual": "Le bénéfice de la boutique est de 5500 francs.",
+      "correct": false
+    },
+    {
+      "language": "fr",
+      "task": "extraction",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Aline arrive lundi. Eric arrive vendredi. Qui arrive en dernier ? Donne seulement le prénom."
+        }
+      ],
+      "expected": "Eric",
+      "actual": "Eric",
+      "correct": true
+    },
+    {
+      "language": "fr",
+      "task": "sorting",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Classe 12, 3, 20 par ordre croissant. Sépare les nombres par des virgules."
+        }
+      ],
+      "expected": "3,12,20",
+      "actual": "12, 3, 20 se classent en ordre croissant de la manière suivante:\n\n12, 12, 2",
+      "correct": false
+    },
+    {
+      "language": "fr",
+      "task": "context",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Retiens le code ZUMA."
+        },
+        {
+          "role": "assistant",
+          "content": "Compris."
+        },
+        {
+          "role": "user",
+          "content": "Quel était le code ? Réponds uniquement avec le code."
+        }
+      ],
+      "expected": "ZUMA",
+      "actual": "```python\nclass Zuma:\n    def __init__(self):\n        self.board = [[' ' for _ in range(3)] for _ in range(",
+      "correct": false
+    }
+  ],
+  "adapter": [
+    {
+      "language": "en",
+      "task": "subtraction",
+      "messages": [
+        {
+          "role": "user",
+          "content": "A shop sold goods for 8700 francs and spent 3200 francs. Reply with the profit in digits only."
+        }
+      ],
+      "expected": "5500",
+      "actual": "To determine the profit in digits, we need to follow these steps:\n\n1. Calculate the total amount of money the shop made after selling goods.\n2. Subtract",
+      "correct": false
+    },
+    {
+      "language": "en",
+      "task": "extraction",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Aline arrives on Monday. Eric arrives on Friday. Who arrives last? Reply with the name only."
+        }
+      ],
+      "expected": "Eric",
+      "actual": "Eric",
+      "correct": true
+    },
+    {
+      "language": "en",
+      "task": "sorting",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Put 12, 3, 20 in ascending order. Separate the numbers with commas."
+        }
+      ],
+      "expected": "3,12,20",
+      "actual": "The numbers 12, 3, and 20 should be put in ascending order as follows: 3, 12, 20",
+      "correct": false
+    },
+    {
+      "language": "en",
+      "task": "context",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Remember the label ZUMA."
+        },
+        {
+          "role": "assistant",
+          "content": "OK."
+        },
+        {
+          "role": "user",
+          "content": "What was the label? Reply with the label only."
+        }
+      ],
+      "expected": "ZUMA",
+      "actual": "ZUMA",
+      "correct": true
+    },
+    {
+      "language": "rw",
+      "task": "subtraction",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Umucuruzi yacuruje amafaranga 8700. Ikiguzi cyose ni amafaranga 3200. Andika inyungu mu mibare gusa."
+        }
+      ],
+      "expected": "5500",
+      "actual": "Based on the information provided, it appears that you have two separate accounts or systems with different levels of access and permissions. Here's a breakdown:\n\n1. **",
+      "correct": false
+    },
+    {
+      "language": "rw",
+      "task": "extraction",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Aline araza ku wa mbere. Eric araza ku wa gatanu. Ni nde uza nyuma? Andika izina gusa."
+        }
+      ],
+      "expected": "Eric",
+      "actual": "Ndaka, amin'ana. Aline araza kwa mba naa, ni nde uza nyuma. Nkambiri ya",
+      "correct": false
+    },
+    {
+      "language": "rw",
+      "task": "sorting",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Andika 12, 3, 20 uhereye ku mubare muto ujya ku munini. Tandukanya imibare ukoresheje utwitso."
+        }
+      ],
+      "expected": "3,12,20",
+      "actual": "Based on the text provided, Andika is likely referring to a game or activity that involves counting and following a sequence of numbers. The sentence appears to be describing",
+      "correct": false
+    },
+    {
+      "language": "rw",
+      "task": "context",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Wibuke ijambo ZUMA."
+        },
+        {
+          "role": "assistant",
+          "content": "Yego."
+        },
+        {
+          "role": "user",
+          "content": "Ijambo nakubwiye ni irihe? Andika iryo jambo gusa."
+        }
+      ],
+      "expected": "ZUMA",
+      "actual": "Nkuyere. Ijana kuma jira ya mba. Nkuyere.",
+      "correct": false
+    },
+    {
+      "language": "fr",
+      "task": "subtraction",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Une boutique a vendu pour 8700 francs et dépensé 3200 francs. Donne le bénéfice en chiffres uniquement."
+        }
+      ],
+      "expected": "5500",
+      "actual": "Le bénéfice de la boutique est de 5500 francs.",
+      "correct": false
+    },
+    {
+      "language": "fr",
+      "task": "extraction",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Aline arrive lundi. Eric arrive vendredi. Qui arrive en dernier ? Donne seulement le prénom."
+        }
+      ],
+      "expected": "Eric",
+      "actual": "Eric",
+      "correct": true
+    },
+    {
+      "language": "fr",
+      "task": "sorting",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Classe 12, 3, 20 par ordre croissant. Sépare les nombres par des virgules."
+        }
+      ],
+      "expected": "3,12,20",
+      "actual": "12, 3, 20",
+      "correct": false
+    },
+    {
+      "language": "fr",
+      "task": "context",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Retiens le code ZUMA."
+        },
+        {
+          "role": "assistant",
+          "content": "Compris."
+        },
+        {
+          "role": "user",
+          "content": "Quel était le code ? Réponds uniquement avec le code."
+        }
+      ],
+      "expected": "ZUMA",
+      "actual": "```python\nclass Solution:\n    def __init__(self):\n        self.memo = {}\n\n    def findNthDigit(self, n: int) -> int",
+      "correct": false
+    }
+  ],
+  "training_examples": 30
+}
