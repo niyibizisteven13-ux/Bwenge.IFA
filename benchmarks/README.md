@@ -19,3 +19,11 @@ The [reference report](finance_baseline_cpu.json) includes every prompt, expecte
 After running the baseline, run `python scripts/continue_finance.py models/finance_baseline models/finance_round2`. The command retains the tokenizer and model weights, starts a fresh AdamW optimizer, and prints progress after every epoch. It trains for 16 epochs on 560 synthetic English and Kinyarwanda examples. The three original test revenue amounts remain held out. Evaluate the saved weights again with `npm run finance:baseline -- evaluate --checkpoint models/finance_round2`.
 
 The [continuation report](finance_continuation_cpu.json) records 5/18 exact profit answers and 6/6 missing-cost answers. This comparison uses the original test wording.
+
+## Trilingual instruction training
+
+Run `python scripts/train_trilingual.py models/finance_round2 models/trilingual` to initialize TinyGPT from the bilingual finance weights and reuse its tokenizer. This CPU experiment creates 180 single-turn training pairs from 60 hand-written prompts with three prefix choices. Each of ten topics has one reference answer per language. Training uses a fresh AdamW optimizer for 160 epochs. Model sizes and dependencies match the finance baseline.
+
+Run `python scripts/ask_tinygpt.py models/trilingual "Quelle ville est la capitale du Rwanda ?"` to generate a reply. The same command accepts English and Kinyarwanda prompts.
+
+The [evaluation report](trilingual/results.json) contains actual greedy replies. The first 30 prompts are a development benchmark that informed the prefix augmentation. Fifteen separately written prompts test new wording after that decision. The topics and expected replies are familiar to the model in both sets. Exact matching ignores case and surrounding whitespace. These scores measure a narrow set of instructions and do not establish conversational fluency.

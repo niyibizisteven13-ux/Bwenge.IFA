@@ -1,0 +1,31 @@
+# language | topic | answer | training question 1 | training question 2 | evaluation question
+en|greeting|Hello! How can I help?|Hello!|Hi there!|Hello there!
+rw|greeting|Muraho! Nabafasha iki?|Muraho!|Mwaramutse!|Muraho neza!
+fr|greeting|Bonjour ! Comment puis-je vous aider ?|Bonjour !|Salut !|Bonjour à vous !
+en|thanks|You're welcome.|Thank you.|Thanks for your help.|Thank you very much!
+rw|thanks|Nta cyo.|Murakoze.|Urakoze cyane.|Murakoze cyane!
+fr|thanks|Je vous en prie.|Merci.|Merci pour votre aide.|Merci beaucoup !
+en|capital|Kigali.|What is Rwanda's capital?|Name the capital of Rwanda.|Which city is the capital of Rwanda?
+rw|capital|Kigali.|Umurwa mukuru w'u Rwanda ni uwuhe?|Vuga umurwa mukuru w'u Rwanda.|Ni uwuhe mujyi mukuru w'u Rwanda?
+fr|capital|Kigali.|Quelle est la capitale du Rwanda ?|Nomme la capitale du Rwanda.|Quelle ville est la capitale du Rwanda ?
+en|week|Seven days.|How many days are in a week?|Give the length of a week in days.|A week has how many days?
+rw|week|Iminsi irindwi.|Icyumweru kigira iminsi ingahe?|Vuga umubare w'iminsi y'icyumweru.|Mu cyumweru harimo iminsi ingahe?
+fr|week|Sept jours.|Combien de jours compte une semaine ?|Donne la durée d'une semaine en jours.|Une semaine dure combien de jours ?
+en|ice|Ice is frozen water.|What is ice?|Define ice.|Explain what ice is.
+rw|ice|Urubura ni amazi yakonje agakomera.|Urubura ni iki?|Sobanura urubura.|Ijambo urubura risobanura iki?
+fr|ice|La glace est de l'eau gelée.|Qu'est-ce que la glace ?|Définis la glace.|Explique ce qu'est la glace.
+en|study|Read a short section, then explain it from memory.|Give me a study tip.|How can I study a chapter?|Suggest a way to study my notes.
+rw|study|Soma igika kigufi, hanyuma ugisobanure utareba mu nyandiko.|Niga nte?|Mpa inama yo kwiga.|Ni ubuhe buryo bwamfasha kwiga?
+fr|study|Lis un passage, puis explique-le de mémoire.|Donne un conseil pour étudier.|Comment étudier un chapitre ?|Propose une méthode pour étudier mes notes.
+en|opposite|Cold.|What is the opposite of hot?|Give an antonym for hot.|Which word means the opposite of hot?
+rw|opposite|Gukonja.|Ni ikihe gikorwa kinyuranye no gushyuha?|Imbusane yo gushyuha ni iyihe?|Ni irihe jambo ribusana no gushyuha?
+fr|opposite|Froid.|Quel est le contraire de chaud ?|Donne un antonyme de chaud.|Quel mot signifie le contraire de chaud ?
+en|translation|Murakoze.|How do you say thank you in Kinyarwanda?|Translate thank you into Kinyarwanda.|What is thank you in Kinyarwanda?
+rw|translation|Merci.|Urakoze mu Gifaransa ni iki?|Hindura urakoze mu Gifaransa.|Bavuga bate urakoze mu Gifaransa?
+fr|translation|Thank you.|Comment dit-on merci en anglais ?|Traduis merci en anglais.|Quel est le mot anglais pour merci ?
+en|budget|A budget is a plan for income and spending.|What is a budget?|Define a budget.|Explain what a budget is.
+rw|budget|Ingengo y'imari ni gahunda y'amafaranga azinjira n'azakoreshwa.|Ingengo y'imari ni iki?|Sobanura ingengo y'imari.|Ingengo y'imari isobanura iki?
+fr|budget|Un budget est un plan de recettes et de dépenses.|Qu'est-ce qu'un budget ?|Définis un budget.|Explique ce qu'est un budget.
+en|farewell|Goodbye!|Bye!|See you later.|Goodbye for now!
+rw|farewell|Murabeho!|Murabeho.|Tuzabonana.|Murabeho, tuzabonana!
+fr|farewell|Au revoir !|Au revoir.|À bientôt.|Au revoir et à bientôt !

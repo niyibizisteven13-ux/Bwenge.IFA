@@ -62,7 +62,21 @@ def train(directory):
 
 
 @torch.inference_mode()
-def evaluate(directory):
+def reply(model, tokenizer, prompt):
+    ids = tokenizer.encode(prompt)
+    generated = []
+    for _ in range(model.config.block_size):
+        logits, _ = model(torch.tensor([ids[-model.config.block_size:]]))
+        token = logits[0, -1].argmax().item()
+        if token == tokenizer.special_tokens["<eos>"]:
+            break
+        generated.append(token)
+        ids.append(token)
+    return tokenizer.decode(generated)
+
+
+@torch.inference_mode()
+def evaluate(directory, cases=None, training_examples=None):
     config = EngineConfig(**json.loads((directory / "config.json").read_text()))
     tokenizer = load_tokenizer(directory / "tokenizer.json")
     model = TinyGPT(tokenizer.vocab_size, config)
@@ -70,17 +84,8 @@ def evaluate(directory):
     model.eval()
     results = []
     totals, passed = Counter(), Counter()
-    for lang, task, prompt, expected in examples("test"):
-        ids = tokenizer.encode(prompt)
-        generated = []
-        for _ in range(config.block_size):
-            logits, _ = model(torch.tensor([ids[-config.block_size:]]))
-            token = logits[0, -1].argmax().item()
-            if token == tokenizer.special_tokens["<eos>"]:
-                break
-            generated.append(token)
-            ids.append(token)
-        actual = tokenizer.decode(generated)
+    for lang, task, prompt, expected in (examples("test") if cases is None else cases):
+        actual = reply(model, tokenizer, prompt)
         correct = actual.strip().casefold() == expected.strip().casefold()
         key = f"{lang}/{task}"
         totals[key] += 1
@@ -88,7 +93,7 @@ def evaluate(directory):
         results.append(dict(language=lang, task=task, prompt=prompt, expected=expected,
                             actual=actual, exact_match=correct))
     return {"torch_version": str(torch.__version__), "seed": config.seed,
-            "training_examples": len(examples("train")),
+            "training_examples": len(examples("train")) if training_examples is None else training_examples,
             "scores": {k: {"correct": passed[k], "total": n} for k, n in totals.items()},
             "predictions": results}
 
