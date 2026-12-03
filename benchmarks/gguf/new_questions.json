@@ -1,0 +1,11 @@
+[
+  ["en", "selection", "The library opens at 9 and closes at 17. Which visit is possible, at 8 or at 14? Reply with the hour only.", "14"],
+  ["rw", "selection", "Isomero rifungura saa tatu za mu gitondo (09:00), rigafunga saa kumi n'imwe z'umugoroba (17:00). Ni ryari narisura, 08:00 cyangwa 14:00? Andika isaha gusa ukoresheje imibare.", "14:00"],
+  ["fr", "selection", "La bibliothèque ouvre à 9 h et ferme à 17 h. Puis-je y aller à 8 h ou à 14 h ? Écris seulement le nombre.", "14"],
+  ["en", "arithmetic", "I had 18 pens. I gave 4 to Aline and 3 to Jean. How many pens remain? Digits only.", "11"],
+  ["rw", "arithmetic", "Nari mfite amakaramu 18. Nahaye Aline 4, mpa Jean 3. Nsigaranye angahe? Andika umubare gusa.", "11"],
+  ["fr", "arithmetic", "J'avais 18 stylos. J'en ai donné 4 à Aline et 3 à Jean. Combien m'en reste-t-il ? Écris seulement le nombre.", "11"],
+  ["en", "missing_information", "I know a bus fare per person. Which is missing to find total fares: passenger count or bus colour? Answer A for passenger count, B for colour.", "A"],
+  ["rw", "missing_information", "Nzi igiciro cy'itike y'umugenzi umwe. Kugira ngo menye amafaranga y'amatike yose, nkeneye iki? A: umubare w'abagenzi. B: ibara rya bisi. Andika inyuguti gusa.", "A"],
+  ["fr", "missing_information", "Je connais le prix du billet par voyageur. Pour calculer le total, que manque-t-il ? A : le nombre de voyageurs. B : la couleur du bus. Réponds par la lettre seule.", "A"]
+]

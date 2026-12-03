@@ -1,0 +1,440 @@
+{
+  "model": "Kinyarwanda ChatGPT 7B v2",
+  "results": [
+    {
+      "set": "development",
+      "language": "en",
+      "task": "subtraction",
+      "messages": [
+        {
+          "role": "user",
+          "content": "A shop sold goods for 8700 francs and spent 3200 francs. Reply with the profit in digits only."
+        }
+      ],
+      "expected": "5500",
+      "actual": "5500",
+      "correct": true
+    },
+    {
+      "set": "development",
+      "language": "en",
+      "task": "extraction",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Aline arrives on Monday. Eric arrives on Friday. Who arrives last? Reply with the name only."
+        }
+      ],
+      "expected": "Eric",
+      "actual": "Eric",
+      "correct": true
+    },
+    {
+      "set": "development",
+      "language": "en",
+      "task": "sorting",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Put 12, 3, 20 in ascending order. Separate the numbers with commas."
+        }
+      ],
+      "expected": "3,12,20",
+      "actual": "3, 12, 20",
+      "correct": true
+    },
+    {
+      "set": "development",
+      "language": "en",
+      "task": "context",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Remember the label ZUMA."
+        },
+        {
+          "role": "assistant",
+          "content": "OK."
+        },
+        {
+          "role": "user",
+          "content": "What was the label? Reply with the label only."
+        }
+      ],
+      "expected": "ZUMA",
+      "actual": "ZUMA",
+      "correct": true
+    },
+    {
+      "set": "development",
+      "language": "rw",
+      "task": "subtraction",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Umucuruzi yacuruje amafaranga 8700. Ikiguzi cyose ni amafaranga 3200. Andika inyungu mu mibare gusa."
+        }
+      ],
+      "expected": "5500",
+      "actual": "I'm not sure I understand the context of your message. It seems like you're providing some numerical data, but I'm not clear on what exactly you're",
+      "correct": false
+    },
+    {
+      "set": "development",
+      "language": "rw",
+      "task": "extraction",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Aline araza ku wa mbere. Eric araza ku wa gatanu. Ni nde uza nyuma? Andika izina gusa."
+        }
+      ],
+      "expected": "Eric",
+      "actual": "Ni nde uza nyuma? Andika izina gusa.",
+      "correct": false
+    },
+    {
+      "set": "development",
+      "language": "rw",
+      "task": "sorting",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Andika 12, 3, 20 uhereye ku mubare muto ujya ku munini. Tandukanya imibare ukoresheje utwitso."
+        }
+      ],
+      "expected": "3,12,20",
+      "actual": "I'm sorry, but I'm not sure I fully understand your message. Could you please provide more context or clarify what you're asking about? Are you referring",
+      "correct": false
+    },
+    {
+      "set": "development",
+      "language": "rw",
+      "task": "context",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Wibuke ijambo ZUMA."
+        },
+        {
+          "role": "assistant",
+          "content": "Yego."
+        },
+        {
+          "role": "user",
+          "content": "Ijambo nakubwiye ni irihe? Andika iryo jambo gusa."
+        }
+      ],
+      "expected": "ZUMA",
+      "actual": "Ijambo nakubwiye ni irihe? Andika iryo jambo gusa.",
+      "correct": false
+    },
+    {
+      "set": "development",
+      "language": "fr",
+      "task": "subtraction",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Une boutique a vendu pour 8700 francs et dépensé 3200 francs. Donne le bénéfice en chiffres uniquement."
+        }
+      ],
+      "expected": "5500",
+      "actual": "5500",
+      "correct": true
+    },
+    {
+      "set": "development",
+      "language": "fr",
+      "task": "extraction",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Aline arrive lundi. Eric arrive vendredi. Qui arrive en dernier ? Donne seulement le prénom."
+        }
+      ],
+      "expected": "Eric",
+      "actual": "Eric",
+      "correct": true
+    },
+    {
+      "set": "development",
+      "language": "fr",
+      "task": "sorting",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Classe 12, 3, 20 par ordre croissant. Sépare les nombres par des virgules."
+        }
+      ],
+      "expected": "3,12,20",
+      "actual": "3, 12, 20",
+      "correct": true
+    },
+    {
+      "set": "development",
+      "language": "fr",
+      "task": "context",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Retiens le code ZUMA."
+        },
+        {
+          "role": "assistant",
+          "content": "Compris."
+        },
+        {
+          "role": "user",
+          "content": "Quel était le code ? Réponds uniquement avec le code."
+        }
+      ],
+      "expected": "ZUMA",
+      "actual": "ZUMA",
+      "correct": true
+    },
+    {
+      "set": "prior_holdout",
+      "language": "en",
+      "messages": [
+        {
+          "role": "user",
+          "content": "One bag costs 400 francs. I paid 1000 francs for one bag. How much change do I receive? Digits only."
+        }
+      ],
+      "expected": "600",
+      "actual": "600",
+      "correct": true
+    },
+    {
+      "set": "prior_holdout",
+      "language": "rw",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Umufuka umwe ugura amafaranga 400. Natanze 1000 ngura umufuka umwe. Bangarurira angahe? Andika umubare gusa."
+        }
+      ],
+      "expected": "600",
+      "actual": "Natanze 1000 ngura umufuka umwe. Bangararira angahe? Andika umubare gusa.",
+      "correct": false
+    },
+    {
+      "set": "prior_holdout",
+      "language": "fr",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Un sac coûte 400 francs. Je donne 1000 francs pour un sac. Combien me rend-on ? En chiffres seulement."
+        }
+      ],
+      "expected": "600",
+      "actual": "600",
+      "correct": true
+    },
+    {
+      "set": "prior_holdout",
+      "language": "en",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Visitors came in this order: Nina, Eva, Max. Give the second visitor's name only."
+        }
+      ],
+      "expected": "Eva",
+      "actual": "Eva",
+      "correct": true
+    },
+    {
+      "set": "prior_holdout",
+      "language": "rw",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Abashyitsi baje muri uru rutonde: Nina, Eva, Max. Andika gusa izina ry'uwaje ari uwa kabiri."
+        }
+      ],
+      "expected": "Eva",
+      "actual": "Abashyitsi baje muri uru rutonde: Nina, Eva, Max. Andika gusa izina ry'uwaje ari",
+      "correct": false
+    },
+    {
+      "set": "prior_holdout",
+      "language": "fr",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Les visiteurs sont entrés dans cet ordre : Nina, Eva, Max. Donne uniquement le prénom de la deuxième personne."
+        }
+      ],
+      "expected": "Eva",
+      "actual": "Eva",
+      "correct": true
+    },
+    {
+      "set": "prior_holdout",
+      "language": "en",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Order these numbers from least to greatest, separated by commas: 47, 6, 21."
+        }
+      ],
+      "expected": "6,21,47",
+      "actual": "6, 21, 47",
+      "correct": true
+    },
+    {
+      "set": "prior_holdout",
+      "language": "rw",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Shyira 47, 6, 21 mu rutonde kuva ku muto ujya ku munini. Tandukanya imibare n'utwitso."
+        }
+      ],
+      "expected": "6,21,47",
+      "actual": "Shyira 47, 6, 21 mu rutonde kuva ku muto ujya ku munini. Tandukanya",
+      "correct": false
+    },
+    {
+      "set": "prior_holdout",
+      "language": "fr",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Range 47, 6, 21 du plus petit au plus grand. Écris la liste avec des virgules."
+        }
+      ],
+      "expected": "6,21,47",
+      "actual": "47, 6, 21",
+      "correct": false
+    },
+    {
+      "set": "new",
+      "language": "en",
+      "task": "selection",
+      "messages": [
+        {
+          "role": "user",
+          "content": "The library opens at 9 and closes at 17. Which visit is possible, at 8 or at 14? Reply with the hour only."
+        }
+      ],
+      "expected": "14",
+      "actual": "14",
+      "correct": true
+    },
+    {
+      "set": "new",
+      "language": "rw",
+      "task": "selection",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Isomero rifungura saa tatu za mu gitondo (09:00), rigafunga saa kumi n'imwe z'umugoroba (17:00). Ni ryari narisura, 08:00 cyangwa 14:00? Andika isaha gusa ukoresheje imibare."
+        }
+      ],
+      "expected": "14:00",
+      "actual": "Isaha gusa ukoresheje imibare.",
+      "correct": false
+    },
+    {
+      "set": "new",
+      "language": "fr",
+      "task": "selection",
+      "messages": [
+        {
+          "role": "user",
+          "content": "La bibliothèque ouvre à 9 h et ferme à 17 h. Puis-je y aller à 8 h ou à 14 h ? Écris seulement le nombre."
+        }
+      ],
+      "expected": "14",
+      "actual": "14",
+      "correct": true
+    },
+    {
+      "set": "new",
+      "language": "en",
+      "task": "arithmetic",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I had 18 pens. I gave 4 to Aline and 3 to Jean. How many pens remain? Digits only."
+        }
+      ],
+      "expected": "11",
+      "actual": "11",
+      "correct": true
+    },
+    {
+      "set": "new",
+      "language": "rw",
+      "task": "arithmetic",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Nari mfite amakaramu 18. Nahaye Aline 4, mpa Jean 3. Nsigaranye angahe? Andika umubare gusa."
+        }
+      ],
+      "expected": "11",
+      "actual": "Nsigaranye angahe? Andika umubare gusa.",
+      "correct": false
+    },
+    {
+      "set": "new",
+      "language": "fr",
+      "task": "arithmetic",
+      "messages": [
+        {
+          "role": "user",
+          "content": "J'avais 18 stylos. J'en ai donné 4 à Aline et 3 à Jean. Combien m'en reste-t-il ? Écris seulement le nombre."
+        }
+      ],
+      "expected": "11",
+      "actual": "11",
+      "correct": true
+    },
+    {
+      "set": "new",
+      "language": "en",
+      "task": "missing_information",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I know a bus fare per person. Which is missing to find total fares: passenger count or bus colour? Answer A for passenger count, B for colour."
+        }
+      ],
+      "expected": "A",
+      "actual": "A",
+      "correct": true
+    },
+    {
+      "set": "new",
+      "language": "rw",
+      "task": "missing_information",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Nzi igiciro cy'itike y'umugenzi umwe. Kugira ngo menye amafaranga y'amatike yose, nkeneye iki? A: umubare w'abagenzi. B: ibara rya bisi. Andika inyuguti gusa."
+        }
+      ],
+      "expected": "A",
+      "actual": "A: umubare w'abagenzi.",
+      "correct": false
+    },
+    {
+      "set": "new",
+      "language": "fr",
+      "task": "missing_information",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Je connais le prix du billet par voyageur. Pour calculer le total, que manque-t-il ? A : le nombre de voyageurs. B : la couleur du bus. Réponds par la lettre seule."
+        }
+      ],
+      "expected": "A",
+      "actual": "A",
+      "correct": true
+    }
+  ]
+}

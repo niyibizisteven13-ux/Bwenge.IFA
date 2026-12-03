@@ -1,0 +1,218 @@
+{
+  "model": "Kinyarwanda ChatGPT 7B v2",
+  "results": [
+    {
+      "set": "development",
+      "language": "rw",
+      "task": "subtraction",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Umucuruzi yacuruje amafaranga 8700. Ikiguzi cyose ni amafaranga 3200. Andika inyungu mu mibare gusa."
+        }
+      ],
+      "expected": "5500",
+      "translatedMessages": [
+        {
+          "role": "user",
+          "content": "The merchant sold for eight hundred and seventy-seven dollars. The total cost was three thousand two hundred dollars. Write down the profits in numbers only."
+        }
+      ],
+      "actual": "To determine the profit, we need to subtract the total cost from the total revenue. Here are the steps:\n\n1. Identify the total revenue: $87",
+      "correct": false
+    },
+    {
+      "set": "development",
+      "language": "rw",
+      "task": "extraction",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Aline araza ku wa mbere. Eric araza ku wa gatanu. Ni nde uza nyuma? Andika izina gusa."
+        }
+      ],
+      "expected": "Eric",
+      "translatedMessages": [
+        {
+          "role": "user",
+          "content": "Aline comes on Monday. Eric comes on Friday. Who comes next? Just write the name."
+        }
+      ],
+      "actual": "Aline",
+      "correct": false
+    },
+    {
+      "set": "development",
+      "language": "rw",
+      "task": "sorting",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Andika 12, 3, 20 uhereye ku mubare muto ujya ku munini. Tandukanya imibare ukoresheje utwitso."
+        }
+      ],
+      "expected": "3,12,20",
+      "translatedMessages": [
+        {
+          "role": "user",
+          "content": "Write 12, 3, 20 from the smallest to the largest number."
+        }
+      ],
+      "actual": "To arrange the numbers 12, 3, and 20 from the smallest to the largest, we follow these steps:\n\n1. Identify the smallest",
+      "correct": false
+    },
+    {
+      "set": "development",
+      "language": "rw",
+      "task": "context",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Wibuke ijambo ZUMA."
+        },
+        {
+          "role": "assistant",
+          "content": "Yego."
+        },
+        {
+          "role": "user",
+          "content": "Ijambo nakubwiye ni irihe? Andika iryo jambo gusa."
+        }
+      ],
+      "expected": "ZUMA",
+      "translatedMessages": [
+        {
+          "role": "user",
+          "content": "Remember the word ZUMA."
+        },
+        {
+          "role": "assistant",
+          "content": "Yes, he did."
+        },
+        {
+          "role": "user",
+          "content": "What have I said to you? Just write the word down."
+        }
+      ],
+      "actual": "ZUMA",
+      "correct": true
+    },
+    {
+      "set": "prior_holdout",
+      "language": "rw",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Umufuka umwe ugura amafaranga 400. Natanze 1000 ngura umufuka umwe. Bangarurira angahe? Andika umubare gusa."
+        }
+      ],
+      "expected": "600",
+      "translatedMessages": [
+        {
+          "role": "user",
+          "content": "One bag was worth four hundred denarii. I gave a thousand to buy one bag. How much did you give me? Write down the number."
+        }
+      ],
+      "actual": "You gave me 600 denarii. \n\nHere's the calculation:\n- One bag is worth 400 denarii.\n- You",
+      "correct": false
+    },
+    {
+      "set": "prior_holdout",
+      "language": "rw",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Abashyitsi baje muri uru rutonde: Nina, Eva, Max. Andika gusa izina ry'uwaje ari uwa kabiri."
+        }
+      ],
+      "expected": "Eva",
+      "translatedMessages": [
+        {
+          "role": "user",
+          "content": "Visitors on this list: Nina, Eva, Max. Just write down the name of the second guest."
+        }
+      ],
+      "actual": "Eva",
+      "correct": true
+    },
+    {
+      "set": "prior_holdout",
+      "language": "rw",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Shyira 47, 6, 21 mu rutonde kuva ku muto ujya ku munini. Tandukanya imibare n'utwitso."
+        }
+      ],
+      "expected": "6,21,47",
+      "translatedMessages": [
+        {
+          "role": "user",
+          "content": "Put 47, 6, 21 in the order from junior to senior."
+        }
+      ],
+      "actual": "To order the numbers 47, 6, and 21 from junior to senior, we need to arrange them in ascending order. Here's the",
+      "correct": false
+    },
+    {
+      "set": "new",
+      "language": "rw",
+      "task": "selection",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Isomero rifungura saa tatu za mu gitondo (09:00), rigafunga saa kumi n'imwe z'umugoroba (17:00). Ni ryari narisura, 08:00 cyangwa 14:00? Andika isaha gusa ukoresheje imibare."
+        }
+      ],
+      "expected": "14:00",
+      "translatedMessages": [
+        {
+          "role": "user",
+          "content": "The library opens at nine o'clock in the morning (09:00 a.m.) and closes at eleven o'clock in the afternoon (17:00 p.m.). When should I visit, 8:00 a.m. or 2:00 p.m.?"
+        }
+      ],
+      "actual": "You should visit the library at 2:00 p.m. because the library is open from 9:00 a.m. to 5:",
+      "correct": false
+    },
+    {
+      "set": "new",
+      "language": "rw",
+      "task": "arithmetic",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Nari mfite amakaramu 18. Nahaye Aline 4, mpa Jean 3. Nsigaranye angahe? Andika umubare gusa."
+        }
+      ],
+      "expected": "11",
+      "translatedMessages": [
+        {
+          "role": "user",
+          "content": "I had 18 pencils, I gave Aline 4, John 3. How much do I have left? Just write down the number."
+        }
+      ],
+      "actual": "11",
+      "correct": true
+    },
+    {
+      "set": "new",
+      "language": "rw",
+      "task": "missing_information",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Nzi igiciro cy'itike y'umugenzi umwe. Kugira ngo menye amafaranga y'amatike yose, nkeneye iki? A: umubare w'abagenzi. B: ibara rya bisi. Andika inyuguti gusa."
+        }
+      ],
+      "expected": "A",
+      "translatedMessages": [
+        {
+          "role": "user",
+          "content": "I know the price of a ticket for a single customer. What do I need to know the total ticket price? A: number of passengers. B: color of bus. Write only letters."
+        }
+      ],
+      "actual": "A",
+      "correct": true
+    }
+  ]
+}
