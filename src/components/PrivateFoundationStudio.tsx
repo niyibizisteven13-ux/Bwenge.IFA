@@ -1,7 +1,7 @@
 import React, {useEffect,useState} from "react";
 
 type Metric = {step:number;loss?:number;eval_loss?:number};
-type Status = {state:string;run?:string;step?:number;total?:number;gpu?:string;device?:string;gpu_allocated_gib?:number;updated_at?:string;history?:Metric[];base_loss?:Record<string,number>;adapter_loss?:Record<string,number>;checkpoint?:string;error_type?:string};
+type Status = {state:string;trained?:boolean;run?:string;step?:number;total?:number;gpu?:string;device?:string;gpu_allocated_gib?:number;updated_at?:string;history?:Metric[];base_loss?:Record<string,number>;adapter_loss?:Record<string,number>;checkpoint?:string;error_type?:string};
 
 export default function PrivateFoundationStudio() {
   const [draft,setDraft]=useState("");
@@ -48,7 +48,7 @@ export default function PrivateFoundationStudio() {
     </div>
     {error && <p role="alert" className="text-amber-400">{error}</p>}
     {status && <div className="space-y-3">
-      <p className="text-emerald-300">{status.state} {stale?"(telemetry stale — worker may have stopped)":""}</p>
+      <p className="text-emerald-300">{status.state === "baseline_ready" ? "Local Qwen baseline ready — not fine-tuned" : status.state === "baseline_offline" ? "Local llama.cpp server offline" : status.state} {stale?"(telemetry stale — worker may have stopped)":""}</p>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {[["Run",status.run],["Compute",status.gpu??status.device],["GPU allocated GiB",status.gpu_allocated_gib],["Step",status.step],["Progress",progress===null?undefined:progress+"%"],["Training loss",latest?.loss?.toFixed(4)],["Checkpoint",status.checkpoint],["Last update",status.updated_at]].map(([label,value])=><div key={label} className="bg-slate-950 rounded p-3"><p className="text-xs text-slate-400">{label}</p><p className="text-white break-words">{value??"—"}</p></div>)}
       </div>
@@ -59,7 +59,7 @@ export default function PrivateFoundationStudio() {
     </div>}
     <div className="border-t border-slate-700 pt-4 space-y-2">
       <h3 className="font-bold text-white">Private IFA Brain chat</h3>
-      <textarea value={question} onChange={e=>setQuestion(e.target.value)} maxLength={4000} placeholder="Ask IFA in English, Kinyarwanda or French" className="w-full bg-slate-950 border border-slate-700 rounded p-3 text-white"/>
+      <textarea value={question} onChange={e=>setQuestion(e.target.value)} maxLength={status?.trained===false?600:4000} placeholder="Ask IFA in English, Kinyarwanda or French" className="w-full bg-slate-950 border border-slate-700 rounded p-3 text-white"/>
       <button className="bg-emerald-600 rounded p-2 text-white disabled:opacity-50" onClick={ask} disabled={!token||!question.trim()||busy}>{busy?"Generating…":"Ask private IFA"}</button>
       {answer && <p className="whitespace-pre-wrap text-slate-200">{answer}</p>}
     </div>

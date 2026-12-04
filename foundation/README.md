@@ -61,3 +61,6 @@ The 1.5B BF16 weights are approximately 3.1 GB. CPU LoRA uses float32 here for c
     python foundation/train.py --cpu --train /path/to/private/train.jsonl --eval /path/to/private/eval.jsonl --out /path/to/private/mini-cpu-001 --steps 5
 
 Set HF_TOKEN, IFA_HF_REPO and a distinct IFA_RUN_ID=mini-cpu-001 first. CPU checkpoints remain on that filesystem until copied to private storage; final adapter is uploaded to private registry. A Codespace can time out. For Colab, do not set IFA_BASE_PATH: it downloads the base directly. No claim of GPU or CPU success until tested.
+
+## Local CPU inference baseline (no HF credentials required)
+Run llama-server with your original Qwen GGUF, --host 127.0.0.1 --port 8080 -t 2 -c 1024 -np 1. Keep port 8080 unforwarded. Set IFA_FOUNDATION_ENABLED=1, IFA_INFERENCE_MODE=llama-baseline and a random IFA_STUDIO_TOKEN in the private .env, then restart Studio. Open IFA Local Training Lab and connect using the token. Baseline status is checked against /health and generation uses /v1/chat/completions, not a remote API. This mode is explicitly untrained and does not show fictional training metrics. Set IFA_INFERENCE_MODE=approved-gpu to return to the trained worker and private registry. Never use baseline mode to label arbitrary trained weights or claim training success. Keep Codespace Studio port private.
