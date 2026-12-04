@@ -1,5 +1,5 @@
 """Continue an exported native GPT2 model on a new Kinyarwanda corpus.
-Warm start from saved weights, not an exact optimizer/scheduler resume.
+Warm start from saved weights; interrupted continuation resumes its own optimizer/scheduler checkpoint.
 Never modifies source artifacts. Run inside an interactive GPU notebook.
 """
 import argparse, hashlib, json, math, random
@@ -9,11 +9,14 @@ from datasets import Dataset
 from tokenizers import Tokenizer
 from transformers import GPT2LMHeadModel, Trainer, TrainerCallback, TrainingArguments
 from studio_reporter import StudioReporter
+from transformers.trainer_utils import get_last_checkpoint
+from ifa_checkpoint import atomic_json
+from ifa_instruction_train import model_digest
 
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--model",required=True)
-    p.add_argument("--data",required=True,help="JSONL documents with text field")
+    p.add_argument("--data",required=True,action="append",help="Repeat for multilingual JSONL documents with text field")
     p.add_argument("--out",required=True)
     p.add_argument("--additional-steps",type=int,default=300)
     p.add_argument("--batch",type=int,default=4)
@@ -23,7 +26,7 @@ def main():
     if not 1<=a.additional_steps<=10000 or not 1<=a.batch<=32 or not 1<=a.accum<=64:p.error("Invalid training limits")
     if not torch.cuda.is_available():raise RuntimeError("Select a GPU runtime")
     src=Path(a.model).resolve();out=Path(a.out).resolve()
-    if out==src or src in out.parents or out in src.parents or out.exists():raise ValueError("Choose a new output directory separate from source")
+    if out==src or src in out.parents or out in src.parents:raise ValueError("Choose a new output directory separate from source")
     manifest=json.loads((src/"manifest.json").read_text())
     prior=manifest["current_step"]
     if type(prior) is not int or prior<0:raise ValueError("Invalid source step")
@@ -38,13 +41,17 @@ def main():
     reporter=StudioReporter(Path(a.connection).read_bytes()) if a.connection else None
     def report(status,message,**m):
         if reporter and not reporter.report(status,message,**m):print("Dashboard report not acknowledged",flush=True)
-    report("preparing","Loading exported weights with a new optimizer",parameters=params,global_step=prior,max_steps=prior+a.additional_steps)
+    report("preparing","Loading exported weights or compatible run checkpoint",parameters=params,global_step=prior,max_steps=prior+a.additional_steps)
     docs=[];seen=set()
-    with open(a.data,encoding="utf-8") as f:
-        for line in f:
-            t=json.loads(line)["text"].strip()
-            key=hashlib.sha256(t.encode()).hexdigest()
-            if len(t)>=80 and key not in seen:docs.append(t);seen.add(key)
+    data_hashes=[]
+    for filename in a.data:
+        with open(filename,"rb") as f:data_hashes.append(hashlib.file_digest(f,"sha256").hexdigest())
+        with open(filename,encoding="utf-8") as f:
+            for line in f:
+                if not line.strip():continue
+                t=json.loads(line)["text"].strip()
+                key=hashlib.sha256(t.encode()).hexdigest()
+                if len(t)>=80 and key not in seen:docs.append(t);seen.add(key)
     if len(docs)<20:raise ValueError("Need at least 20 distinct documents")
     random.Random(42).shuffle(docs);n=max(1,len(docs)//20)
     def blocks(rows):
@@ -57,7 +64,13 @@ def main():
         if not data:raise ValueError("Insufficient full token blocks")
         return Dataset.from_list(data)
     train,val=blocks(docs[n:]),blocks(docs[:n])
-    out.mkdir(parents=True)
+    signature={"source":model_digest(src),"data":data_hashes,"additional_steps":a.additional_steps,"batch":a.batch,"accum":a.accum}
+    out.mkdir(parents=True,exist_ok=True)
+    sigpath=out/"continuation_config.json"
+    if sigpath.exists():
+        if json.loads(sigpath.read_text())!=signature:raise ValueError("Continuation configuration changed; choose a new run")
+    elif any(out.iterdir()):raise ValueError("Legacy or unknown run; choose a new output directory")
+    atomic_json(signature,sigpath)
     tok.save(str(out/"tokenizer.json"))
     print("Train token positions:",len(train)*context,"Held-out token positions:",len(val)*context,"Parameters:",params,flush=True)
     def collate(rows):
@@ -75,7 +88,7 @@ def main():
     model.config.use_cache=False
     trainer=Trainer(model=model,args=args,train_dataset=train,eval_dataset=val,data_collator=collate,callbacks=[Progress()])
     try:
-        trainer.train()
+        trainer.train(resume_from_checkpoint=get_last_checkpoint(str(out)))
         result=trainer.evaluate()
         result["perplexity"]=math.exp(min(20,result["eval_loss"]))
         result.update(parameters=params,global_step=prior+trainer.state.global_step,max_steps=prior+a.additional_steps)
