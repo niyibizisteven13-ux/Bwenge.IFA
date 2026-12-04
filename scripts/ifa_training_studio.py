@@ -40,6 +40,33 @@ def stop():
         process.terminate()
         return "Stop requested. Last completed checkpoint is retained."
     return "No running job."
+def collect_data(wiki, books, confirmed):
+    global process
+    if books and not confirmed:
+        yield "Confirm that book rights have been reviewed before collection."
+        return
+    if not lock.acquire(blocking=False):
+        yield "Another Studio job is running."
+        return
+    try:
+        vault=ROOT/"dataset_vault"
+        vault.mkdir(exist_ok=True)
+        logs=vault/"collection.log"
+        cmd=[sys.executable,"-u",str(SCRIPT.with_name("native_dataset_collector.py")),"--root",str(vault),"--wiki",str(int(wiki)),"--books",str(int(books))]
+        if confirmed: cmd.append("--confirm-book-rights")
+        with logs.open("w",encoding="utf-8") as f:
+            process=subprocess.Popen(cmd,stdout=f,stderr=subprocess.STDOUT)
+            while process.poll() is None:
+                yield logs.read_text(errors="replace")[-12000:] or "Preparing data sources..."
+                time.sleep(2)
+            code=process.returncode
+        yield logs.read_text(errors="replace")[-12000:]+f"\nExit code: {code}"
+    finally:
+        if process is not None and process.poll() is None:
+            process.terminate()
+            process.wait()
+        process=None
+        lock.release()
 with gr.Blocks(title="IFA Training Studio") as demo:
     gr.Markdown("# IFA Training Studio\nNative neural network training • English / Kinyarwanda / French\nThis version runs the existing arithmetic baseline, not a general language model.")
     gr.Textbox(value=status(),label="Compute device",interactive=False)
@@ -56,6 +83,14 @@ with gr.Blocks(title="IFA Training Studio") as demo:
             log=gr.Textbox(label="Live training output",lines=20,interactive=False)
             checkpoint=gr.File(label="Download saved checkpoint")
             metrics=gr.JSON(label="Measured evaluation")
+    with gr.Accordion("Dataset Studio — automatic books and articles",open=True):
+        gr.Markdown("Collection targets are cumulative. Completed documents are retained and duplicate content is skipped. Every successful collection creates a separate snapshot and tokenizer. Requires datasets, huggingface_hub and tokenizers.")
+        wiki=gr.Slider(100,100000,value=5000,step=100,label="Wikipedia articles per language")
+        books=gr.Slider(0,10000,value=0,step=100,label="English public-domain book target")
+        rights=gr.Checkbox(label="I have reviewed the book source and local reuse rights")
+        collect=gr.Button("Collect and prepare dataset",variant="primary")
+        collection_log=gr.Textbox(label="Collection progress and snapshot path",lines=12,interactive=False)
+        collect.click(collect_data,[wiki,books,rights],collection_log)
     go.click(start,[source,pre,sft],[log,checkpoint,metrics])
     halt.click(stop,outputs=state,queue=False)
 if __name__=="__main__":
