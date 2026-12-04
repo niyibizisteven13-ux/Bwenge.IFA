@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 MODES = ("Text", "Speech recognition", "Image classification", "Voice synthesis")
 def checkpoint(path):
     p = Path(str(path)).expanduser().resolve()
-    if not p.exists():
+    if not str(path).strip() or not p.exists():
         raise ValueError("Select an existing, trusted local checkpoint.")
     return p
 
@@ -32,12 +32,12 @@ def evaluate(mode, path, question="", audio=None, image=None, voice="mugisha"):
             model.load_state_dict(torch.load(p, map_location="cpu", weights_only=True)["model"])
             model.eval()
             ids = [0] + enc(prompt(question))
-            if len(ids) > 96:
+            if len(ids) > 59:
                 raise ValueError("Arithmetic baseline supports only short prompts.")
             output = []
             with torch.inference_mode():
-                for _ in range(48):
-                    k = int(model(torch.tensor([ids[-128:]]) )[0, -1].argmax())
+                for _ in range(min(5,64-len(ids))):
+                    k = int(model(torch.tensor([ids[-64:]]) )[0, -1].argmax())
                     if k == 1: break
                     if k >= 3 and k < 259: output.append(k-3)
                     ids.append(k)
@@ -145,6 +145,8 @@ def import_bundle(file,kind,rights,root):
     return str(out),result.stdout
 
 def train_command(recipe,source,out,steps,resume=""):
+    if not str(source).strip(): raise ValueError("Choose a prepared dataset folder.")
+    if not 1<=steps<=3000: raise ValueError("Invalid training steps")
     src=checkpoint(source)
     if recipe=="text":
         if resume.strip():
@@ -197,7 +199,8 @@ def build(root,lock):
                 a=gr.JSON(label="Baseline result");b=gr.JSON(label="Candidate result")
             with gr.Row():
                 av=gr.Audio(label="Baseline voice");bv=gr.Audio(label="Candidate voice")
-            test.click(lambda *args:compare(*args,root),[mode,baseline,candidate,question,audio,image,voice,expected],[a,b,av,bv])
+            def run_compare(m,a,b,q,x,y,v,e): return compare(m,a,b,q,x,y,v,e,root)
+            test.click(run_compare,[mode,baseline,candidate,question,audio,image,voice,expected],[a,b,av,bv])
             gr.Markdown("Exact-match is a narrow text check, not a general intelligence score. Compare voice pronunciation by listening. Use held-out inputs not used for training.")
         with gr.Tab("Evaluation history"):
             refresh=gr.Button("Load measured test history")
@@ -218,5 +221,6 @@ def build(root,lock):
             go=gr.Button("Train locally",variant="primary")
             log=gr.Textbox(lines=12,label="Actual training log")
             metrics=gr.JSON(label="Measured training metrics")
-            go.click(lambda r,s,n,p:run_training(r,s,n,p,root,lock),[recipe,src,steps,resume],[log,metrics])
+            def stream(r,s,n,p): yield from run_training(r,s,n,p,root,lock)
+            go.click(stream,[recipe,src,steps,resume],[log,metrics])
             gr.Markdown("[Open multimodal training notebook in Google Colab]("+colab_link()+")")
