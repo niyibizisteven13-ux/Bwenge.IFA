@@ -92,12 +92,15 @@ def train(root,out,epochs,resume_weights=None,architecture='v2'):
         improved=valid<best;best=min(best,valid)
         save_epoch(out,model,opt,signature,e,best,history,{"vocab":vocab,"voices":VOICES,"speakers":speaker_map,"architecture":architecture},improved)
 
-def synthesize(path,text,voice):
+def synthesize(path,text,voice,loaded=None):
     text=clean(text)
     if not text or len(text)>250 or voice not in VOICES:raise ValueError("Enter 1–250 characters and select a voice")
-    data=torch.load(path,map_location="cpu",weights_only=True);vocab=data["vocab"]
+    if loaded is None:
+        data=torch.load(path,map_location="cpu",weights_only=True);vocab=data["vocab"]
+        model=Voice(len(vocab)+1,data.get("architecture","v1"));model.load_state_dict(data["model"]);model.eval()
+    else:model,vocab=loaded
+    architecture=model.architecture
     if any(c not in vocab for c in text):raise ValueError("Input contains unseen characters")
-    architecture=data.get("architecture","v1");model=Voice(len(vocab)+1,architecture);model.load_state_dict(data["model"]);model.eval()
     # Fixed duration estimate is not learned prosody.
     frames=max(20,min(1500,len(text)*8));window=torch.hann_window(FFT)
     with torch.inference_mode():
