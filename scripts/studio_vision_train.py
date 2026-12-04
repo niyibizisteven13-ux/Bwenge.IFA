@@ -1,6 +1,7 @@
 """Small native image classifier, trained from scratch on labeled Studio images."""
 import argparse,json,random,os
 from pathlib import Path
+from ifa_checkpoint import dataset_fingerprint, recover, save_epoch
 from collections import defaultdict
 from PIL import Image
 import numpy as np
@@ -16,10 +17,9 @@ class Images(Dataset):
             x=np.asarray(im.convert("RGB").resize((96,96)),dtype=np.float32)/255
         return torch.from_numpy(x).permute(2,0,1),self.labels[r["label"]]
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--root",required=True);p.add_argument("--out",required=True);p.add_argument("--epochs",type=int,default=10);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--root",required=True);p.add_argument("--out",required=True);p.add_argument("--epochs",type=int,default=10);p.add_argument("--resume-weights");a=p.parse_args()
     if not 1<=a.epochs<=50:p.error("Invalid epoch count")
     root=Path(a.root);out=Path(a.out);out.mkdir(parents=True,exist_ok=True)
-    if (out/"metrics.json").exists():raise ValueError("Use a new run directory for image training")
     groups=defaultdict(list)
     for line in (root/"manifest.jsonl").read_text(encoding="utf-8").splitlines():
         r=json.loads(line)
@@ -33,8 +33,9 @@ def main():
     opt=torch.optim.AdamW(m.parameters(),lr=.001);criterion=nn.CrossEntropyLoss()
     train=DataLoader(Images(root,tr,labels),batch_size=16,shuffle=True);val=DataLoader(Images(root,va,labels),batch_size=16)
     print("Device",dev,"Parameters",sum(p.numel() for p in m.parameters()),flush=True)
-    best=-1;history=[]
-    for epoch in range(1,a.epochs+1):
+    signature={"kind":"vision","labels":labels,"dataset":dataset_fingerprint(root,tr+va,"image")}
+    start,best,history=recover(out,m,opt,signature,a.resume_weights);best=-1 if best is None else best
+    for epoch in range(start,a.epochs+1):
         m.train();total=0
         for x,y in train:
             x,y=x.to(dev),y.to(dev);opt.zero_grad();loss=criterion(m(x),y);loss.backward();opt.step();total+=loss.item()*len(y)
@@ -43,7 +44,6 @@ def main():
             for x,y in val:
                 x,y=x.to(dev),y.to(dev);z=m(x);correct+=int((z.argmax(1)==y).sum());vl+=criterion(z,y).item()*len(y)
         acc=correct/len(va);row={"epoch":epoch,"train_loss":total/len(tr),"eval_loss":vl/len(va),"accuracy":acc,"tested":len(va)};history.append(row);print(json.dumps(row),flush=True)
-        if acc>best:
-            best=acc;torch.save({"model":m.state_dict(),"optimizer":opt.state_dict(),"labels":labels,"epoch":epoch},out/"best.tmp");os.replace(out/"best.tmp",out/"best.pt")
-        (out/"metrics.tmp").write_text(json.dumps(history));os.replace(out/"metrics.tmp",out/"metrics.json")
+        improved=acc>best;best=max(best,acc)
+        save_epoch(out,m,opt,signature,epoch,best,history,{"labels":labels},improved)
 if __name__=="__main__":main()
