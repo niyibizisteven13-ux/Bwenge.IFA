@@ -10,7 +10,7 @@ Create a private Hugging Face model repository, e.g. YOUR_USER/IFA-4B-private. G
 Start with a reviewed pilot; aim for 200–300 independently reviewed evaluation questions before claiming quality. Held-out loss by language is not a substitute for human factual/fluency evaluation.
 
 ## 2. Colab GPU training
-Set runtime to GPU (T4 if available). Add HF_TOKEN and IFA_HF_REPO to Colab Secrets. Mount a private Drive folder containing the two reviewed JSONL files. Run these cells in order:
+Open notebooks/ifa_private_foundation.ipynb in Colab, or use the cells below. Set runtime to GPU (T4 if available). Add HF_TOKEN and IFA_HF_REPO to Colab Secrets. Mount a private Drive folder containing the two reviewed JSONL files. Run these cells in order:
 
     !nvidia-smi
     !git clone -b feature/ifa-private-foundation https://github.com/niyibizisteven13-ux/Bwenge.IFA.git

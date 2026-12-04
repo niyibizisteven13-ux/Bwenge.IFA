@@ -1,5 +1,6 @@
 """Private inference service; use loopback/SSH or authenticated HTTPS."""
 import hmac
+import json
 import os
 import threading
 from pathlib import Path
@@ -19,8 +20,14 @@ if os.environ.get("IFA_APPROVE_RUN") != rid:
     raise RuntimeError("Explicitly approve the evaluated run before serving")
 if HfApi(token=token).repo_info(repo, repo_type="model").private is not True:
     raise RuntimeError("Model registry must be private")
-snapshot = snapshot_download(repo, token=token, allow_patterns=[f"runs/{rid}/adapter/*"])
-adapter = Path(snapshot) / "runs" / rid / "adapter"
+revision = HfApi(token=token).repo_info(repo, repo_type="model").sha
+snapshot = snapshot_download(repo, token=token, revision=revision,
+    allow_patterns=[f"runs/{rid}/adapter/*", f"runs/{rid}/status.json"])
+run_dir = Path(snapshot) / "runs" / rid
+status = json.loads((run_dir / "status.json").read_text(encoding="utf-8"))
+if status.get("state") != "awaiting_review" or status.get("run") != rid:
+    raise RuntimeError("Run has not completed training and evaluation")
+adapter = run_dir / "adapter"
 model, tokenizer, _ = load_base()
 model = PeftModel.from_pretrained(model, str(adapter), is_trainable=False)
 model.eval()

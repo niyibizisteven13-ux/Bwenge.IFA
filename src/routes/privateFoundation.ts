@@ -12,7 +12,8 @@ export function registerPrivateFoundation(app: Express) {
     const received = req.get("Authorization") || "";
     const expected = "Bearer " + secret;
     if (!configured() || secret.length < 32) { res.status(503).json({error:"Private foundation not configured"}); return; }
-    if (received.length !== expected.length || !crypto.timingSafeEqual(Buffer.from(received), Buffer.from(expected))) {
+    const suppliedBytes = Buffer.from(received), expectedBytes = Buffer.from(expected);
+    if (suppliedBytes.length !== expectedBytes.length || !crypto.timingSafeEqual(suppliedBytes, expectedBytes)) {
       res.status(401).json({error:"Unauthorized"}); return;
     }
     next();

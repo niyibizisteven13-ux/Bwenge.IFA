@@ -61,7 +61,7 @@ def main():
             status["step"] = state.global_step
             status["total"] = state.max_steps
             entry = {"step": state.global_step}
-            for key in ("loss", "eval_loss", "learning_rate", "train_tokens_per_second"):
+            for key in ("loss", "eval_loss", "eval_en_loss", "eval_rw_loss", "eval_fr_loss", "learning_rate", "train_tokens_per_second"):
                 value = (logs or {}).get(key)
                 if isinstance(value, (int, float)) and math.isfinite(value):
                     entry[key] = value
@@ -104,13 +104,14 @@ def main():
             eval_steps=25, save_steps=25, save_total_limit=2, report_to="none",
             seed=42, include_tokens_per_second=True)
         trainer = SFTTrainer(model=model, args=config, train_dataset=dataset(train),
-                             eval_dataset=dataset(test), processing_class=tokenizer)
+                             eval_dataset={lang:dataset([r for r in test if r["language"]==lang]) for lang in ("en","rw","fr")},
+                             processing_class=tokenizer)
         status["state"] = "evaluating_base"
         publish(force=True)
         def loss_by_language():
             result = {}
             for lang in ("en","rw","fr"):
-                loss = trainer.evaluate(eval_dataset=dataset([r for r in test if r["language"]==lang]))["eval_loss"]
+                loss = trainer.evaluate(eval_dataset=trainer.eval_dataset[lang])["eval_loss"]
                 if not math.isfinite(loss):
                     raise RuntimeError("Non-finite evaluation loss")
                 result[lang] = loss
