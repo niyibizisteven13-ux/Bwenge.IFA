@@ -18,7 +18,9 @@ def main():
     p.add_argument("--batch",type=int,default=2)
     p.add_argument("--accum",type=int,default=16)
     p.add_argument("--count-only",action="store_true")
+    p.add_argument("--languages",nargs="+",choices=["en","fr","rw"],default=["en","fr","rw"])
     a=p.parse_args()
+    if len(set(a.languages))!=len(a.languages):p.error("Duplicate languages")
     root=Path(a.data); out=Path(a.out)
     tokenizer=Tokenizer.from_file(str(root/"tokenizer.json"))
     eos=tokenizer.token_to_id("[EOS]")
@@ -36,7 +38,7 @@ def main():
     if a.profile=="1b" and torch.cuda.mem_get_info()[0]<24*1024**3:
         raise RuntimeError("1B full AdamW training is blocked on this GPU; use a larger GPU or a tested sharded/offloaded trainer.")
     train=[]; valid=[]; seen=set()
-    for lang in ("en","fr","rw"):
+    for lang in a.languages:
         rows=[]
         with (root/f"{lang}.jsonl").open(encoding="utf-8") as f:
             for line in f:
@@ -60,7 +62,7 @@ def main():
     tr,va=blocks(train),blocks(valid)
     print("Train tokens:",len(tr)*a.context,"Validation tokens:",len(va)*a.context,flush=True)
     out.mkdir(parents=True,exist_ok=True)
-    manifest={"profile":a.profile,"context":a.context,"parameters":params,"vocab":tokenizer.get_vocab_size(),"batch":a.batch,"accum":a.accum}
+    manifest={"languages":a.languages,"dataset":str(root.resolve()),"profile":a.profile,"context":a.context,"parameters":params,"vocab":tokenizer.get_vocab_size(),"batch":a.batch,"accum":a.accum}
     mf=out/"run_config.json"
     if mf.exists() and json.loads(mf.read_text())!=manifest: raise ValueError("Run configuration mismatch; choose a new output directory")
     mf.write_text(json.dumps(manifest,indent=2))
