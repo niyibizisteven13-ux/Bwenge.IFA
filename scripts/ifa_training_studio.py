@@ -2,6 +2,7 @@
 import os, sys, subprocess, threading, time, secrets, json
 from pathlib import Path
 import gradio as gr
+from studio_playground import build as build_playground
 ROOT=Path(os.environ.get("IFA_STUDIO_ROOT","models/ifa_studio")).resolve()
 ROOT.mkdir(parents=True,exist_ok=True)
 SCRIPT=Path(__file__).resolve().with_name("native_curriculum_baseline.py")
@@ -91,6 +92,11 @@ with gr.Blocks(title="IFA Training Studio") as demo:
         collect=gr.Button("Collect and prepare dataset",variant="primary")
         collection_log=gr.Textbox(label="Collection progress and snapshot path",lines=12,interactive=False)
         collect.click(collect_data,[wiki,books,rights],collection_log)
+    if os.environ.get("IFA_STUDIO_SHARE")!="1":
+        with gr.Accordion("IFA Playground • models, datasets & evaluation",open=True):
+            build_playground(ROOT,lock)
+    else:
+        gr.Markdown("Playground uses local model paths and is disabled in public-share mode.")
     go.click(start,[source,pre,sft],[log,checkpoint,metrics])
     halt.click(stop,outputs=state,queue=False)
 if __name__=="__main__":
