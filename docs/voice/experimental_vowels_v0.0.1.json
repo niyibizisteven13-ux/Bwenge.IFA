@@ -1,0 +1,33 @@
+{
+  "model": "IFA Voice",
+  "version": "0.0.1",
+  "status": "synthetic_smoke_test_only",
+  "activate": false,
+  "voices": [
+    "mugisha",
+    "gasaro"
+  ],
+  "vowels": [
+    "a",
+    "e",
+    "i",
+    "o",
+    "u"
+  ],
+  "training_examples": 1000,
+  "validation_examples": 200,
+  "human_recordings": 0,
+  "parameters": 2932,
+  "epochs": 120,
+  "initial_validation_mse": 0.4316104054450989,
+  "final_validation_mse": 0.0002981162106152624,
+  "validation_mae_hz": {
+    "f0": 4.052037239074707,
+    "f1": 11.437091827392578,
+    "f2": 34.898502349853516,
+    "f3": 59.285579681396484
+  },
+  "checkpoint_uri": null,
+  "natural_speech_validated": false,
+  "notes": "CPU experiment on synthetic formant targets, not human recordings or Kinyarwanda speech validation. Checkpoint and audio generated locally; not uploaded. Do not deploy. Existing baseline unchanged."
+}
