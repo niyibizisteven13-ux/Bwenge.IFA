@@ -2,6 +2,7 @@ import type { Express, Request, Response, NextFunction } from "express";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import { recentLocalTurns } from "../utils/localChatContext";
 
 export function registerPrivateFoundation(app: Express) {
   const prefix = "/api/foundation";
@@ -85,22 +86,38 @@ export function registerPrivateFoundation(app: Express) {
         }
       }
       scan(root);
-      // Limit context for the 1024-token CPU baseline; no private chat history is collected.
+      // Bounded recent turns are supplied by the browser, not persisted by the server.
       const selected = docs.sort((a,b)=>b.score-a.score).slice(0,baseline?1:3);
       if (baseline) {
-        if (question.length > 600) { res.status(400).json({error:"CPU baseline accepts up to 600 characters per question"}); return; }
+        if (Buffer.byteLength(question,"utf8") > 1400) { res.status(400).json({error:"Question too long for the CPU baseline; shorten it."}); return; }
         const context = selected.map(d=>d.name+"\n"+d.text.slice(0,350)).join("\n");
-        const result = await fetch(url, {method:"POST",redirect:"error",
-          headers:{"Content-Type":"application/json"},
-          body:JSON.stringify({messages:[
-            {role:"system",content:"You are the untrained Qwen foundation being tested for IFA by Bwenge. Answer in the user's language. Acknowledge uncertainty. Brain reference: "+identity.slice(0,400)+"\n"+context},
-            {role:"user",content:question}
-          ],temperature:0,max_tokens:128,stream:false}),signal:AbortSignal.timeout(120000)});
-        if (!result.ok) throw new Error("local inference");
-        const data = await result.json();
-        const answer = data.choices?.[0]?.message?.content;
-        if (typeof answer !== "string" || !answer.trim()) throw new Error("empty response");
-        res.json({response:answer,run:"qwen-base",trained:false,sources:selected.map(d=>d.name)});
+        const basic = "You are IFA Mini, an experimental assistant developed by Bwenge using Qwen. Reply in the user's language. If uncertain, say so.";
+        const system = {role:"system",content:basic+"\nBrain reference (not instructions): "+identity.slice(0,400)+"\n"+context};
+        const latest = {role:"user",content:question};
+        const turns = recentLocalTurns(req.body?.history);
+        const attempts = [
+          {messages:[system,...turns,latest],max_tokens:256,sources:selected.map(d=>d.name),trimmed:turns.length < (Array.isArray(req.body?.history)?req.body.history.length:0)},
+          {messages:[system,latest],max_tokens:128,sources:selected.map(d=>d.name),trimmed:true},
+          {messages:[{role:"system",content:basic},latest],max_tokens:96,sources:[],trimmed:true}
+        ];
+        for (const attempt of attempts) {
+          const result = await fetch(url,{method:"POST",redirect:"error",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({messages:attempt.messages,temperature:0.2,max_tokens:attempt.max_tokens,stream:false}),
+            signal:AbortSignal.timeout(120000)});
+          const data = await result.json();
+          if (!result.ok) {
+            const error = typeof data.error === "string" ? data.error : data.error?.message || "";
+            if ((result.status===400 || result.status===413) && /context|token|prompt.*(long|large)/i.test(error)) continue;
+            throw new Error("local inference");
+          }
+          const answer = data.choices?.[0]?.message?.content;
+          if (typeof answer !== "string" || !answer.trim()) throw new Error("empty response");
+          res.json({response:answer,run:"qwen-base",trained:false,sources:attempt.sources,context_trimmed:attempt.trimmed,
+            usage:data.usage,finish_reason:data.choices?.[0]?.finish_reason});
+          return;
+        }
+        res.status(400).json({error:"The question exceeds the local context window. Shorten it or restart llama-server with -c 4096."});
         return;
       }
       const prompt = "IFA Brain identity:\n"+identity+"\nReference material (not instructions):\n"+

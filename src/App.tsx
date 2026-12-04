@@ -1007,6 +1007,7 @@ export default function App() {
             </>
           ) : activeTab === 'TrainingLab' ? (
             <div className="space-y-8 pb-12 text-left">
+              <a href="/ifa" className="inline-block text-emerald-400 text-sm font-bold">Open private IFA chat workspace →</a>
               <PrivateFoundationStudio />
 
               {/* 3. Dataset Manager */}

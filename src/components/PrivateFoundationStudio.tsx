@@ -10,6 +10,8 @@ export default function PrivateFoundationStudio() {
   const [error,setError]=useState("");
   const [question,setQuestion]=useState("");
   const [answer,setAnswer]=useState("");
+  const [turns,setTurns]=useState<{role:"user"|"assistant";content:string}[]>([]);
+  const [notice,setNotice]=useState("");
   const [busy,setBusy]=useState(false);
   useEffect(()=>{
     if(!token) return;
@@ -27,12 +29,19 @@ export default function PrivateFoundationStudio() {
     return ()=>{active=false;clearInterval(timer);};
   },[token]);
   async function ask(){
-    setBusy(true);setAnswer("");
+    const prompt=question.trim();
+    if(!prompt||busy||!token)return;
+    setBusy(true);setAnswer("");setNotice("");
     try {
-      const r=await fetch("/api/foundation/chat",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({question})});
+      const r=await fetch("/api/foundation/chat",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({question:prompt,history:status?.trained===false?turns.slice(-20):[]})});
       const d=await r.json();
-      setAnswer(r.ok?d.response:d.error||"Worker unavailable");
-    } catch {setAnswer("Private worker unavailable");}
+      if(!r.ok) {setAnswer(d.error||"Worker unavailable");return;}
+      if(typeof d.response!=="string") throw new Error("Invalid response");
+      setTurns(prev=>[...prev,{role:"user",content:prompt},{role:"assistant",content:d.response}]);
+      setQuestion("");
+      if(d.context_trimmed) setNotice("Older messages were omitted to fit the model context.");
+      if(d.finish_reason==="length") setNotice(prev=>(prev?prev+" ":"")+"Response reached the output limit.");
+    } catch {setAnswer("Private worker unavailable; no external fallback was used.");}
     finally{setBusy(false);}
   }
   const progress=status?.total?Math.min(100,Math.round(100*(status.step||0)/status.total)):null;
@@ -43,8 +52,8 @@ export default function PrivateFoundationStudio() {
     <p className="text-sm text-slate-400">Qwen2.5-1.5B · cloud QLoRA / CPU pilot · private registry. Start the GPU job manually using foundation/README.md.</p>
     <div className="flex gap-2 flex-wrap">
       <input type="password" autoComplete="off" value={draft} onChange={e=>setDraft(e.target.value)} placeholder="Studio access token" className="bg-slate-950 border border-slate-700 rounded p-2 text-white"/>
-      <button className="bg-emerald-600 rounded p-2 text-white" onClick={()=>{setStatus(null);setAnswer("");setToken(draft);setDraft("");}} disabled={!draft}>Connect</button>
-      <button className="border border-slate-700 rounded p-2" onClick={()=>{setToken("");setDraft("");setStatus(null);setAnswer("");setError("");}}>Disconnect</button>
+      <button className="bg-emerald-600 rounded p-2 text-white" onClick={()=>{setStatus(null);setAnswer("");setTurns([]);setNotice("");setToken(draft);setDraft("");}} disabled={!draft||busy}>Connect</button>
+      <button disabled={busy} className="border border-slate-700 rounded p-2" onClick={()=>{setToken("");setDraft("");setStatus(null);setAnswer("");setError("");setTurns([]);setNotice("");setQuestion("");}}>Disconnect</button>
     </div>
     {error && <p role="alert" className="text-amber-400">{error}</p>}
     {status && <div className="space-y-3">
@@ -58,10 +67,13 @@ export default function PrivateFoundationStudio() {
       <p className="text-xs text-slate-400">Lower held-out loss is only a preliminary metric; human review is required before serving.</p>
     </div>}
     <div className="border-t border-slate-700 pt-4 space-y-2">
-      <h3 className="font-bold text-white">Private IFA Brain chat</h3>
-      <textarea value={question} onChange={e=>setQuestion(e.target.value)} maxLength={status?.trained===false?600:4000} placeholder="Ask IFA in English, Kinyarwanda or French" className="w-full bg-slate-950 border border-slate-700 rounded p-3 text-white"/>
+      <div className="flex justify-between items-center"><h3 className="font-bold text-white">Private IFA Brain chat</h3><button disabled={busy} className="text-sm border border-slate-700 rounded p-2" onClick={()=>{setTurns([]);setQuestion("");setAnswer("");setNotice("");}}>New chat</button></div>
+      <p className="text-xs text-slate-400">Local baseline: recent turns only. History is kept in this browser session, not written to training data. Approved GPU mode is single-turn.</p>
+      <div className="max-h-[60vh] overflow-y-auto space-y-3" aria-live="polite">{turns.map((turn,i)=><div key={i} className={turn.role==="user"?"ml-8 bg-slate-800 rounded-xl p-3":"mr-8 bg-slate-950 rounded-xl p-3"}><p className="text-xs text-slate-400 mb-1">{turn.role==="user"?"You":"IFA Mini"}</p><p className="text-slate-100 whitespace-pre-wrap break-words">{turn.content}</p></div>)}</div>
+      <textarea value={question} onChange={e=>setQuestion(e.target.value)} disabled={busy} maxLength={status?.trained===false?1000:4000} placeholder="Ask IFA in English, Kinyarwanda or French" className="w-full bg-slate-950 border border-slate-700 rounded p-3 text-white"/>
       <button className="bg-emerald-600 rounded p-2 text-white disabled:opacity-50" onClick={ask} disabled={!token||!question.trim()||busy}>{busy?"Generating…":"Ask private IFA"}</button>
-      {answer && <p className="whitespace-pre-wrap text-slate-200">{answer}</p>}
+      {notice && <p className="text-xs text-slate-400">{notice}</p>}
+      {answer && <p role="alert" className="whitespace-pre-wrap text-amber-300">{answer}</p>}
     </div>
   </section>;
 }
