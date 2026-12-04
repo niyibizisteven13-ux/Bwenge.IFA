@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "status": "trained_not_approved",
+  "activate": false,
+  "training_dataset": "300 locally authored, programmatically generated addition instructions. No third-party dataset or model used for the instruction stage. Base weights came from the prior Wikimedia pilot.",
+  "base_digest": "394e6cd8b8a772095422e44b5d37293fe1fc7cf84356958b0dcaf1c4d24253ee",
+  "candidate_digest": "7f7c5b6e20e933a6992d28e121b31323fc9aee2bec59b0d48aec69e8f1d9b86f",
+  "device": "CPU, 2 Torch threads",
+  "parameters": 7271936,
+  "train_rows": 240,
+  "validation_rows": 60,
+  "test_rows": 90,
+  "optimizer_steps": 960,
+  "train_input_tokens_per_epoch": 4876,
+  "train_supervised_tokens_per_epoch": 480,
+  "validation_split_limitation": "The built-in validation split groups identical questions. Translations of the same operand pair may fall in both partitions. The separate test excludes all operand pairs used in training or validation.",
+  "test_scope": "Synthetic addition only, 30 previously unseen operand pairs each in English, French, and Kinyarwanda. Strict exact match after trimming whitespace. No general intelligence conclusion.",
+  "data_sha256": "bd791ca90aae518428cd6af68b9f80141400eb44a6e330a70816e99da7acf22d",
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 4.236977659662565,
+      "eval_loss": 2.4370483696460723,
+      "tested": 60
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.9671788851420084,
+      "eval_loss": 1.9447972416877746,
+      "tested": 60
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.7555768601596355,
+      "eval_loss": 1.9013619105021158,
+      "tested": 60
+    },
+    {
+      "epoch": 4,
+      "train_loss": 1.7076819052298864,
+      "eval_loss": 1.814796789487203,
+      "tested": 60
+    }
+  ],
+  "comparison": {
+    "pretraining": {
+      "validation_assistant_loss": 9.012275425593058,
+      "validation_assistant_perplexity": 8203.165748131814,
+      "by_language": {
+        "en": 0,
+        "fr": 0,
+        "rw": 0
+      },
+      "total_exact": 0
+    },
+    "instruction": {
+      "validation_assistant_loss": 1.814796789487203,
+      "validation_assistant_perplexity": 6.1398283729935805,
+      "by_language": {
+        "en": 2,
+        "fr": 2,
+        "rw": 2
+      },
+      "total_exact": 6
+    }
+  }
+}

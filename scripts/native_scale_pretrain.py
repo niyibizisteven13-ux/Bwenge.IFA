@@ -19,6 +19,7 @@ def main():
     p.add_argument("--batch",type=int,default=2)
     p.add_argument("--accum",type=int,default=16)
     p.add_argument("--count-only",action="store_true")
+    p.add_argument("--cpu", action="store_true", help="Run the 5m profile in full precision on CPU")
     p.add_argument("--languages",nargs="+",choices=["en","fr","rw"],default=["en","fr","rw"])
     a=p.parse_args()
     if len(set(a.languages))!=len(a.languages):p.error("Duplicate languages")
@@ -36,7 +37,8 @@ def main():
     del probe
     print("Parameters:",f"{params:,}",flush=True)
     if a.count_only: return
-    if not torch.cuda.is_available(): raise RuntimeError("Select a GPU runtime first")
+    if a.cpu and a.profile != "5m": p.error("--cpu only supports the 5m profile")
+    if not a.cpu and not torch.cuda.is_available(): raise RuntimeError("Select a GPU runtime first or use --cpu for a small experiment")
     if a.profile=="1b" and torch.cuda.mem_get_info()[0]<24*1024**3:
         raise RuntimeError("1B full AdamW training is blocked on this GPU; use a larger GPU or a tested sharded/offloaded trainer.")
     train=[]; valid=[]; seen=set()
@@ -68,6 +70,8 @@ def main():
     for pth in [root/"tokenizer.json"]+[root/(lang+".jsonl") for lang in a.languages]:
         with pth.open("rb") as f:fingerprints[pth.name]=hashlib.file_digest(f,"sha256").hexdigest()
     manifest={"fingerprints":fingerprints,"target_steps":a.steps,"languages":a.languages,"dataset":str(root.resolve()),"profile":a.profile,"context":a.context,"parameters":params,"vocab":tokenizer.get_vocab_size(),"batch":a.batch,"accum":a.accum}
+    if a.cpu:
+        manifest["device"] = "cpu"
     mf=out/"run_config.json"
     if mf.exists() and json.loads(mf.read_text())!=manifest: raise ValueError("Run configuration mismatch; choose a new output directory")
     atomic_json(manifest,mf)
@@ -77,7 +81,7 @@ def main():
     def collate(rows):
         ids=torch.tensor([r["input_ids"] for r in rows],dtype=torch.long)
         return {"input_ids":ids,"labels":ids.clone()}
-    args=TrainingArguments(output_dir=str(out),max_steps=a.steps,per_device_train_batch_size=a.batch,per_device_eval_batch_size=2,gradient_accumulation_steps=a.accum,learning_rate=3e-4,warmup_steps=min(100,a.steps//10),weight_decay=.1,fp16=True,gradient_checkpointing=True,logging_steps=10,save_steps=min(100,a.steps),eval_steps=min(100,a.steps),eval_strategy="steps",save_total_limit=2,report_to="none",seed=42)
+    args=TrainingArguments(output_dir=str(out),max_steps=a.steps,per_device_train_batch_size=a.batch,per_device_eval_batch_size=2,gradient_accumulation_steps=a.accum,learning_rate=3e-4,warmup_steps=min(100,a.steps//10),weight_decay=.1,fp16=not a.cpu,use_cpu=a.cpu,gradient_checkpointing=not a.cpu,logging_steps=10,save_steps=min(100,a.steps),eval_steps=min(100,a.steps),eval_strategy="steps",save_total_limit=2,report_to="none",seed=42,eval_on_start=True)
     class StudioProgress(TrainerCallback):
         def on_log(self,args,state,control,logs=None,**kwargs):
             values={k:float(v) for k,v in (logs or {}).items() if k in ("loss","eval_loss","train_loss","epoch","learning_rate") and isinstance(v,(int,float)) and math.isfinite(v)}

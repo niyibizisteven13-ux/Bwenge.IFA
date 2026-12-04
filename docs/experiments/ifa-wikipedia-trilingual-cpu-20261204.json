@@ -1,0 +1,266 @@
+{
+  "schema": 1,
+  "run_id": "ifa-wikipedia-trilingual-cpu-20261204",
+  "recipe": "text",
+  "code_commit": "50a2f9652e81f4575c12bc2fbd90c8d2c17a3e35",
+  "status": "trained_not_approved",
+  "activate": false,
+  "architecture": {
+    "type": "native GPT-2-style causal transformer",
+    "layers": 4,
+    "width": 256,
+    "attention_heads": 8,
+    "context": 64,
+    "parameters": 7271936,
+    "vocab": 16000
+  },
+  "compute": {
+    "device": "CPU",
+    "torch": "2.15.0+cpu",
+    "threads": 2,
+    "processor": "AMD EPYC 9V74 80-Core Processor"
+  },
+  "dataset": {
+    "languages": {
+      "en": 175,
+      "fr": 174,
+      "rw": 327
+    },
+    "tokenizer_fit": "training documents only; native pretrain uses deterministic seed 42 split",
+    "vocab": 16000,
+    "sources": [
+      {
+        "files": {
+          "rw.jsonl": "5477fb552e56ed9a4ca5bb0936d91dcee592ce757b74d5526a46f6e4d5e09d96"
+        },
+        "provenance": {
+          "accepted": 327,
+          "rejected": 23,
+          "duplicates": 0,
+          "conflicts": 0,
+          "manifest_sha256": "5477fb552e56ed9a4ca5bb0936d91dcee592ce757b74d5526a46f6e4d5e09d96",
+          "source": {
+            "kind": "text",
+            "dataset": "wikimedia/wikipedia",
+            "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+            "config": "20231101.rw",
+            "split": "train",
+            "language": "rw",
+            "columns": {
+              "text": "text"
+            },
+            "max_rows": 350,
+            "rights_confirmed": true,
+            "license_note": "Wikimedia Wikipedia contributors. Dataset card lists CC BY-SA 3.0 and GFDL. Internal training pilot; retain original attribution obligations on redistribution."
+          },
+          "dedup": "normalized text or decoded media exact hash; near duplicates not measured"
+        }
+      },
+      {
+        "files": {
+          "en.jsonl": "b4bf9723ee1032699b38cee4deecf674d461a31408950db52cc22dcbe321279b"
+        },
+        "provenance": {
+          "accepted": 175,
+          "rejected": 0,
+          "duplicates": 0,
+          "conflicts": 0,
+          "manifest_sha256": "b4bf9723ee1032699b38cee4deecf674d461a31408950db52cc22dcbe321279b",
+          "source": {
+            "kind": "text",
+            "dataset": "wikimedia/wikipedia",
+            "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+            "config": "20231101.en",
+            "split": "train",
+            "language": "en",
+            "columns": {
+              "text": "text"
+            },
+            "max_rows": 175,
+            "rights_confirmed": true,
+            "license_note": "Wikimedia Wikipedia contributors. Dataset card lists CC BY-SA 3.0 and GFDL. Internal training pilot; retain original attribution obligations on redistribution."
+          },
+          "dedup": "normalized text or decoded media exact hash; near duplicates not measured"
+        }
+      },
+      {
+        "files": {
+          "fr.jsonl": "8c00bc03da82243c32f139b353057c298117d0583c79a7cd3994ee28a9c8e0b6"
+        },
+        "provenance": {
+          "accepted": 174,
+          "rejected": 1,
+          "duplicates": 0,
+          "conflicts": 0,
+          "manifest_sha256": "8c00bc03da82243c32f139b353057c298117d0583c79a7cd3994ee28a9c8e0b6",
+          "source": {
+            "kind": "text",
+            "dataset": "wikimedia/wikipedia",
+            "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+            "config": "20231101.fr",
+            "split": "train",
+            "language": "fr",
+            "columns": {
+              "text": "text"
+            },
+            "max_rows": 175,
+            "rights_confirmed": true,
+            "license_note": "Wikimedia Wikipedia contributors. Dataset card lists CC BY-SA 3.0 and GFDL. Internal training pilot; retain original attribution obligations on redistribution."
+          },
+          "dedup": "normalized text or decoded media exact hash; near duplicates not measured"
+        }
+      }
+    ]
+  },
+  "run_config": {
+    "fingerprints": {
+      "tokenizer.json": "2a86b65bb1d123290903fc6e8ff778bfef43b94cf56dd0448cb2e19dab8a9b84",
+      "en.jsonl": "c1c72b0e4e38524cd8694dcea3bdf83b80393a0df3c5432b6ec166963854633a",
+      "fr.jsonl": "48f1fc82368049944ee83f04e021f650176762102df934d072a885389d9e5c79",
+      "rw.jsonl": "86da205191096321d354fed006d90c85f30634cba892d6c384edf9d7c495e059"
+    },
+    "target_steps": 48,
+    "languages": [
+      "en",
+      "fr",
+      "rw"
+    ],
+    "profile": "5m",
+    "context": 64,
+    "parameters": 7271936,
+    "vocab": 16000,
+    "batch": 3,
+    "accum": 1,
+    "device": "cpu"
+  },
+  "doc_split": {
+    "en": {
+      "train": 167,
+      "validation": 8
+    },
+    "fr": {
+      "train": 166,
+      "validation": 8
+    },
+    "rw": {
+      "train": 311,
+      "validation": 16
+    }
+  },
+  "token_positions": {
+    "train_corpus": 2367360,
+    "validation_corpus": 96256,
+    "processed_during_optimization": 9216
+  },
+  "initial_validation_loss": 9.580254554748535,
+  "initial_perplexity": 14476.103794231629,
+  "final_metrics": {
+    "eval_loss": 8.417046546936035,
+    "eval_runtime": 21.8756,
+    "eval_samples_per_second": 68.752,
+    "eval_steps_per_second": 34.376,
+    "epoch": 0.0038929440389294406,
+    "perplexity": 4523.523691758668,
+    "parameters": 7271936,
+    "global_step": 48,
+    "max_steps": 48
+  },
+  "logged_training_loss": 8.834757645924887,
+  "trainer_history": [
+    {
+      "epoch": 0,
+      "eval_loss": 9.580254554748535,
+      "eval_runtime": 25.8883,
+      "eval_samples_per_second": 58.096,
+      "eval_steps_per_second": 29.048,
+      "step": 0
+    },
+    {
+      "epoch": 0.0008110300081103001,
+      "grad_norm": 2.0893352031707764,
+      "learning_rate": 0.0002659090909090909,
+      "loss": 9.3943,
+      "step": 10
+    },
+    {
+      "epoch": 0.0016220600162206002,
+      "grad_norm": 1.7987208366394043,
+      "learning_rate": 0.0001977272727272727,
+      "loss": 9.026,
+      "step": 20
+    },
+    {
+      "epoch": 0.0024330900243309003,
+      "grad_norm": 1.8103383779525757,
+      "learning_rate": 0.00012954545454545453,
+      "loss": 8.7334,
+      "step": 30
+    },
+    {
+      "epoch": 0.0032441200324412004,
+      "grad_norm": 1.6454145908355713,
+      "learning_rate": 6.136363636363636e-05,
+      "loss": 8.4696,
+      "step": 40
+    },
+    {
+      "epoch": 0.0038929440389294406,
+      "eval_loss": 8.417046546936035,
+      "eval_runtime": 25.4495,
+      "eval_samples_per_second": 59.097,
+      "eval_steps_per_second": 29.549,
+      "step": 48
+    }
+  ],
+  "qa_probes": [
+    {
+      "language": "rw",
+      "question": "Umurwa mukuru w’u Rwanda ni uwuhe?",
+      "expected": "Kigali",
+      "step_0": {
+        "completion": " glands glands glands glands glands glands glands glands glands glands glands glands glands glands glands glands",
+        "latency_ms": 122.6
+      },
+      "step_48": {
+        "completion": ",,,,,,,,,,,,,,,,",
+        "latency_ms": 112.5
+      }
+    },
+    {
+      "language": "en",
+      "question": "What is seventeen plus twenty-five?",
+      "expected": "42",
+      "step_0": {
+        "completion": "oiresoiresoires Wal complément complément complément complément complément complément complément Darius Darius Darius Darius Darius",
+        "latency_ms": 109.0
+      },
+      "step_48": {
+        "completion": ",,,,,,,,,,,,,,,,",
+        "latency_ms": 110.5
+      }
+    },
+    {
+      "language": "fr",
+      "question": "Combien de côtés a un triangle ?",
+      "expected": "trois",
+      "step_0": {
+        "completion": " blood blood blood blood blood blood blood blood blood blood blood blood blood blood blood blood",
+        "latency_ms": 117.0
+      },
+      "step_48": {
+        "completion": ",,,,,,,,,,,,,,,,",
+        "latency_ms": 109.0
+      }
+    }
+  ],
+  "eligible_for_production": false,
+  "evaluation_scope": "Mixed-language document holdout plus three diagnostic QA prompts. No independent benchmark and no contamination audit against the source corpus. No prior compatible checkpoint loaded.",
+  "weights_sha256": "df410d1ee26d7e3bf42fe92f1f793a5ce548f8d0a75287fecf247fca1d4394d9",
+  "trainer_wall_seconds": 57.1698,
+  "qa_diagnostic_correct": {
+    "step_0": 0,
+    "step_48": 0,
+    "questions": 3
+  },
+  "data_quality_scope": "Normalized exact deduplication and document-length checks. No PII or near-duplicate audit was completed."
+}
