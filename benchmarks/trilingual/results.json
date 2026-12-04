@@ -1,0 +1,494 @@
+{
+  "torch_version": "2.15.0+cpu",
+  "seed": 1337,
+  "training_examples": 180,
+  "scores": {
+    "en/greeting": {
+      "correct": 0,
+      "total": 1
+    },
+    "rw/greeting": {
+      "correct": 0,
+      "total": 1
+    },
+    "fr/greeting": {
+      "correct": 0,
+      "total": 1
+    },
+    "en/thanks": {
+      "correct": 0,
+      "total": 1
+    },
+    "rw/thanks": {
+      "correct": 1,
+      "total": 1
+    },
+    "fr/thanks": {
+      "correct": 0,
+      "total": 1
+    },
+    "en/capital": {
+      "correct": 1,
+      "total": 1
+    },
+    "rw/capital": {
+      "correct": 1,
+      "total": 1
+    },
+    "fr/capital": {
+      "correct": 1,
+      "total": 1
+    },
+    "en/week": {
+      "correct": 0,
+      "total": 1
+    },
+    "rw/week": {
+      "correct": 0,
+      "total": 1
+    },
+    "fr/week": {
+      "correct": 1,
+      "total": 1
+    },
+    "en/ice": {
+      "correct": 0,
+      "total": 1
+    },
+    "rw/ice": {
+      "correct": 0,
+      "total": 1
+    },
+    "fr/ice": {
+      "correct": 0,
+      "total": 1
+    },
+    "en/study": {
+      "correct": 0,
+      "total": 1
+    },
+    "rw/study": {
+      "correct": 0,
+      "total": 1
+    },
+    "fr/study": {
+      "correct": 0,
+      "total": 1
+    },
+    "en/opposite": {
+      "correct": 1,
+      "total": 1
+    },
+    "rw/opposite": {
+      "correct": 1,
+      "total": 1
+    },
+    "fr/opposite": {
+      "correct": 1,
+      "total": 1
+    },
+    "en/translation": {
+      "correct": 1,
+      "total": 1
+    },
+    "rw/translation": {
+      "correct": 0,
+      "total": 1
+    },
+    "fr/translation": {
+      "correct": 1,
+      "total": 1
+    },
+    "en/budget": {
+      "correct": 0,
+      "total": 1
+    },
+    "rw/budget": {
+      "correct": 0,
+      "total": 1
+    },
+    "fr/budget": {
+      "correct": 0,
+      "total": 1
+    },
+    "en/farewell": {
+      "correct": 0,
+      "total": 1
+    },
+    "rw/farewell": {
+      "correct": 1,
+      "total": 1
+    },
+    "fr/farewell": {
+      "correct": 0,
+      "total": 1
+    }
+  },
+  "predictions": [
+    {
+      "language": "en",
+      "task": "greeting",
+      "prompt": "Hello there!",
+      "expected": "Hello! How can I help?",
+      "actual": "Ho! How can I help?",
+      "exact_match": false
+    },
+    {
+      "language": "rw",
+      "task": "greeting",
+      "prompt": "Muraho neza!",
+      "expected": "Muraho! Nabafasha iki?",
+      "actual": "Nabasha iki?",
+      "exact_match": false
+    },
+    {
+      "language": "fr",
+      "task": "greeting",
+      "prompt": "Bonjour à vous !",
+      "expected": "Bonjour ! Comment puis-je vous aider ?",
+      "actual": "Bonjour ! Commment puis-je vous aider ?",
+      "exact_match": false
+    },
+    {
+      "language": "en",
+      "task": "thanks",
+      "prompt": "Thank you very much!",
+      "expected": "You're welcome.",
+      "actual": "Yome.",
+      "exact_match": false
+    },
+    {
+      "language": "rw",
+      "task": "thanks",
+      "prompt": "Murakoze cyane!",
+      "expected": "Nta cyo.",
+      "actual": "Nta cyo.",
+      "exact_match": true
+    },
+    {
+      "language": "fr",
+      "task": "thanks",
+      "prompt": "Merci beaucoup !",
+      "expected": "Je vous en prie.",
+      "actual": "Je vous en gen frois en pris en frome moiren fis se.",
+      "exact_match": false
+    },
+    {
+      "language": "en",
+      "task": "capital",
+      "prompt": "Which city is the capital of Rwanda?",
+      "expected": "Kigali.",
+      "actual": "Kigali.",
+      "exact_match": true
+    },
+    {
+      "language": "rw",
+      "task": "capital",
+      "prompt": "Ni uwuhe mujyi mukuru w'u Rwanda?",
+      "expected": "Kigali.",
+      "actual": "Kigali.",
+      "exact_match": true
+    },
+    {
+      "language": "fr",
+      "task": "capital",
+      "prompt": "Quelle ville est la capitale du Rwanda ?",
+      "expected": "Kigali.",
+      "actual": "Kigali.",
+      "exact_match": true
+    },
+    {
+      "language": "en",
+      "task": "week",
+      "prompt": "A week has how many days?",
+      "expected": "Seven days.",
+      "actual": "Gukonja.",
+      "exact_match": false
+    },
+    {
+      "language": "rw",
+      "task": "week",
+      "prompt": "Mu cyumweru harimo iminsi ingahe?",
+      "expected": "Iminsi irindwi.",
+      "actual": "Iminshwa.",
+      "exact_match": false
+    },
+    {
+      "language": "fr",
+      "task": "week",
+      "prompt": "Une semaine dure combien de jours ?",
+      "expected": "Sept jours.",
+      "actual": "Sept jours.",
+      "exact_match": true
+    },
+    {
+      "language": "en",
+      "task": "ice",
+      "prompt": "Explain what ice is.",
+      "expected": "Ice is frozen water.",
+      "actual": "Ser.",
+      "exact_match": false
+    },
+    {
+      "language": "rw",
+      "task": "ice",
+      "prompt": "Ijambo urubura risobanura iki?",
+      "expected": "Urubura ni amazi yakonje agakomera.",
+      "actual": "Urinrinje vominsi irindwi.",
+      "exact_match": false
+    },
+    {
+      "language": "fr",
+      "task": "ice",
+      "prompt": "Explique ce qu'est la glace.",
+      "expected": "La glace est de l'eau gelée.",
+      "actual": "La glau de el'elée.",
+      "exact_match": false
+    },
+    {
+      "language": "en",
+      "task": "study",
+      "prompt": "Suggest a way to study my notes.",
+      "expected": "Read a short section, then explain it from memory.",
+      "actual": "Gukonje vom ys.",
+      "exact_match": false
+    },
+    {
+      "language": "rw",
+      "task": "study",
+      "prompt": "Ni ubuhe buryo bwamfasha kwiga?",
+      "expected": "Soma igika kigufi, hanyuma ugisobanure utareba mu nyandiko.",
+      "actual": "Sa.",
+      "exact_match": false
+    },
+    {
+      "language": "fr",
+      "task": "study",
+      "prompt": "Propose une méthode pour étudier mes notes.",
+      "expected": "Lis un passage, puis explique-le de mémoire.",
+      "actual": "S pt pt pt ing.",
+      "exact_match": false
+    },
+    {
+      "language": "en",
+      "task": "opposite",
+      "prompt": "Which word means the opposite of hot?",
+      "expected": "Cold.",
+      "actual": "Cold.",
+      "exact_match": true
+    },
+    {
+      "language": "rw",
+      "task": "opposite",
+      "prompt": "Ni irihe jambo ribusana no gushyuha?",
+      "expected": "Gukonja.",
+      "actual": "Gukonja.",
+      "exact_match": true
+    },
+    {
+      "language": "fr",
+      "task": "opposite",
+      "prompt": "Quel mot signifie le contraire de chaud ?",
+      "expected": "Froid.",
+      "actual": "Froid.",
+      "exact_match": true
+    },
+    {
+      "language": "en",
+      "task": "translation",
+      "prompt": "What is thank you in Kinyarwanda?",
+      "expected": "Murakoze.",
+      "actual": "Murakoze.",
+      "exact_match": true
+    },
+    {
+      "language": "rw",
+      "task": "translation",
+      "prompt": "Bavuga bate urakoze mu Gifaransa?",
+      "expected": "Merci.",
+      "actual": "Muraha iNta cyo.",
+      "exact_match": false
+    },
+    {
+      "language": "fr",
+      "task": "translation",
+      "prompt": "Quel est le mot anglais pour merci ?",
+      "expected": "Thank you.",
+      "actual": "Thank you.",
+      "exact_match": true
+    },
+    {
+      "language": "en",
+      "task": "budget",
+      "prompt": "Explain what a budget is.",
+      "expected": "A budget is a plan for income and spending.",
+      "actual": "Ice is frozen water.",
+      "exact_match": false
+    },
+    {
+      "language": "rw",
+      "task": "budget",
+      "prompt": "Ingengo y'imari isobanura iki?",
+      "expected": "Ingengo y'imari ni gahunda y'amafaranga azinjira n'azakoreshwa.",
+      "actual": "Ingo y'imari ni gahunda y'afaranga azinjira n'azakoreshwa.",
+      "exact_match": false
+    },
+    {
+      "language": "fr",
+      "task": "budget",
+      "prompt": "Explique ce qu'est un budget.",
+      "expected": "Un budget est un plan de recettes et de dépenses.",
+      "actual": "A budget is a plan for income and spending.",
+      "exact_match": false
+    },
+    {
+      "language": "en",
+      "task": "farewell",
+      "prompt": "Goodbye for now!",
+      "expected": "Goodbye!",
+      "actual": "Cold.",
+      "exact_match": false
+    },
+    {
+      "language": "rw",
+      "task": "farewell",
+      "prompt": "Murabeho, tuzabonana!",
+      "expected": "Murabeho!",
+      "actual": "Murabeho!",
+      "exact_match": true
+    },
+    {
+      "language": "fr",
+      "task": "farewell",
+      "prompt": "Au revoir et à bientôt !",
+      "expected": "Au revoir !",
+      "actual": "Au yoir !",
+      "exact_match": false
+    }
+  ],
+  "epochs": 160,
+  "learning_rate": 0.001,
+  "batch_size": 12,
+  "final_probes": [
+    {
+      "language": "en",
+      "task": "capital",
+      "prompt": "What is the name of Rwanda's capital city?",
+      "expected": "Kigali.",
+      "actual": "Kigali.",
+      "exact_match": true
+    },
+    {
+      "language": "rw",
+      "task": "capital",
+      "prompt": "Umujyi mukuru w'u Rwanda witwa ute?",
+      "expected": "Kigali.",
+      "actual": "Kigali.",
+      "exact_match": true
+    },
+    {
+      "language": "fr",
+      "task": "capital",
+      "prompt": "Comment s'appelle la capitale du Rwanda ?",
+      "expected": "Kigali.",
+      "actual": "Kigali.",
+      "exact_match": true
+    },
+    {
+      "language": "en",
+      "task": "week",
+      "prompt": "Tell me the number of days in one week.",
+      "expected": "Seven days.",
+      "actual": "Sen days.",
+      "exact_match": false
+    },
+    {
+      "language": "rw",
+      "task": "week",
+      "prompt": "Mbwira umubare w'iminsi iri mu cyumweru kimwe.",
+      "expected": "Iminsi irindwi.",
+      "actual": "Iminsi i.",
+      "exact_match": false
+    },
+    {
+      "language": "fr",
+      "task": "week",
+      "prompt": "Dis-moi le nombre de jours dans une semaine.",
+      "expected": "Sept jours.",
+      "actual": "Septtt jours.",
+      "exact_match": false
+    },
+    {
+      "language": "en",
+      "task": "budget",
+      "prompt": "In simple words, what does budget mean?",
+      "expected": "A budget is a plan for income and spending.",
+      "actual": "Somins.",
+      "exact_match": false
+    },
+    {
+      "language": "rw",
+      "task": "budget",
+      "prompt": "Mu magambo yoroshye, ingengo y'imari ni iki?",
+      "expected": "Ingengo y'imari ni gahunda y'amafaranga azinjira n'azakoreshwa.",
+      "actual": "Indiry'irindandindanwi.",
+      "exact_match": false
+    },
+    {
+      "language": "fr",
+      "task": "budget",
+      "prompt": "Avec des mots simples, que veut dire budget ?",
+      "expected": "Un budget est un plan de recettes et de dépenses.",
+      "actual": "In plan de r ingetttttttes et de mépenses.",
+      "exact_match": false
+    },
+    {
+      "language": "en",
+      "task": "study",
+      "prompt": "What's a good way to revise a lesson?",
+      "expected": "Read a short section, then explain it from memory.",
+      "actual": "Gort d s.",
+      "exact_match": false
+    },
+    {
+      "language": "rw",
+      "task": "study",
+      "prompt": "Ni gute nasubiramo isomo neza?",
+      "expected": "Soma igika kigufi, hanyuma ugisobanure utareba mu nyandiko.",
+      "actual": "Nu shandiki?",
+      "exact_match": false
+    },
+    {
+      "language": "fr",
+      "task": "study",
+      "prompt": "Comment puis-je réviser une leçon ?",
+      "expected": "Lis un passage, puis explique-le de mémoire.",
+      "actual": "Au ! r !",
+      "exact_match": false
+    },
+    {
+      "language": "en",
+      "task": "translation",
+      "prompt": "Give the Kinyarwanda translation of thank you.",
+      "expected": "Murakoze.",
+      "actual": "Gukourako.",
+      "exact_match": false
+    },
+    {
+      "language": "rw",
+      "task": "translation",
+      "prompt": "Mbwira ijambo ry'Igifaransa rivuga urakoze.",
+      "expected": "Merci.",
+      "actual": "So.",
+      "exact_match": false
+    },
+    {
+      "language": "fr",
+      "task": "translation",
+      "prompt": "En anglais, comment remercie-t-on quelqu'un ?",
+      "expected": "Thank you.",
+      "actual": "Je voun pre.",
+      "exact_match": false
+    }
+  ]
+}

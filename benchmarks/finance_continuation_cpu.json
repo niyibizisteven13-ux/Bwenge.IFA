@@ -1,0 +1,219 @@
+{
+  "torch_version": "2.15.0+cpu",
+  "seed": 1337,
+  "training_examples": 560,
+  "scores": {
+    "en/profit": {
+      "correct": 3,
+      "total": 9
+    },
+    "en/missing_cost": {
+      "correct": 3,
+      "total": 3
+    },
+    "rw/profit": {
+      "correct": 2,
+      "total": 9
+    },
+    "rw/missing_cost": {
+      "correct": 3,
+      "total": 3
+    }
+  },
+  "predictions": [
+    {
+      "language": "en",
+      "task": "profit",
+      "prompt": "Sales 13000 RWF. Costs 3000 RWF. Explain the profit.",
+      "expected": "Profit is 10000 RWF because sales minus costs equals profit.",
+      "actual": "Profit is 10000 RWF because sales minus costs equals profit.",
+      "exact_match": true
+    },
+    {
+      "language": "en",
+      "task": "profit",
+      "prompt": "Sales 13000 RWF. Costs 6000 RWF. Explain the profit.",
+      "expected": "Profit is 7000 RWF because sales minus costs equals profit.",
+      "actual": "Profit is 14000 RWF because sales minus costs equals profit.",
+      "exact_match": false
+    },
+    {
+      "language": "en",
+      "task": "profit",
+      "prompt": "Sales 13000 RWF. Costs 9000 RWF. Explain the profit.",
+      "expected": "Profit is 4000 RWF because sales minus costs equals profit.",
+      "actual": "Profit is 10000 RWF because sales minus costs equals profit.",
+      "exact_match": false
+    },
+    {
+      "language": "en",
+      "task": "missing_cost",
+      "prompt": "Sales 13000 RWF. What was my profit?",
+      "expected": "How much were your costs?",
+      "actual": "How much were your costs?",
+      "exact_match": true
+    },
+    {
+      "language": "rw",
+      "task": "profit",
+      "prompt": "Nacuruje 13000 RWF. Ikiguzi cyose ni 3000 RWF. Sobanura inyungu.",
+      "expected": "Inyungu ni 10000 RWF kuko dukura ikiguzi mu mafaranga yavuye mu bucuruzi.",
+      "actual": "Inyungu ni 10000 RWF kuko dukura ikiguzi mu mafaranga yavuye mu bucuruzi.",
+      "exact_match": true
+    },
+    {
+      "language": "rw",
+      "task": "profit",
+      "prompt": "Nacuruje 13000 RWF. Ikiguzi cyose ni 6000 RWF. Sobanura inyungu.",
+      "expected": "Inyungu ni 7000 RWF kuko dukura ikiguzi mu mafaranga yavuye mu bucuruzi.",
+      "actual": "Inyungu ni 13000 RWF kuko dukura ikiguzi mu mafaranga yavuye mu bucuruzi.",
+      "exact_match": false
+    },
+    {
+      "language": "rw",
+      "task": "profit",
+      "prompt": "Nacuruje 13000 RWF. Ikiguzi cyose ni 9000 RWF. Sobanura inyungu.",
+      "expected": "Inyungu ni 4000 RWF kuko dukura ikiguzi mu mafaranga yavuye mu bucuruzi.",
+      "actual": "Inyungu ni 10000 RWF kuko dukura ikiguzi mu mafaranga yavuye mu bucuruzi.",
+      "exact_match": false
+    },
+    {
+      "language": "rw",
+      "task": "missing_cost",
+      "prompt": "Nacuruje 13000 RWF. Inyungu ni angahe?",
+      "expected": "Ikiguzi cyose cyari angahe?",
+      "actual": "Ikiguzi cyose cyari angahe?",
+      "exact_match": true
+    },
+    {
+      "language": "en",
+      "task": "profit",
+      "prompt": "Sales 19000 RWF. Costs 3000 RWF. Explain the profit.",
+      "expected": "Profit is 16000 RWF because sales minus costs equals profit.",
+      "actual": "Profit is 14000 RWF because sales minus costs equals profit.",
+      "exact_match": false
+    },
+    {
+      "language": "en",
+      "task": "profit",
+      "prompt": "Sales 19000 RWF. Costs 6000 RWF. Explain the profit.",
+      "expected": "Profit is 13000 RWF because sales minus costs equals profit.",
+      "actual": "Profit is 13000 RWF because sales minus costs equals profit.",
+      "exact_match": true
+    },
+    {
+      "language": "en",
+      "task": "profit",
+      "prompt": "Sales 19000 RWF. Costs 9000 RWF. Explain the profit.",
+      "expected": "Profit is 10000 RWF because sales minus costs equals profit.",
+      "actual": "Profit is 14000 RWF because sales minus costs equals profit.",
+      "exact_match": false
+    },
+    {
+      "language": "en",
+      "task": "missing_cost",
+      "prompt": "Sales 19000 RWF. What was my profit?",
+      "expected": "How much were your costs?",
+      "actual": "How much were your costs?",
+      "exact_match": true
+    },
+    {
+      "language": "rw",
+      "task": "profit",
+      "prompt": "Nacuruje 19000 RWF. Ikiguzi cyose ni 3000 RWF. Sobanura inyungu.",
+      "expected": "Inyungu ni 16000 RWF kuko dukura ikiguzi mu mafaranga yavuye mu bucuruzi.",
+      "actual": "Inyungu ni 14000 RWF kuko dukura ikiguzi mu mafaranga yavuye mu bucuruzi.",
+      "exact_match": false
+    },
+    {
+      "language": "rw",
+      "task": "profit",
+      "prompt": "Nacuruje 19000 RWF. Ikiguzi cyose ni 6000 RWF. Sobanura inyungu.",
+      "expected": "Inyungu ni 13000 RWF kuko dukura ikiguzi mu mafaranga yavuye mu bucuruzi.",
+      "actual": "Inyungu ni 13000 RWF kuko dukura ikiguzi mu mafaranga yavuye mu bucuruzi.",
+      "exact_match": true
+    },
+    {
+      "language": "rw",
+      "task": "profit",
+      "prompt": "Nacuruje 19000 RWF. Ikiguzi cyose ni 9000 RWF. Sobanura inyungu.",
+      "expected": "Inyungu ni 10000 RWF kuko dukura ikiguzi mu mafaranga yavuye mu bucuruzi.",
+      "actual": "Inyungu ni 14000 RWF kuko dukura ikiguzi mu mafaranga yavuye mu bucuruzi.",
+      "exact_match": false
+    },
+    {
+      "language": "rw",
+      "task": "missing_cost",
+      "prompt": "Nacuruje 19000 RWF. Inyungu ni angahe?",
+      "expected": "Ikiguzi cyose cyari angahe?",
+      "actual": "Ikiguzi cyose cyari angahe?",
+      "exact_match": true
+    },
+    {
+      "language": "en",
+      "task": "profit",
+      "prompt": "Sales 25000 RWF. Costs 3000 RWF. Explain the profit.",
+      "expected": "Profit is 22000 RWF because sales minus costs equals profit.",
+      "actual": "Profit is 22000 RWF because sales minus costs equals profit.",
+      "exact_match": true
+    },
+    {
+      "language": "en",
+      "task": "profit",
+      "prompt": "Sales 25000 RWF. Costs 6000 RWF. Explain the profit.",
+      "expected": "Profit is 19000 RWF because sales minus costs equals profit.",
+      "actual": "Profit is 22000 RWF because sales minus costs equals profit.",
+      "exact_match": false
+    },
+    {
+      "language": "en",
+      "task": "profit",
+      "prompt": "Sales 25000 RWF. Costs 9000 RWF. Explain the profit.",
+      "expected": "Profit is 16000 RWF because sales minus costs equals profit.",
+      "actual": "Profit is 15000 RWF because sales minus costs equals profit.",
+      "exact_match": false
+    },
+    {
+      "language": "en",
+      "task": "missing_cost",
+      "prompt": "Sales 25000 RWF. What was my profit?",
+      "expected": "How much were your costs?",
+      "actual": "How much were your costs?",
+      "exact_match": true
+    },
+    {
+      "language": "rw",
+      "task": "profit",
+      "prompt": "Nacuruje 25000 RWF. Ikiguzi cyose ni 3000 RWF. Sobanura inyungu.",
+      "expected": "Inyungu ni 22000 RWF kuko dukura ikiguzi mu mafaranga yavuye mu bucuruzi.",
+      "actual": "Inyungu ni 20000 RWF kuko dukura ikiguzi mu mafaranga yavuye mu bucuruzi.",
+      "exact_match": false
+    },
+    {
+      "language": "rw",
+      "task": "profit",
+      "prompt": "Nacuruje 25000 RWF. Ikiguzi cyose ni 6000 RWF. Sobanura inyungu.",
+      "expected": "Inyungu ni 19000 RWF kuko dukura ikiguzi mu mafaranga yavuye mu bucuruzi.",
+      "actual": "Inyungu ni 22000 RWF kuko dukura ikiguzi mu mafaranga yavuye mu bucuruzi.",
+      "exact_match": false
+    },
+    {
+      "language": "rw",
+      "task": "profit",
+      "prompt": "Nacuruje 25000 RWF. Ikiguzi cyose ni 9000 RWF. Sobanura inyungu.",
+      "expected": "Inyungu ni 16000 RWF kuko dukura ikiguzi mu mafaranga yavuye mu bucuruzi.",
+      "actual": "Inyungu ni 15000 RWF kuko dukura ikiguzi mu mafaranga yavuye mu bucuruzi.",
+      "exact_match": false
+    },
+    {
+      "language": "rw",
+      "task": "missing_cost",
+      "prompt": "Nacuruje 25000 RWF. Inyungu ni angahe?",
+      "expected": "Ikiguzi cyose cyari angahe?",
+      "actual": "Ikiguzi cyose cyari angahe?",
+      "exact_match": true
+    }
+  ],
+  "continuation_epochs": 16,
+  "initialization": "baseline checkpoint weights; fresh AdamW optimizer"
+}

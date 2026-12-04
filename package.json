@@ -8,6 +8,7 @@
     "dev:esoko": "cross-env PORT=4580 tsx server.ts",
     "build": "vite build && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs",
     "start": "node dist/server.cjs",
+    "finance:baseline": "python scripts/finance_baseline.py",
     "train:tiny": "node ifa_blueprint/train_local.mjs",
     "train:cpu": "python scripts/train_tiny.py",
     "train:neural": "python scripts/neural_engine_train.py",

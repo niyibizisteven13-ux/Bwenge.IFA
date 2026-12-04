@@ -1,0 +1,6 @@
+{
+  "name": "bwenge-gguf-evaluation",
+  "private": true,
+  "type": "module",
+  "dependencies": {"node-llama-cpp": "3.22.4"}
+}

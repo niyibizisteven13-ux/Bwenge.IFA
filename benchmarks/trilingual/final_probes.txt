@@ -1,0 +1,15 @@
+en|capital|What is the name of Rwanda's capital city?
+rw|capital|Umujyi mukuru w'u Rwanda witwa ute?
+fr|capital|Comment s'appelle la capitale du Rwanda ?
+en|week|Tell me the number of days in one week.
+rw|week|Mbwira umubare w'iminsi iri mu cyumweru kimwe.
+fr|week|Dis-moi le nombre de jours dans une semaine.
+en|budget|In simple words, what does budget mean?
+rw|budget|Mu magambo yoroshye, ingengo y'imari ni iki?
+fr|budget|Avec des mots simples, que veut dire budget ?
+en|study|What's a good way to revise a lesson?
+rw|study|Ni gute nasubiramo isomo neza?
+fr|study|Comment puis-je réviser une leçon ?
+en|translation|Give the Kinyarwanda translation of thank you.
+rw|translation|Mbwira ijambo ry'Igifaransa rivuga urakoze.
+fr|translation|En anglais, comment remercie-t-on quelqu'un ?
