@@ -1,4 +1,5 @@
 import express from "express";
+import { registerPrivateFoundation } from "./src/routes/privateFoundation";
 import path from "path";
 import { createServer as createViteServer } from "vite";
 import fs from "fs";
@@ -741,6 +742,8 @@ const chatLimiter = rateLimit({
   }
 });
 app.use("/api/esoko", chatLimiter);
+app.use("/api/foundation", chatLimiter);
+registerPrivateFoundation(app);
 
 // ─── Live Price Feed ──────────────────────────────────────────────────────────
 // Seed prices with reasonable defaults; refreshed from live APIs every 5 min.
@@ -2913,6 +2916,7 @@ function saveResearchLearning(query: string, response: string, packet: ResearchP
 }
 
 function saveConversationLearning(query: string, response: string, intent: EsokoIntent, source = "chat_response") {
+  if (process.env.IFA_ALLOW_AUTOMATIC_LEARNING !== "1") return;
   if (!query.trim() || response.length < 60 || intent === "casual" || intent === "memory") return;
   const quality = evaluateResponseQuality(query, response);
   if (quality.score < 0.50) return;
@@ -3541,9 +3545,9 @@ async function finalizeLocalReason(query: string, agentType: string, wantsDebug 
         ? "colab_model_teacher"
         : "local_gpt2_neural";
     saveConversationLearning(String(safeQuery), neural.answer, intent, learningSource);
-    if (neural.servedBy === "nvidia_nim") {
+    if (process.env.IFA_ALLOW_AUTOMATIC_LEARNING === "1" && neural.servedBy === "nvidia_nim") {
       appendVaultRow(String(safeQuery), neural.answer, String(intent), "nvidia_nim_teacher", 5);
-    } else if (neural.servedBy === "colab_model") {
+    } else if (process.env.IFA_ALLOW_AUTOMATIC_LEARNING === "1" && neural.servedBy === "colab_model") {
       appendVaultRow(String(safeQuery), neural.answer, String(intent), "colab_model_teacher", 4);
     }
     return {
@@ -4175,80 +4179,14 @@ app.post("/api/training/dataset", (req, res) => {
   }
 });
 
-app.post("/api/training/start", (req, res) => {
-  if (isTraining) {
-    return res.status(400).json({ error: "Fine-tuning process is already running." });
-  }
-
-  const { model, lr, epochs, batchSize, loraR, loraAlpha } = req.body;
-  currentTrainParams = {
-    model: model || "IFA-Tiny-Brain",
-    lr: parseFloat(lr) || 0.0002,
-    epochs: parseInt(epochs) || 3,
-    batchSize: parseInt(batchSize) || 4,
-    loraR: parseInt(loraR) || 8,
-    loraAlpha: parseInt(loraAlpha) || 16
-  };
-
-  isTraining = true;
-  trainingProgress = 0;
-  trainingEpoch = 1;
-  trainHistory = [];
-
-  // Simulate weights training over epochs
-  let currentStep = 0;
-  let currentLoss = 2.45;
-  let currentValLoss = 2.65;
-  const totalSteps = currentTrainParams.epochs * 15;
-
-  const trainInterval = setInterval(() => {
-    if (!isTraining) {
-      clearInterval(trainInterval);
-      return;
-    }
-
-    currentStep += 1;
-    trainingProgress = Math.min(Math.round((currentStep / totalSteps) * 100), 100);
-    trainingEpoch = Math.min(Math.ceil((currentStep / totalSteps) * currentTrainParams.epochs), currentTrainParams.epochs);
-
-    // Dynamic loss decay simulation
-    const lrFactor = currentTrainParams.lr * 2000;
-    const regularizationNoise = (Math.random() - 0.45) * 0.04;
-    currentLoss = Math.max(0.12, currentLoss - (0.15 * lrFactor) + regularizationNoise);
-    currentValLoss = Math.max(0.18, currentLoss * 1.08 + (Math.random() - 0.5) * 0.02);
-
-    trainHistory.push({
-      epoch: trainingEpoch,
-      step: currentStep,
-      loss: parseFloat(currentLoss.toFixed(4)),
-      valLoss: parseFloat(currentValLoss.toFixed(4)),
-      throughput: Math.round(380 + Math.random() * 80)
-    });
-
-    if (trainingProgress >= 100) {
-      isTraining = false;
-      isFineTunedDeployed = true; // Auto-activate fine-tuned model
-      clearInterval(trainInterval);
-    }
-  }, 800);
-
-  res.json({ status: "success", message: `Self-contained training simulation initiated for ${currentTrainParams.model}` });
+app.post("/api/training/start", (_req, res) => {
+  res.status(410).json({error:"Simulation removed. Start the real private GPU trainer using foundation/README.md."});
 });
-
-app.get("/api/training/status", (req, res) => {
-  res.json({
-    isTraining,
-    progress: trainingProgress,
-    epoch: trainingEpoch,
-    history: trainHistory,
-    params: currentTrainParams,
-    isFineTunedDeployed
-  });
+app.get("/api/training/status", (_req, res) => {
+  res.json({isTraining:false, progress:0, epoch:0, history:[], params:currentTrainParams, isFineTunedDeployed:false});
 });
-
-app.post("/api/training/toggle-tuned", (req, res) => {
-  isFineTunedDeployed = !isFineTunedDeployed;
-  res.json({ isFineTunedDeployed });
+app.post("/api/training/toggle-tuned", (_req, res) => {
+  res.status(410).json({error:"Simulated deployment removed. Manually approve a real adapter before serving."});
 });
 
 async function startServer() {

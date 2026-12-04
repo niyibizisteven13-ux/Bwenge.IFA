@@ -1,0 +1,54 @@
+# IFA private foundation pilot
+
+This is an opt-in pilot for Qwen/Qwen3-4B-Instruct-2507 (Apache-2.0). The existing IFA brain and legacy chat are preserved; the private Studio chat uses curated markdown from ifa_brain and never falls back to external inference providers. No automatic training on conversations. Do not use the production VPS for weights.
+
+## 1. Private data and registry
+Create a private Hugging Face model repository, e.g. YOUR_USER/IFA-4B-private. Generate a scoped write token for the GPU and a read token for the Codespace. Never commit either. Review the training data license and consent; keep student scripts, chats, external model outputs and confidential information out unless rights and applicable permissions explicitly allow the use. Provide separate train and eval JSONL files in private storage; each row has question, answer, language (en/rw/fr), source, rights, and approved (true only after human review). Both splits must contain all three languages and no duplicate questions. Validation checks metadata, not the truth of the approval. For example, schema only (not a training example):
+
+    {"question":"...","answer":"...","language":"rw","source":"reviewed source","rights":"license or permission","approved":false}
+
+Start with a reviewed pilot; aim for 200–300 independently reviewed evaluation questions before claiming quality. Held-out loss by language is not a substitute for human factual/fluency evaluation.
+
+## 2. Colab GPU training
+Set runtime to GPU (T4 if available). Add HF_TOKEN and IFA_HF_REPO to Colab Secrets. Mount a private Drive folder containing the two reviewed JSONL files. Run these cells in order:
+
+    !nvidia-smi
+    !git clone -b feature/ifa-private-foundation https://github.com/niyibizisteven13-ux/Bwenge.IFA.git
+    %cd /content/Bwenge.IFA
+    !pip install -r foundation/requirements.txt
+
+If Colab requests a restart, restart then change back to the repository directory. Use CUDA-enabled PyTorch supplied by Colab.
+
+    import os
+    from google.colab import userdata, drive
+    drive.mount("/content/drive")
+    os.environ["HF_TOKEN"] = userdata.get("HF_TOKEN")
+    os.environ["IFA_HF_REPO"] = userdata.get("IFA_HF_REPO")
+    os.environ["IFA_RUN_ID"] = "pilot-001"
+
+    !python foundation/train.py --train /content/drive/MyDrive/IFA/train.jsonl --eval /content/drive/MyDrive/IFA/eval.jsonl --out /content/drive/MyDrive/IFA/pilot-001 --steps 50
+
+The trainer quantizes the public base directly on the GPU. It writes real metrics to a private model registry and saves Trainer checkpoints to the provided persistent directory every 25 steps. If interrupted, resume with the same data and run ID, adding --resume /content/drive/MyDrive/IFA/pilot-001/checkpoints/checkpoint-25 (replace with existing checkpoint). A final adapter is uploaded only on successful training. Use a distinct run ID for every independent experiment. Do not reuse a run ID for different data. Free GPU availability and successful execution are not guaranteed. The BF16 base download can use ~8 GB of transient disk. No model weights go to Codespaces.
+
+## 3. Codespace Studio
+Use the feature branch, run npm ci, then create .env.local or .env (server loads .env by default; use .env here). Set IFA_FOUNDATION_ENABLED=1, IFA_STUDIO_TOKEN to a random 32+ character secret (openssl rand -hex 32), IFA_HF_REPO, IFA_RUN_ID and a read-scoped HF_TOKEN. Keep port 3000 private. Run npm run dev; open IFA Local Training Lab, enter the Studio token. Status is pulled from the private registry every 30 seconds; no public webhook is needed. Old simulated training endpoints return 410. Never share the legacy app publicly while using private data.
+
+## 4. Inference after manual evaluation
+On a Linux GPU host with CUDA PyTorch and the requirements installed, set HF_TOKEN (read scoped), IFA_HF_REPO, IFA_RUN_ID, IFA_APPROVE_RUN (exact run ID only after reviewing quality), and IFA_WORKER_TOKEN (a different random 32+ character secret). Run:
+
+    python foundation/serve.py
+
+The worker binds to loopback port 5002. Connect the Codespace to the GPU host via a private SSH tunnel (if SSH access is available):
+
+    ssh -N -L 5002:127.0.0.1:5002 USER@GPU_HOST
+
+In Codespace .env set IFA_WORKER_URL=http://127.0.0.1:5002/generate and the matching IFA_WORKER_TOKEN. Restart npm run dev. Alternatively use a user-controlled authenticated HTTPS endpoint. Free Colab does not provide a stable serving endpoint; do not expose an unauthenticated tunnel. For a private notebook test, load the adapter and generate locally in the GPU notebook. No deployment is automatic.
+
+The Studio chat supplies curated Brain context and uses only the approved configured GPU run. Existing legacy app chat is separate and may still use configured external services; this pilot is not a system-wide private deployment. The pilot does not implement remote GPU provisioning, automatic deployment, or automatic job restart.
+
+## 5. Checks
+    python -m compileall foundation
+    python -m unittest discover -s foundation -p 'test_*.py'
+    npm run lint
+
+GPU training, evaluation and inference must be verified on a real GPU. Do not claim a model is trained from UI state alone.
