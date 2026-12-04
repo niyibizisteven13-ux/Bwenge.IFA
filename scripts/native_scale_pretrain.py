@@ -3,7 +3,7 @@ import argparse, json, random, math
 from pathlib import Path
 import torch
 from tokenizers import Tokenizer
-from transformers import GPT2Config, GPT2LMHeadModel, Trainer, TrainingArguments
+from transformers import GPT2Config, GPT2LMHeadModel, Trainer, TrainingArguments, TrainerCallback
 from transformers.trainer_utils import get_last_checkpoint
 from datasets import Dataset
 
@@ -73,10 +73,17 @@ def main():
         ids=torch.tensor([r["input_ids"] for r in rows],dtype=torch.long)
         return {"input_ids":ids,"labels":ids.clone()}
     args=TrainingArguments(output_dir=str(out),max_steps=a.steps,per_device_train_batch_size=a.batch,per_device_eval_batch_size=2,gradient_accumulation_steps=a.accum,learning_rate=3e-4,warmup_steps=min(100,a.steps//10),weight_decay=.1,fp16=True,gradient_checkpointing=True,logging_steps=10,save_steps=100,eval_steps=100,eval_strategy="steps",save_total_limit=2,report_to="none",seed=42)
-    trainer=Trainer(model=model,args=args,train_dataset=tr,eval_dataset=va,data_collator=collate)
+    class StudioProgress(TrainerCallback):
+        def on_log(self,args,state,control,logs=None,**kwargs):
+            values={k:float(v) for k,v in (logs or {}).items() if k in ("loss","eval_loss","train_loss","epoch","learning_rate") and isinstance(v,(int,float)) and math.isfinite(v)}
+            print(json.dumps({**values,"global_step":state.global_step,"max_steps":state.max_steps,"parameters":params}),flush=True)
+        def on_save(self,args,state,control,**kwargs):
+            print(json.dumps({"global_step":state.global_step,"max_steps":state.max_steps,"parameters":params,"checkpoint_step":state.global_step}),flush=True)
+    trainer=Trainer(model=model,args=args,train_dataset=tr,eval_dataset=va,data_collator=collate,callbacks=[StudioProgress()])
     trainer.train(resume_from_checkpoint=get_last_checkpoint(str(out)))
     metrics=trainer.evaluate()
     metrics["perplexity"]=math.exp(min(20,metrics["eval_loss"]))
+    metrics.update({"parameters":params,"global_step":trainer.state.global_step,"max_steps":trainer.state.max_steps})
     trainer.save_model(str(out/"final"))
     (out/"metrics.json").write_text(json.dumps(metrics,indent=2))
     print(metrics)
