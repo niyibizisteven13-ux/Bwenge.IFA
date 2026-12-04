@@ -90,7 +90,7 @@ def import_rows(cfg,rows,out):
             except (ValueError,KeyError,OSError,subprocess.SubprocessError):rejected+=1;continue
             ident=r.get("image_question_sha256",r["sha256"])
             if ident in seen:
-                if any(r.get(x)!=seen[ident].get(x) for x in ("answer","label","text","speaker")):conflicts+=1
+                if any((key(r[x]) if isinstance(r.get(x),str) and x in ("text","answer") else r.get(x))!=(key(seen[ident][x]) if isinstance(seen[ident].get(x),str) and x in ("text","answer") else seen[ident].get(x)) for x in ("answer","label","text","speaker")):conflicts+=1
                 else:duplicates+=1
                 continue
             seen[ident]=r;accepted.append(r)
