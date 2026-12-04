@@ -1,0 +1,5 @@
+transformers>=5.9,<6
+peft>=0.18,<1
+accelerate>=1.10,<2
+bitsandbytes>=0.46,<1
+datasets>=4,<5
