@@ -16,8 +16,11 @@ def main():
     parser.add_argument("--eval", required=True)
     parser.add_argument("--out", required=True)
     parser.add_argument("--steps", type=int, default=50)
+    parser.add_argument("--cpu", action="store_true", help="Experimental CPU LoRA, requires at least 10 GiB available RAM")
     parser.add_argument("--resume", default=None, help="Local Trainer checkpoint directory")
     args = parser.parse_args()
+    if args.cpu and args.steps > 50:
+        parser.error("CPU pilot is limited to 50 steps; use GPU for larger runs")
     if not 1 <= args.steps <= 100000:
         parser.error("steps must be 1..100000")
     train, test = approved_rows(args.train), approved_rows(args.eval)
@@ -32,10 +35,12 @@ def main():
     from transformers import TrainerCallback
     from trl import SFTConfig, SFTTrainer
 
+    max_length = 256 if args.cpu else 1024
     history = []
     status = {"run": rid, "base": BASE, "state": "loading", "step": 0,
               "total": args.steps, "history": history,
-              "train_rows": len(train), "eval_rows": len(test)}
+              "train_rows": len(train), "eval_rows": len(test),
+              "device": "cpu" if args.cpu else "cuda"}
     last_sent = 0.0
 
     def publish(force=False):
@@ -75,13 +80,16 @@ def main():
 
     try:
         publish(force=True)
-        model, tokenizer, dtype = load_base()
+        model, tokenizer, dtype = load_base(cpu=args.cpu)
         model.config.use_cache = False
-        model = prepare_model_for_kbit_training(model)
+        if not args.cpu:
+            model = prepare_model_for_kbit_training(model)
         model = get_peft_model(model, LoraConfig(
             r=16, lora_alpha=32, lora_dropout=0.05, bias="none",
             task_type="CAUSAL_LM", target_modules=["q_proj","k_proj","v_proj",
             "o_proj","gate_proj","up_proj","down_proj"]))
+        # Ensure a local download still records the canonical base in adapter metadata.
+        model.peft_config["default"].base_model_name_or_path = BASE
         def dataset(rows):
             items = []
             for row in rows:
@@ -89,8 +97,8 @@ def main():
                           {"role":"user","content":row["question"]}]
                 completion = [{"role":"assistant","content":row["answer"]}]
                 tokens = tokenizer.apply_chat_template(prompt + completion, tokenize=True)
-                if len(tokens) > 1024:
-                    raise ValueError("A reviewed example exceeds 1024 tokens; shorten before training")
+                if len(tokens) > max_length:
+                    raise ValueError(f"A reviewed example exceeds {max_length} tokens; shorten before training")
                 items.append({"prompt":prompt, "completion":completion})
             return Dataset.from_list(items)
         config = SFTConfig(
@@ -98,9 +106,10 @@ def main():
             per_device_train_batch_size=1, per_device_eval_batch_size=1,
             gradient_accumulation_steps=4, gradient_checkpointing=True,
             gradient_checkpointing_kwargs={"use_reentrant":False},
-            max_length=1024, completion_only_loss=True, packing=False,
+            max_length=max_length, completion_only_loss=True, packing=False,
+            use_cpu=args.cpu,
             learning_rate=1e-4, fp16=dtype==torch.float16, bf16=dtype==torch.bfloat16,
-            optim="paged_adamw_8bit", logging_steps=1, eval_strategy="steps",
+            optim="adamw_torch" if args.cpu else "paged_adamw_8bit", logging_steps=1, eval_strategy="steps",
             eval_steps=25, save_steps=25, save_total_limit=2, report_to="none",
             seed=42, include_tokens_per_second=True)
         trainer = SFTTrainer(model=model, args=config, train_dataset=dataset(train),
@@ -129,7 +138,7 @@ def main():
         trainer.save_model(str(adapter))
         tokenizer.save_pretrained(str(adapter))
         (adapter / "README.md").write_text(
-            "---\nlicense: apache-2.0\nbase_model: Qwen/Qwen3-4B-Instruct-2507\n---\n"
+            "---\nlicense: apache-2.0\nbase_model: Qwen/Qwen2.5-1.5B-Instruct\n---\n"
             "# IFA private pilot\nQLoRA adapter; requires original Qwen base. "
             "Experimental; human evaluation required before deployment.\n", encoding="utf-8")
         from huggingface_hub import hf_hub_download

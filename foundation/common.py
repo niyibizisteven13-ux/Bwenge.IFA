@@ -4,7 +4,7 @@ import os
 import re
 from pathlib import Path
 
-BASE = "Qwen/Qwen3-4B-Instruct-2507"
+BASE = "Qwen/Qwen2.5-1.5B-Instruct"
 LANGS = {"en", "rw", "fr"}
 SYSTEM = ("You are IFA, an assistant developed by Bwenge and adapted from Qwen. "
           "Answer in the user's language. Be accurate, acknowledge uncertainty, "
@@ -59,16 +59,35 @@ def run_id():
         raise ValueError("Invalid run ID")
     return value
 
-def load_base():
+def load_base(cpu=False):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+    local = os.environ.get("IFA_BASE_PATH") or BASE
+    if local != BASE and not Path(local).is_dir():
+        raise ValueError("IFA_BASE_PATH must be a downloaded model directory")
+    if cpu:
+        # Avoid attempting full-precision training on an 8 GB Codespace.
+        import sys
+        if sys.platform.startswith("linux"):
+            available = int(next(x.split()[1] for x in Path("/proc/meminfo").read_text().splitlines() if x.startswith("MemAvailable:"))) * 1024
+            limit = Path("/sys/fs/cgroup/memory.max")
+            current = Path("/sys/fs/cgroup/memory.current")
+            if limit.exists() and current.exists() and limit.read_text().strip() != "max":
+                available = min(available, int(limit.read_text()) - int(current.read_text()))
+            if available < 10 * 2**30:
+                raise RuntimeError("CPU experiment requires at least 10 GiB available RAM; use a 16 GB machine or Colab GPU")
+        torch.set_num_threads(min(4, len(os.sched_getaffinity(0))) if hasattr(os, "sched_getaffinity") else 2)
+        tokenizer = AutoTokenizer.from_pretrained(local, trust_remote_code=False)
+        tokenizer.pad_token = tokenizer.pad_token or tokenizer.eos_token
+        model = AutoModelForCausalLM.from_pretrained(local, trust_remote_code=False, torch_dtype=torch.float32, low_cpu_mem_usage=True)
+        return model, tokenizer, torch.float32
     if not torch.cuda.is_available():
-        raise RuntimeError("A CUDA GPU is required")
+        raise RuntimeError("A CUDA GPU is required unless --cpu is selected")
     dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
-    tokenizer = AutoTokenizer.from_pretrained(BASE, trust_remote_code=False)
+    tokenizer = AutoTokenizer.from_pretrained(local, trust_remote_code=False)
     tokenizer.pad_token = tokenizer.pad_token or tokenizer.eos_token
     model = AutoModelForCausalLM.from_pretrained(
-        BASE, trust_remote_code=False, device_map={"": 0},
+        local, trust_remote_code=False, device_map={"": 0},
         quantization_config=BitsAndBytesConfig(
             load_in_4bit=True, bnb_4bit_quant_type="nf4",
             bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=dtype),

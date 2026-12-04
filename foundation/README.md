@@ -1,9 +1,9 @@
 # IFA private foundation pilot
 
-This is an opt-in pilot for Qwen/Qwen3-4B-Instruct-2507 (Apache-2.0). The existing IFA brain and legacy chat are preserved; the private Studio chat uses curated markdown from ifa_brain and never falls back to external inference providers. No automatic training on conversations. Do not use the production VPS for weights.
+This is an opt-in pilot for Qwen/Qwen2.5-1.5B-Instruct (Apache-2.0). The existing IFA brain and legacy chat are preserved; the private Studio chat uses curated markdown from ifa_brain and never falls back to external inference providers. No automatic training on conversations. Do not use the production VPS for weights.
 
 ## 1. Private data and registry
-Create a private Hugging Face model repository, e.g. YOUR_USER/IFA-4B-private. Generate a scoped write token for the GPU and a read token for the Codespace. Never commit either. Review the training data license and consent; keep student scripts, chats, external model outputs and confidential information out unless rights and applicable permissions explicitly allow the use. Provide separate train and eval JSONL files in private storage; each row has question, answer, language (en/rw/fr), source, rights, and approved (true only after human review). Both splits must contain all three languages and no duplicate questions. Validation checks metadata, not the truth of the approval. For example, schema only (not a training example):
+Create a private Hugging Face model repository, e.g. YOUR_USER/IFA-1.5B-private. Generate a scoped write token for the GPU and a read token for the Codespace. Never commit either. Review the training data license and consent; keep student scripts, chats, external model outputs and confidential information out unless rights and applicable permissions explicitly allow the use. Provide separate train and eval JSONL files in private storage; each row has question, answer, language (en/rw/fr), source, rights, and approved (true only after human review). Both splits must contain all three languages and no duplicate questions. Validation checks metadata, not the truth of the approval. For example, schema only (not a training example):
 
     {"question":"...","answer":"...","language":"rw","source":"reviewed source","rights":"license or permission","approved":false}
 
@@ -24,11 +24,11 @@ If Colab requests a restart, restart then change back to the repository director
     drive.mount("/content/drive")
     os.environ["HF_TOKEN"] = userdata.get("HF_TOKEN")
     os.environ["IFA_HF_REPO"] = userdata.get("IFA_HF_REPO")
-    os.environ["IFA_RUN_ID"] = "pilot-001"
+    os.environ["IFA_RUN_ID"] = "mini-001"
 
-    !python foundation/train.py --train /content/drive/MyDrive/IFA/train.jsonl --eval /content/drive/MyDrive/IFA/eval.jsonl --out /content/drive/MyDrive/IFA/pilot-001 --steps 50
+    !python foundation/train.py --train /content/drive/MyDrive/IFA/train.jsonl --eval /content/drive/MyDrive/IFA/eval.jsonl --out /content/drive/MyDrive/IFA/mini-001 --steps 50
 
-The trainer quantizes the public base directly on the GPU. It writes real metrics to a private model registry and saves Trainer checkpoints to the provided persistent directory every 25 steps. If interrupted, resume with the same data and run ID, adding --resume /content/drive/MyDrive/IFA/pilot-001/checkpoints/checkpoint-25 (replace with existing checkpoint). A final adapter is uploaded only on successful training. Use a distinct run ID for every independent experiment. Do not reuse a run ID for different data. Free GPU availability and successful execution are not guaranteed. The BF16 base download can use ~8 GB of transient disk. No model weights go to Codespaces.
+The trainer quantizes the public base directly on the GPU. It writes real metrics to a private model registry and saves Trainer checkpoints to the provided persistent directory every 25 steps. If interrupted, resume with the same data and run ID, adding --resume /content/drive/MyDrive/IFA/mini-001/checkpoints/checkpoint-25 (replace with existing checkpoint). A final adapter is uploaded only on successful training. Use a distinct run ID for every independent experiment. Do not reuse a run ID for different data. Free GPU availability and successful execution are not guaranteed. The BF16 base download can use ~3.1 GB of transient disk. No model weights go to Codespaces.
 
 ## 3. Codespace Studio
 Use the feature branch, run npm ci, then create .env.local or .env (server loads .env by default; use .env here). Set IFA_FOUNDATION_ENABLED=1, IFA_STUDIO_TOKEN to a random 32+ character secret (openssl rand -hex 32), IFA_HF_REPO, IFA_RUN_ID and a read-scoped HF_TOKEN. Keep port 3000 private. Run npm run dev; open IFA Local Training Lab, enter the Studio token. Status is pulled from the private registry every 30 seconds; no public webhook is needed. Old simulated training endpoints return 410. Never share the legacy app publicly while using private data.
@@ -52,3 +52,12 @@ The Studio chat supplies curated Brain context and uses only the approved config
     npm run lint
 
 GPU training, evaluation and inference must be verified on a real GPU. Do not claim a model is trained from UI state alone.
+
+## Optional Codespaces CPU pilot
+The 1.5B BF16 weights are approximately 3.1 GB. CPU LoRA uses float32 here for compatibility and requires considerably more RAM; the 8 GB machine is not supported for CPU training. A 16 GB machine may work if at least 10 GiB is available, but can still run out of memory. Prefer Colab T4. Do not run the web Studio and CPU training concurrently on a small machine. Use Python 3.11 or 3.12 and CPU PyTorch for the CPU experiment.
+
+    hf download Qwen/Qwen2.5-1.5B-Instruct --local-dir /workspaces/models/qwen15b --include '*.safetensors' '*.json' '*.txt' '*.jinja' 'LICENSE' 'README.md' --max-workers 1
+    export IFA_BASE_PATH=/workspaces/models/qwen15b
+    python foundation/train.py --cpu --train /path/to/private/train.jsonl --eval /path/to/private/eval.jsonl --out /path/to/private/mini-cpu-001 --steps 5
+
+Set HF_TOKEN, IFA_HF_REPO and a distinct IFA_RUN_ID=mini-cpu-001 first. CPU checkpoints remain on that filesystem until copied to private storage; final adapter is uploaded to private registry. A Codespace can time out. For Colab, do not set IFA_BASE_PATH: it downloads the base directly. No claim of GPU or CPU success until tested.

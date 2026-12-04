@@ -1,7 +1,7 @@
 import React, {useEffect,useState} from "react";
 
 type Metric = {step:number;loss?:number;eval_loss?:number};
-type Status = {state:string;run?:string;step?:number;total?:number;gpu?:string;gpu_allocated_gib?:number;updated_at?:string;history?:Metric[];base_loss?:Record<string,number>;adapter_loss?:Record<string,number>;checkpoint?:string;error_type?:string};
+type Status = {state:string;run?:string;step?:number;total?:number;gpu?:string;device?:string;gpu_allocated_gib?:number;updated_at?:string;history?:Metric[];base_loss?:Record<string,number>;adapter_loss?:Record<string,number>;checkpoint?:string;error_type?:string};
 
 export default function PrivateFoundationStudio() {
   const [draft,setDraft]=useState("");
@@ -40,7 +40,7 @@ export default function PrivateFoundationStudio() {
   const stale=status?.updated_at && Date.now()-Date.parse(status.updated_at)>120000 && ["loading","training","evaluating_base","evaluating_adapter"].includes(status.state);
   return <section className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4 text-left">
     <h2 className="text-lg text-white font-bold">IFA Private Foundation Studio</h2>
-    <p className="text-sm text-slate-400">Qwen3-4B · real cloud QLoRA · private registry. Start the GPU job manually using foundation/README.md.</p>
+    <p className="text-sm text-slate-400">Qwen2.5-1.5B · cloud QLoRA / CPU pilot · private registry. Start the GPU job manually using foundation/README.md.</p>
     <div className="flex gap-2 flex-wrap">
       <input type="password" autoComplete="off" value={draft} onChange={e=>setDraft(e.target.value)} placeholder="Studio access token" className="bg-slate-950 border border-slate-700 rounded p-2 text-white"/>
       <button className="bg-emerald-600 rounded p-2 text-white" onClick={()=>{setStatus(null);setAnswer("");setToken(draft);setDraft("");}} disabled={!draft}>Connect</button>
@@ -50,7 +50,7 @@ export default function PrivateFoundationStudio() {
     {status && <div className="space-y-3">
       <p className="text-emerald-300">{status.state} {stale?"(telemetry stale — worker may have stopped)":""}</p>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        {[["Run",status.run],["GPU",status.gpu],["GPU allocated GiB",status.gpu_allocated_gib],["Step",status.step],["Progress",progress===null?undefined:progress+"%"],["Training loss",latest?.loss?.toFixed(4)],["Checkpoint",status.checkpoint],["Last update",status.updated_at]].map(([label,value])=><div key={label} className="bg-slate-950 rounded p-3"><p className="text-xs text-slate-400">{label}</p><p className="text-white break-words">{value??"—"}</p></div>)}
+        {[["Run",status.run],["Compute",status.gpu??status.device],["GPU allocated GiB",status.gpu_allocated_gib],["Step",status.step],["Progress",progress===null?undefined:progress+"%"],["Training loss",latest?.loss?.toFixed(4)],["Checkpoint",status.checkpoint],["Last update",status.updated_at]].map(([label,value])=><div key={label} className="bg-slate-950 rounded p-3"><p className="text-xs text-slate-400">{label}</p><p className="text-white break-words">{value??"—"}</p></div>)}
       </div>
       {progress!==null && <progress className="w-full" max={100} value={progress}/>}
       {status.error_type && <p className="text-amber-400">Worker failure: {status.error_type}</p>}

@@ -2892,6 +2892,7 @@ function hasSimilarResearchLearning(topic: string, question: string) {
 }
 
 function saveResearchLearning(query: string, response: string, packet: ResearchPacket) {
+  if (process.env.IFA_ALLOW_AUTOMATIC_LEARNING !== "1") return;
   if (!query.trim() || (!response.includes("**Direct Definition:**") && !response.includes("**Direct Answer:**"))) return;
   const quality = evaluateResponseQuality(query, response, sourceList(packet));
   if (quality.score < 0.50) return;
