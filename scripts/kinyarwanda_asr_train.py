@@ -6,6 +6,8 @@ from torch import nn
 from torch.nn.utils.rnn import pad_sequence, pack_padded_sequence, pad_packed_sequence
 from torch.utils.data import Dataset, DataLoader
 import soundfile as sf
+from ifa_checkpoint import dataset_fingerprint, recover, save_epoch
+
 
 def norm(s):return " ".join(unicodedata.normalize("NFC",s).lower().split())
 def features(path):
@@ -43,7 +45,7 @@ def edit(a,b):
     return prev[-1]
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--root",required=True);p.add_argument("--out",required=True);p.add_argument("--epochs",type=int,default=10);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--root",required=True);p.add_argument("--out",required=True);p.add_argument("--epochs",type=int,default=10);p.add_argument("--resume-weights");a=p.parse_args()
     if not 1<=a.epochs<=100:p.error("Epochs must be 1–100")
     root=Path(a.root);out=Path(a.out);out.mkdir(parents=True,exist_ok=True)
     rows=[json.loads(l) for l in (root/"manifest.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
@@ -58,8 +60,9 @@ def main():
     criterion=nn.CTCLoss(blank=0,zero_infinity=False)
     loaders=[DataLoader(Clips(r,root,vocab),batch_size=4,shuffle=i==0,collate_fn=collate) for i,r in enumerate((train,val))]
     print("Device",device,"Parameters",sum(p.numel() for p in m.parameters()),"Train",len(train),"Validation",len(val),flush=True)
-    best=float("inf");history=[]
-    for epoch in range(1,a.epochs+1):
+    signature={"kind":"speech","vocab":vocab,"heldout_speakers":sorted(held),"dataset":dataset_fingerprint(root,train+val,"audio")}
+    start,best,history=recover(out,m,opt,signature,a.resume_weights);best=float("inf") if best is None else best
+    for epoch in range(start,a.epochs+1):
         m.train();total=0;used=0
         for x,y,xl,yl,_ in loaders[0]:
             z=m(x.to(device),xl);loss=criterion(z,y.to(device),xl,yl)
@@ -77,7 +80,6 @@ def main():
                     hyp="".join(decoded);errors+=edit(t,hyp);chars+=len(t);werrors+=edit(t.split(),hyp.split());words+=len(t.split())
         cer=errors/max(1,chars);wer=werrors/max(1,words)
         row={"epoch":epoch,"train_loss":total/used,"cer":cer,"wer":wer};history.append(row);print(json.dumps(row),flush=True)
-        if cer<best:
-            best=cer;torch.save({"model":m.state_dict(),"optimizer":opt.state_dict(),"vocab":vocab,"epoch":epoch,"heldout_speakers":sorted(held),"cer":cer,"wer":wer},out/"best.tmp");os.replace(out/"best.tmp",out/"best.pt")
-        (out/"metrics.json").write_text(json.dumps(history,indent=2))
+        improved=cer<best;best=min(best,cer)
+        save_epoch(out,m,opt,signature,epoch,best,history,{"vocab":vocab,"heldout_speakers":sorted(held),"cer":cer,"wer":wer},improved)
 if __name__=="__main__":main()
