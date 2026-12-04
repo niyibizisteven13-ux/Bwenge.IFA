@@ -44,7 +44,7 @@ def split(rows,vision=False):
     # All same image or normalized question is held in one partition.
     groups={}
     for r in rows:
-        group=r["sha256"] if vision else key(r["question"])
+        group=r["sha256"] if vision else (r.get("group") or key(r["question"]))
         groups.setdefault(group,[]).append(r)
     keys=sorted(groups);random.Random(42).shuffle(keys)
     if len(keys)<10:raise ValueError("At least ten distinct groups required")
