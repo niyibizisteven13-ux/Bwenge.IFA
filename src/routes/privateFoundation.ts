@@ -29,7 +29,17 @@ export function registerPrivateFoundation(app: Express) {
         const check = await fetch(localOrigin + "/health", {redirect:"error", signal:AbortSignal.timeout(5000)});
         ready = check.ok && (await check.json()).status === "ok";
       } catch { /* report offline without inventing metrics */ }
-      res.json({state:ready?"baseline_ready":"baseline_offline", device:"CPU / GGUF", run:"qwen-base", history:[], trained:false});
+      let contextSize: number | undefined;
+      if (ready) {
+        try {
+          const props = await fetch(localOrigin + "/props", {redirect:"error",signal:AbortSignal.timeout(3000)});
+          if (props.ok) {
+            const value = (await props.json()).default_generation_settings?.n_ctx;
+            if (Number.isSafeInteger(value) && value > 0) contextSize = value;
+          }
+        } catch { /* unknown context size is shown as unavailable */ }
+      }
+      res.json({state:ready?"baseline_ready":"baseline_offline", device:"CPU / GGUF", run:"qwen-base", history:[], trained:false, context_size:contextSize});
       return;
     }
     const repo = process.env.IFA_HF_REPO || "";
