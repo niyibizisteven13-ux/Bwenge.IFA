@@ -3,7 +3,7 @@ import argparse
 import json
 import math
 import os
-import tempfile
+import hashlib
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -17,7 +17,8 @@ def main():
     parser.add_argument("--out", required=True)
     parser.add_argument("--steps", type=int, default=50)
     parser.add_argument("--cpu", action="store_true", help="Experimental CPU LoRA, requires at least 10 GiB available RAM")
-    parser.add_argument("--resume", default=None, help="Local Trainer checkpoint directory")
+    parser.add_argument("--resume", default=None, help="Local Trainer checkpoint directory or auto")
+    parser.add_argument("--drive-only", action="store_true", help="Save checkpoints and telemetry locally; no HF credentials needed")
     args = parser.parse_args()
     if args.cpu and args.steps > 50:
         parser.error("CPU pilot is limited to 50 steps; use GPU for larger runs")
@@ -25,10 +26,24 @@ def main():
         parser.error("steps must be 1..100000")
     train, test = approved_rows(args.train), approved_rows(args.eval)
     validate_splits(train, test)
-    api, repo = registry()
+    api, repo = (None, None) if args.drive_only else registry()
     rid = run_id()
     out = Path(args.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
+    manifest = {"base": BASE, "run": rid, "train_sha256": hashlib.sha256(Path(args.train).read_bytes()).hexdigest(), "eval_sha256": hashlib.sha256(Path(args.eval).read_bytes()).hexdigest(), "steps": args.steps, "cpu": args.cpu}
+    manifest_path = out / "run_manifest.json"
+    if manifest_path.exists():
+        if json.loads(manifest_path.read_text()) != manifest:
+            raise ValueError("Run configuration or dataset changed; use a new run ID and output directory")
+    else:
+        manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    if args.resume == "auto":
+        candidates = sorted((out / "checkpoints").glob("checkpoint-*"), key=lambda p: int(p.name.split("-")[-1]) if p.name.split("-")[-1].isdigit() else -1, reverse=True)
+        args.resume = next((str(p) for p in candidates if p.name.split("-")[-1].isdigit() and all((p / name).is_file() for name in ("trainer_state.json","optimizer.pt","scheduler.pt","adapter_model.safetensors","rng_state.pth"))), None)
+    if args.resume is None and any((out / "checkpoints").glob("checkpoint-*")):
+        raise RuntimeError("Existing checkpoints are incomplete or resume was not requested; inspect them before restarting")
+    if (out / "status.json").exists() and json.loads((out / "status.json").read_text()).get("state") == "awaiting_review":
+        raise RuntimeError("This run has completed; review its saved adapter instead of retraining")
     import torch
     from datasets import Dataset
     from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
@@ -55,10 +70,11 @@ def main():
         temporary = out / "status.tmp"
         temporary.write_text(json.dumps(status, allow_nan=False), encoding="utf-8")
         temporary.replace(target)
-        if api.repo_info(repo, repo_type="model").private is not True:
-            raise RuntimeError("Registry is not private")
-        api.upload_file(path_or_fileobj=str(target), path_in_repo=f"runs/{rid}/status.json",
-                        repo_id=repo, commit_message=f"IFA {rid} telemetry")
+        if api is not None:
+            if api.repo_info(repo, repo_type="model").private is not True:
+                raise RuntimeError("Registry is not private")
+            api.upload_file(path_or_fileobj=str(target), path_in_repo=f"runs/{rid}/status.json",
+                            repo_id=repo, commit_message=f"IFA {rid} telemetry")
         last_sent = time.monotonic()
 
     class Telemetry(TrainerCallback):
@@ -110,7 +126,7 @@ def main():
             use_cpu=args.cpu,
             learning_rate=1e-4, fp16=dtype==torch.float16, bf16=dtype==torch.bfloat16,
             optim="adamw_torch" if args.cpu else "paged_adamw_8bit", logging_steps=1, eval_strategy="steps",
-            eval_steps=25, save_steps=25, save_total_limit=2, report_to="none",
+            eval_steps=25, save_steps=10, save_total_limit=2, report_to="none",
             seed=42, include_tokens_per_second=True)
         trainer = SFTTrainer(model=model, args=config, train_dataset=dataset(train),
                              eval_dataset={lang:dataset([r for r in test if r["language"]==lang]) for lang in ("en","rw","fr")},
@@ -144,14 +160,15 @@ def main():
         from huggingface_hub import hf_hub_download
         import shutil
         shutil.copyfile(hf_hub_download(BASE, "LICENSE"), adapter / "LICENSE")
-        if api.repo_info(repo, repo_type="model").private is not True:
-            raise RuntimeError("Registry is not private")
-        api.upload_folder(repo_id=repo, folder_path=str(adapter),
-                          path_in_repo=f"runs/{rid}/adapter",
-                          allow_patterns=["adapter*","*.json","*.jinja","*.txt","*.model","README.md","LICENSE"])
+        if api is not None:
+            if api.repo_info(repo, repo_type="model").private is not True:
+                raise RuntimeError("Registry is not private")
+            api.upload_folder(repo_id=repo, folder_path=str(adapter),
+                              path_in_repo=f"runs/{rid}/adapter",
+                              allow_patterns=["adapter*","*.json","*.jinja","*.txt","*.model","README.md","LICENSE"])
         status["state"] = "awaiting_review"
         status["step"] = trainer.state.global_step
-        status["adapter_path"] = f"runs/{rid}/adapter"
+        status["adapter_path"] = str(adapter) if api is None else f"runs/{rid}/adapter"
         publish(force=True)
     except BaseException as exc:
         status["state"] = "failed"
