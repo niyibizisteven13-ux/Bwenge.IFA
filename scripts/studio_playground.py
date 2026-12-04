@@ -18,7 +18,7 @@ def checkpoint(path):
         raise ValueError("Select an existing, trusted local checkpoint.")
     return p
 
-def evaluate(mode, path, question="", audio=None, image=None, voice="mugisha"):
+def evaluate(mode, path, question="", audio=None, image=None, voice="mugisha", history=None):
     import torch
     p = checkpoint(path)
     t = time.monotonic()
@@ -52,7 +52,8 @@ def evaluate(mode, path, question="", audio=None, image=None, voice="mugisha"):
             model = GPT2LMHeadModel.from_pretrained(str(p), local_files_only=True, use_safetensors=True).eval()
             if model.config.vocab_size != tok.get_vocab_size():
                 raise ValueError("Tokenizer and model vocabulary differ.")
-            ids = tok.encode("User: "+question+"\nAssistant: ").ids
+            context = "".join("User: "+turn["user"]+"\nAssistant: "+turn["assistant"]+"\n" for turn in (history or [])[-4:])
+            ids = tok.encode(context+"User: "+question+"\nAssistant: ").ids
             n = model.config.n_positions
             limit = min(64, n//2)
             ids = ids[-(n-limit):]
