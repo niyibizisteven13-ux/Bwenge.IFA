@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 import torch
+from ifa_checkpoint import dataset_fingerprint, recover, save_epoch
 from torch import nn
 import torch.nn.functional as F
 
@@ -26,9 +27,8 @@ class Voice(nn.Module):
         return F.softplus(self.spec(h))[0]
 
 def clean(s):return " ".join(s.lower().split())
-def train(root,out,epochs):
+def train(root,out,epochs,resume_weights=None):
     root=Path(root).resolve();out=Path(out);out.mkdir(parents=True,exist_ok=True)
-    if (out/"best.pt").exists(): raise ValueError("Choose new output directory")
     rows=[];speakers={v:set() for v in VOICES};seen=set()
     for line in (root/"manifest.jsonl").read_text(encoding="utf-8").splitlines():
         r=json.loads(line)
@@ -62,8 +62,10 @@ def train(root,out,epochs):
         if ids.numel()==0:raise ValueError("Empty transcript")
         v=torch.tensor([VOICES[r["voice_id"]]],device=dev)
         return ids,v,target
-    best=float("inf");history=[]
-    for e in range(1,epochs+1):
+    speaker_map={v:next(iter(s)) for v,s in speakers.items()}
+    signature={"kind":"tts","vocab":vocab,"voices":VOICES,"speakers":speaker_map,"dataset":dataset_fingerprint(root,[r for r,p in tr+va],"audio")}
+    start,best,history=recover(out,model,opt,signature,resume_weights);best=float("inf") if best is None else best
+    for e in range(start,epochs+1):
         model.train();random.Random(e).shuffle(tr);total=0
         for row in tr:
             ids,v,y=sample(row);loss=F.l1_loss(model(ids,v,len(y)),y)
@@ -74,9 +76,8 @@ def train(root,out,epochs):
                 ids,v,y=sample(row);valid+=F.l1_loss(model(ids,v,len(y)),y).item()
         valid/=len(va);metrics={"epoch":e,"train_loss":total/len(tr),"eval_loss":valid,"tested":len(va),"scope":"held-out spectrum error; not speech intelligibility"}
         history.append(metrics);print(json.dumps(metrics),flush=True)
-        if valid<best:
-            best=valid;torch.save({"model":model.state_dict(),"vocab":vocab,"epoch":e,"voices":VOICES},out/"best.tmp");os.replace(out/"best.tmp",out/"best.pt")
-        (out/"metrics.tmp").write_text(json.dumps(history,indent=2));os.replace(out/"metrics.tmp",out/"metrics.json")
+        improved=valid<best;best=min(best,valid)
+        save_epoch(out,model,opt,signature,e,best,history,{"vocab":vocab,"voices":VOICES,"speakers":speaker_map},improved)
 
 def synthesize(path,text,voice):
     text=clean(text)
@@ -100,6 +101,6 @@ def synthesize(path,text,voice):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root",required=True);p.add_argument("--out",required=True);p.add_argument("--epochs",type=int,default=10)
-    a=p.parse_args()
+    p.add_argument("--resume-weights");a=p.parse_args()
     if not 1<=a.epochs<=50:p.error("Epochs must be 1–50")
-    train(a.root,a.out,a.epochs)
+    train(a.root,a.out,a.epochs,a.resume_weights)
