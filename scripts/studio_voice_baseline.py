@@ -1,0 +1,105 @@
+"""Experimental native character-to-spectrum TTS. Not a natural voice model.
+Requires explicit permission for voice synthesis, one designated speaker per voice.
+Uniform text alignment and Griffin-Lim are deliberately limited baseline methods.
+"""
+import argparse,json,os,random
+from pathlib import Path
+import numpy as np
+import soundfile as sf
+import torch
+from torch import nn
+import torch.nn.functional as F
+
+SR=16000; FFT=400; HOP=160
+VOICES={"mugisha":0,"gasaro":1}
+class Voice(nn.Module):
+    def __init__(self,n):
+        super().__init__()
+        self.char=nn.Embedding(n,64)
+        self.voice=nn.Embedding(2,32)
+        self.rnn=nn.GRU(96,96,batch_first=True,bidirectional=True)
+        self.spec=nn.Linear(192,FFT//2+1)
+    def forward(self,ids,voice,frames):
+        v=self.voice(voice).unsqueeze(1).expand(-1,ids.size(1),-1)
+        h,_=self.rnn(torch.cat([self.char(ids),v],-1))
+        h=F.interpolate(h.transpose(1,2),size=frames,mode="linear",align_corners=False).transpose(1,2)
+        return F.softplus(self.spec(h))[0]
+
+def clean(s):return " ".join(s.lower().split())
+def train(root,out,epochs):
+    root=Path(root).resolve();out=Path(out);out.mkdir(parents=True,exist_ok=True)
+    if (out/"best.pt").exists(): raise ValueError("Choose new output directory")
+    rows=[];speakers={v:set() for v in VOICES};seen=set()
+    for line in (root/"manifest.jsonl").read_text(encoding="utf-8").splitlines():
+        r=json.loads(line)
+        if r.get("consent") is not True or r.get("tts_consent") is not True or r.get("voice_id") not in VOICES:continue
+        p=(root/r["audio"]).resolve()
+        if not p.is_relative_to(root) or not p.is_file():raise ValueError("Invalid audio path")
+        key=(r["voice_id"],clean(r["text"]))
+        if key in seen:continue
+        seen.add(key);speakers[r["voice_id"]].add(r["speaker"])
+        rows.append((r,p))
+    if any(len(s)!=1 for s in speakers.values()) or speakers["mugisha"]==speakers["gasaro"]:
+        raise ValueError("Require one distinct authorized designated speaker per voice")
+    tr=[];va=[]
+    for voice in VOICES:
+        group=[x for x in rows if x[0]["voice_id"]==voice]
+        if len(group)<10:raise ValueError("Need 10 distinct authorized utterances per voice for smoke test")
+        random.Random(42).shuffle(group);n=max(2,len(group)//5);va+=group[:n];tr+=group[n:]
+    # Hold out identical text across voices as well.
+    held={clean(r["text"]) for r,p in va}
+    tr=[x for x in tr if clean(x[0]["text"]) not in held]
+    if any(not any(r["voice_id"]==v for r,p in tr) for v in VOICES):raise ValueError("Not enough unique training utterances after holdout")
+    vocab={c:i+1 for i,c in enumerate(sorted(set("".join(clean(r["text"]) for r,p in tr))))}
+    torch.manual_seed(42);dev=torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    model=Voice(len(vocab)+1).to(dev);opt=torch.optim.AdamW(model.parameters(),lr=.001)
+    def sample(row):
+        r,p=row
+        x,sr=sf.read(p,dtype="float32")
+        if sr!=SR or x.ndim!=1 or not .5<=len(x)/SR<=25:raise ValueError("Expected .5–25 second 16 kHz mono WAV")
+        target=torch.stft(torch.tensor(x,device=dev),FFT,HOP,window=torch.hann_window(FFT,device=dev),return_complex=True).abs().log1p().T
+        ids=torch.tensor([[vocab.get(c,0) for c in clean(r["text"])]],device=dev)
+        if ids.numel()==0:raise ValueError("Empty transcript")
+        v=torch.tensor([VOICES[r["voice_id"]]],device=dev)
+        return ids,v,target
+    best=float("inf");history=[]
+    for e in range(1,epochs+1):
+        model.train();random.Random(e).shuffle(tr);total=0
+        for row in tr:
+            ids,v,y=sample(row);loss=F.l1_loss(model(ids,v,len(y)),y)
+            opt.zero_grad();loss.backward();nn.utils.clip_grad_norm_(model.parameters(),1);opt.step();total+=loss.item()
+        model.eval();valid=0
+        with torch.no_grad():
+            for row in va:
+                ids,v,y=sample(row);valid+=F.l1_loss(model(ids,v,len(y)),y).item()
+        valid/=len(va);metrics={"epoch":e,"train_loss":total/len(tr),"eval_loss":valid,"tested":len(va),"scope":"held-out spectrum error; not speech intelligibility"}
+        history.append(metrics);print(json.dumps(metrics),flush=True)
+        if valid<best:
+            best=valid;torch.save({"model":model.state_dict(),"vocab":vocab,"epoch":e,"voices":VOICES},out/"best.tmp");os.replace(out/"best.tmp",out/"best.pt")
+        (out/"metrics.tmp").write_text(json.dumps(history,indent=2));os.replace(out/"metrics.tmp",out/"metrics.json")
+
+def synthesize(path,text,voice):
+    text=clean(text)
+    if not text or len(text)>250 or voice not in VOICES:raise ValueError("Enter 1–250 characters and select a voice")
+    data=torch.load(path,map_location="cpu",weights_only=True);vocab=data["vocab"]
+    if any(c not in vocab for c in text):raise ValueError("Input contains unseen characters")
+    model=Voice(len(vocab)+1);model.load_state_dict(data["model"]);model.eval()
+    # Fixed duration estimate is not learned prosody.
+    frames=max(20,min(1500,len(text)*8));window=torch.hann_window(FFT)
+    with torch.inference_mode():
+        mag=model(torch.tensor([[vocab[c] for c in text]]),torch.tensor([VOICES[voice]]),frames).T.expm1().clamp(0,1000)
+        phase=torch.ones_like(mag,dtype=torch.complex64);length=(frames-1)*HOP
+        for _ in range(24):
+            wav=torch.istft(mag*phase,FFT,HOP,window=window,length=length)
+            spec=torch.stft(wav,FFT,HOP,window=window,return_complex=True)
+            phase=spec/spec.abs().clamp_min(1e-8)
+        wav=torch.istft(mag*phase,FFT,HOP,window=window,length=length)
+        wav=wav/wav.abs().max().clamp_min(1e-6)*.8
+    return SR,wav.numpy()
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--root",required=True);p.add_argument("--out",required=True);p.add_argument("--epochs",type=int,default=10)
+    a=p.parse_args()
+    if not 1<=a.epochs<=50:p.error("Epochs must be 1–50")
+    train(a.root,a.out,a.epochs)

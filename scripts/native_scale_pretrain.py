@@ -85,6 +85,8 @@ def main():
     metrics["perplexity"]=math.exp(min(20,metrics["eval_loss"]))
     metrics.update({"parameters":params,"global_step":trainer.state.global_step,"max_steps":trainer.state.max_steps})
     trainer.save_model(str(out/"final"))
+    tokenizer.save(str(out/"final"/"tokenizer.json"))
+    (out/"final"/"manifest.json").write_text(json.dumps({"current_step":trainer.state.global_step,"parameter_count":params,"evaluation_scope":"held-out corpus documents","languages":a.languages},indent=2))
     (out/"metrics.json").write_text(json.dumps(metrics,indent=2))
     print(metrics)
 if __name__=="__main__": main()

@@ -45,8 +45,13 @@ def main():
                 try:subprocess.run(["ffmpeg","-nostdin","-v","error","-i",str(tmp),"-t","26","-ac","1","-ar","16000",str(dest)],check=True,timeout=30)
                 finally:tmp.unlink(missing_ok=True)
                 duration=sf.info(dest).duration
-                if not 1<=duration<=25:raise ValueError("Audio must be 1–25 seconds")
-                items.append({"audio":str(dest.relative_to(out)),"text":text,"speaker":speaker,"consent":True,"language":"rw"})
+                if not .5<=duration<=25:raise ValueError("Audio must be .5–25 seconds")
+                entry={"audio":str(dest.relative_to(out)),"text":text,"speaker":speaker,"consent":True,"language":row.get("language","rw")}
+                if entry["language"] not in ("rw","en","fr"):raise ValueError("Unsupported language")
+                if row.get("tts_consent") is True:
+                    if row.get("voice_id") not in ("mugisha","gasaro"):raise ValueError("Select a designated voice")
+                    entry.update(tts_consent=True,voice_id=row["voice_id"])
+                items.append(entry)
             else:
                 from PIL import Image, ImageOps
                 import io
